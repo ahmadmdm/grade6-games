@@ -405,6 +405,128 @@ details.more>summary{cursor:pointer;font-weight:900;font-size:19px;color:var(--r
 .vz-tree{width:100%;height:auto;display:block}
 .vz-tree text{font-family:'Noto Sans Arabic',sans-serif;font-weight:900}
 @media (max-width:520px){.vz-sentence{font-size:20px}.vz-table .th{font-size:13px}.vz-branch .res{font-size:18px}}
+
+/* ===== وضع الورقة الحقيقية: ورقة مطبوعة أبيض وأسود بلا ألوان مساعدة ===== */
+.btn.paper-btn{background:#fff;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #111}
+html.paper-mode,body.paper-mode{overflow-x:clip}
+body.paper-mode{background:#c9ced6}
+body.paper-mode header.top,body.paper-mode .bottom-nav{display:none}
+body.paper-mode main{max-width:940px;padding-top:0}
+.paper-bar{position:sticky;top:0;z-index:60;background:#22262b;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;margin:0 -12px}
+.paper-bar .pb-title{font-weight:800;font-size:16px}
+.paper-bar .pb-timer{font-weight:900;font-size:23px;background:#000;border:1.5px solid #5b6470;border-radius:8px;padding:1px 18px;line-height:1.5;font-family:'Noto Naskh Arabic',serif}
+.paper-bar .pb-timer.low{background:#7a0c1d;border-color:#ff8fa3}
+.paper-bar .pb-count{font-size:15px;color:#d7dce3;font-weight:700}
+.paper-bar .spacer{flex:1}
+.paper-bar button{font-family:inherit;font-weight:800;font-size:16px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:8px 18px;min-height:46px;cursor:pointer}
+.paper-bar button.dark{background:#fff;color:#111}
+.paper-nav-wrap{max-width:860px;margin:12px auto 0;text-align:center}
+.paper-nav-wrap summary{cursor:pointer;display:inline-block;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:7px 20px;font-weight:800;font-size:15.5px;min-height:44px}
+.paper-nav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:12px 2px 0}
+body.paper-mode .toast{background:#22262b;border-radius:12px;font-size:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.paper-nav button{width:38px;height:38px;border:1.5px solid #6b7280;background:#fff;color:#111;border-radius:7px;font-weight:800;font-size:14.5px;padding:0;cursor:pointer;font-family:inherit}
+.paper-nav button.done{background:#22262b;color:#fff;border-color:#22262b}
+.real-paper{background:#fff;color:#111;max-width:860px;margin:16px auto 30px;padding:30px 34px 24px;border:1px solid #9aa0a6;font-family:'Noto Naskh Arabic',serif;font-size:19.5px;line-height:2}
+.real-paper .rp-frame{border:2.5px solid #111;outline:1px solid #111;outline-offset:5px;padding:20px 26px 16px}
+.rp-head{text-align:center;border-bottom:3px double #111;padding-bottom:12px;margin-bottom:8px}
+.rp-head .rp-kingdom{font-weight:700;font-size:18.5px;line-height:1.8}
+.rp-head h2{font-family:inherit;font-size:28px;margin:8px 0 0;font-weight:700;line-height:1.6;color:#111}
+.rp-head .rp-sub{font-size:17px}
+.rp-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 22px;text-align:right;font-size:17.5px;margin-top:12px;line-height:1.95}
+.rp-name-row{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 2px;font-weight:700}
+.rp-name-row label{display:flex;align-items:baseline;gap:8px;flex:2 1 170px;min-width:0}
+.rp-name-row label.short{flex:1 1 90px;min-width:0}
+.rp-name-row input{flex:1;border:none;border-bottom:2px dotted #111;background:transparent;font:inherit;font-weight:700;padding:0 6px;min-width:0;width:100%;color:#111;border-radius:0}
+.rp-name-row input:focus{outline:none;border-bottom:2px solid #111;background:#f4f4f4}
+.rp-instructions{border:1.5px solid #111;padding:10px 20px 12px;margin:18px 0 4px;font-size:17.5px;line-height:1.95}
+.rp-instructions b.t{display:block;text-align:center;margin-bottom:2px}
+.rp-instructions ol{margin:4px 0;padding-inline-start:26px}
+.rp-section{margin-top:28px}
+.rp-section-head{background:#111;color:#fff;font-weight:700;font-size:20px;padding:5px 16px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-section-note{font-size:16.5px;font-weight:700;border-bottom:1px solid #c9ccd1;padding:6px 4px}
+.rp-q{padding:13px 4px 15px;border-bottom:1px solid #c9ccd1;scroll-margin-top:118px;overflow-wrap:anywhere}
+.rp-q:last-child{border-bottom:none}
+.rp-q .rp-qnum{font-weight:700}
+.rp-q .rp-marks{float:left;font-size:15px;border:1.5px solid #111;border-radius:999px;padding:0 13px;line-height:1.75;margin-top:5px;font-weight:700}
+.rp-complete{margin:4px 0 0}
+.real-paper .blank{background:none;border:none;border-bottom:2px dotted #111;border-radius:0;color:transparent;min-width:84px;padding:0;display:inline-block}
+.real-paper .key{background:none;color:inherit;padding:0}
+.rp-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;margin:10px 4px 2px}
+.rp-opts.wide{grid-template-columns:1fr}
+.rp-opt{display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px 10px;border:1.5px solid transparent;border-radius:8px;line-height:1.75;position:relative;min-height:50px}
+.rp-opt:hover{border-color:#9aa0a6}
+.rp-opt input{position:absolute;opacity:0;pointer-events:none}
+.rp-opt .rp-circle{flex:none;width:35px;height:35px;border:2.2px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17.5px;line-height:1;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-opt.picked{border-color:#111;background:#f1f1f1}
+.rp-opt.picked .rp-circle{background:#111;color:#fff}
+.rp-opt:focus-within{outline:2.5px solid #111;outline-offset:2px}
+.rp-opt.rp-correct .rp-circle{border-color:#0b6e2f;color:#0b6e2f;box-shadow:0 0 0 2px #0b6e2f}
+.rp-opt.rp-wrongpick{border-color:#b3001b}
+.rp-opt.rp-wrongpick .rp-circle{background:#b3001b;border-color:#b3001b;color:#fff}
+.rp-answer{margin:10px 4px 2px}
+.rp-answer textarea{width:100%;min-width:0;resize:vertical;border:none;background-color:transparent;font:inherit;font-weight:700;color:#111;padding:2px 8px;border-radius:0;line-height:35px;background-image:repeating-linear-gradient(transparent,transparent 34px,#b9bec6 34px,#b9bec6 35px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-answer textarea:focus{outline:none;background-color:#f7f7f7}
+.rp-end{text-align:center;font-weight:700;margin-top:26px;border-top:3px double #111;padding-top:13px}
+.rp-foot{text-align:center;font-size:14px;color:#444;margin-top:4px;line-height:1.8}
+.rp-pen{font-weight:900;font-size:22px;line-height:1}
+.rp-pen.ok{color:#0b6e2f}
+.rp-pen.bad{color:#b3001b}
+.paper-confirm{position:fixed;inset-inline:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:#fff;color:#111;border:2.5px solid #111;border-radius:14px;padding:16px 20px;max-width:640px;margin:auto;text-align:center;font-weight:700;font-size:18px;line-height:1.9}
+.paper-confirm .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.paper-confirm button{font-family:inherit;font-weight:800;font-size:17px;border:2px solid #111;border-radius:10px;padding:9px 24px;background:#fff;color:#111;min-height:50px;cursor:pointer}
+.paper-confirm button.dark{background:#111;color:#fff}
+.paper-scratch{max-width:860px;margin:0 auto 30px;background:#fff;color:#111;border:1.5px dashed #555;padding:14px 18px}
+.paper-scratch .btn{background:#fff!important;color:#111!important;border:2px solid #111;box-shadow:none!important;border-radius:10px}
+.paper-scratch canvas.scratch{background:#fff;background-image:repeating-linear-gradient(transparent,transparent 33px,#d4d8de 33px,#d4d8de 34px);border:1.5px solid #9aa0a6;border-radius:0}
+.paper-hero{background:#fff;color:#111;border:2.5px solid #111;border-radius:6px;padding:24px 28px;margin:18px 0}
+.paper-hero h2{font-family:'Noto Naskh Arabic',serif;font-size:31px;margin:0 0 4px;line-height:1.6;color:#111}
+.paper-hero p{margin:6px 0}
+.paper-rules{background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:16px 24px;margin:16px 0;line-height:2}
+.paper-rules ol{margin:6px 0;padding-inline-start:26px}
+.paper-score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#fff;border:2.5px solid #111;border-radius:6px;padding:20px 26px;margin:18px 0;color:#111}
+.rp-stamp{flex:none;border:4px solid #b3001b;color:#b3001b;border-radius:50%;width:152px;height:152px;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);font-weight:900;line-height:1.35;padding:10px}
+.rp-stamp.pending{border-color:#555;color:#555}
+.rp-stamp b{font-size:37px;display:block}
+.rp-stamp span{font-size:15.5px}
+table.rp-table{width:100%;border-collapse:collapse;background:#fff;color:#111;font-size:17.5px}
+.rp-table th,.rp-table td{border:1.5px solid #111;padding:8px 14px;text-align:right;line-height:1.8}
+.rp-table th{background:#111;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-key{background:#fff;border:2px dashed #555;border-radius:6px;padding:16px 24px;margin:0 auto 30px;max-width:860px;color:#111;line-height:2;overflow-wrap:anywhere}
+.rp-scratch-sheet{background:#fff;color:#111;max-width:860px;margin:0 auto 30px;border:1px solid #9aa0a6;padding:26px 34px}
+.rp-scratch-sheet h3{text-align:center;font-family:'Noto Naskh Arabic',serif;margin:0 0 10px;font-size:23px}
+.rp-scratch-lines{height:820px;background-image:repeating-linear-gradient(transparent,transparent 39px,#c3c8cf 39px,#c3c8cf 40px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper-result{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.paper-result.ok{border-inline-start:8px solid var(--green)}
+.paper-result.bad{border-inline-start:8px solid var(--red)}
+.paper-result.pending{border-inline-start:8px solid #e8a13c}
+.paper-result details{margin-top:10px}
+.paper-result summary{cursor:pointer;font-weight:900;color:var(--royal);min-height:44px;padding:6px 0}
+@media(prefers-color-scheme:dark){.paper-result summary{color:#c4b5fd}}
+@media(max-width:760px){
+ .rp-opts{grid-template-columns:1fr}
+ .real-paper{padding:12px 6px;font-size:18.5px}
+ .real-paper .rp-frame{padding:12px 10px 8px;outline-offset:3px}
+ .rp-meta{grid-template-columns:1fr 1fr}
+ .paper-bar{margin:0 -12px;gap:8px;padding:8px 10px}
+ .paper-bar .pb-title{display:none}
+ .paper-bar .pb-timer{font-size:20px;padding:1px 13px}
+ .paper-bar button{padding:7px 13px;font-size:15px;min-height:44px}
+ .rp-stamp{width:128px;height:128px}
+ .rp-stamp b{font-size:31px}
+ .paper-hero{padding:18px}
+ .rp-scratch-sheet{padding:18px 14px}
+}
+@media print{
+ body.paper-mode{background:#fff}
+ body.paper-mode main{max-width:none;padding:0}
+ .paper-bar,.paper-nav-wrap,.paper-confirm,.paper-scratch,.rp-key{display:none!important}
+ .real-paper{border:none;margin:0;max-width:none;padding:0}
+ .rp-q{break-inside:avoid}
+ .rp-section-head{break-after:avoid}
+ .rp-opt:hover{border-color:transparent}
+ .rp-scratch-sheet{border:none;margin:0;max-width:none;break-before:page}
+}
+@page{margin:13mm}
 </style>
 </head>
 <body>
@@ -598,7 +720,8 @@ function sanitizeState(p){
   if(typeof p.equipped==="string"&&g.owned.includes(p.equipped))g.equipped=p.equipped;
   if(Array.isArray(p.exams))g.exams=p.exams.filter(e=>e&&typeof e==="object")
     .map(e=>({scope:String(e.scope||"محاكاة"),score:num(e.score,0,999,0),
-      total:Math.max(1,num(e.total,1,999,1)),pct:num(e.pct,0,100,0),date:normDate(e.date)})).slice(-30);
+      total:Math.max(1,num(e.total,1,999,1)),pct:num(e.pct,0,100,0),date:normDate(e.date),
+      type:e.type==="paper"?"paper":undefined})).slice(-30);
   if(p.mission&&typeof p.mission==="object")
     g.mission={date:normDate(p.mission.date),count:num(p.mission.count,0,999,0),claimed:p.mission.claimed===true};
   if(p.lastView&&typeof p.lastView==="object"){
@@ -687,6 +810,7 @@ const BADGES=[
  {id:"boss1",icon:"⚔️",name:"قاهر أول زعيم",test:()=>Object.keys(G.bosses).length>=1},
  {id:"bossAll",icon:"👑",name:"ملك المملكة",test:()=>Object.keys(G.bosses).length>=8},
  {id:"exam90",icon:"🎓",name:"متفوق المحاكاة",test:()=>G.exams.some(e=>e.pct>=90)},
+ {id:"paper1",icon:"🖨️",name:"واجه الورقة الحقيقية",test:()=>G.exams.some(e=>e.type==="paper")},
  {id:"streak3",icon:"🔥",name:"ثلاثة أيام متتالية",test:()=>G.streak>=3},
  {id:"half",icon:"🗺️",name:"نصف المملكة",test:()=>solvedCount()>=Math.floor(totalQ/2)},
 ];
@@ -727,8 +851,9 @@ function refreshHeader(){
   const due=dueMistakes().length;
   const items=[["home","🏠","الرئيسية"],["map","🗺️","الخريطة"],
     ["notebook","📕","دفتر الأخطاء"],["exam","📝","المحاكاة"]];
+  const activeView=currentView.startsWith("paper")?"exam":currentView;
   $("#bottomNav").innerHTML=items.map(([v,ic,l])=>
-    `<button class="${currentView===v?"on":""}" data-view="${v}" aria-label="${l}"${currentView===v?' aria-current="page"':""}>
+    `<button class="${activeView===v?"on":""}" data-view="${v}" aria-label="${l}"${activeView===v?' aria-current="page"':""}>
      ${v==="notebook"&&due?`<span class="due">${ar(due)}</span>`:""}<span class="ic">${ic}</span>${l}</button>`).join("");
   $("#bottomNav").querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
     const v=b.dataset.view;
@@ -738,7 +863,11 @@ function refreshHeader(){
     else renderExamSetup();
   }));
 }
-function go(view){clearExamTimer();reviewQid=null;currentView=view;refreshHeader();window.scrollTo(0,0);}
+function go(view){clearExamTimer();reviewQid=null;currentView=view;
+  const paperMode=view==="paper"||view==="paper-print";
+  document.body.classList.toggle("paper-mode",paperMode);
+  document.documentElement.classList.toggle("paper-mode",paperMode);
+  refreshHeader();window.scrollTo(0,0);}
 
 /* ---------- إحصاءات العوالم والدروس ---------- */
 function chapterStats(n){
@@ -984,6 +1113,10 @@ function renderHome(scrollMap){
       <p>اختبار مؤقّت بلا تلميحات بشكل ورقة الاختبار، مع تقرير درجة وإعادة للأسئلة الخاطئة.</p>
       <button class="btn pink" id="examBtn">ابدأ محاكاة</button>
     </div>
+    <div class="card" style="border-color:#111"><h3>🖨️ الورقة الحقيقية</h3>
+      <p>ورقة اختبار مطبوعة أبيض وأسود بترويسة رسمية وتعليمات ومؤقّت وتسليم نهائي، ثم تصحيح بالقلم الأحمر وختم درجة — بلا تلميحات ولا ألوان مساعدة.</p>
+      <button class="btn paper-btn" id="paperBtn">ادخل وضع الورقة الحقيقية</button>
+    </div>
     <div class="card"><h3>👨‍👩‍👦 لوحة الأهل</h3>
       <p>بطاقة هادئة واحدة: نسبة الجاهزية، وأضعف درس، وما يُراجَع الليلة.</p>
       <button class="btn blue" id="readyBtn">افتح لوحة الأهل</button>
@@ -1043,6 +1176,7 @@ function renderHome(scrollMap){
   });
   $("#nbBtn").addEventListener("click",renderNotebook);
   $("#examBtn").addEventListener("click",renderExamSetup);
+  $("#paperBtn").addEventListener("click",renderPaperSetup);
   $("#readyBtn").addEventListener("click",renderReadiness);
   $("#shopBtn").addEventListener("click",renderShop);
   const doSearch=()=>{
@@ -1996,6 +2130,14 @@ function renderExamSetup(){
   app.innerHTML=`
   <h2 class="section">📝 محاكاة الاختبار المدرسي</h2>
   <p>ورقة اختبار مؤقّتة بلا تلميحات ولا عملات أثناء الحل، كما في المدرسة تمامًا. بعد التسليم يصلك تقرير بالدرجة، وتدخل الأسئلة الخاطئة دفتر الأخطاء، ويمكنك إعادة الخاطئة فقط.</p>
+  <section class="paper-hero">
+    <h2>🖨️ وضع الورقة الحقيقية</h2>
+    <p>محاكاة بصورة ورقة اختبار مطبوعة أبيض وأسود، بلا تلميحات ولا ألوان مساعدة،
+    عشان تتعود شكل الاختبار الفعلي ورهبته: ترويسة رسمية وتعليمات ومؤقّت وتسليم نهائي،
+    وبعدها تصحيح بالقلم الأحمر وختم درجة وشرح، والأخطاء تدخل دفتر الأخطاء.
+    ونسخة طباعة مع مسودة ومفتاح إجابات لولي الأمر لا يُطبع.</p>
+    <button class="btn paper-btn" id="paperBtn2">🖨️ ادخل وضع الورقة الحقيقية</button>
+  </section>
   <div class="card">
     <div class="toolbar">
       <label style="font-weight:900">النطاق:
@@ -2012,7 +2154,8 @@ function renderExamSetup(){
   </div>
   ${G.exams.length?`<h2 class="section">نتائجك السابقة</h2>
     <table class="data"><tr><th>النطاق</th><th>الدرجة</th><th>النسبة</th></tr>
-    ${G.exams.slice(-8).reverse().map(e=>`<tr><td>${esc(e.scope)}</td><td>${ar(e.score)} من ${ar(e.total)}</td><td>${ar(e.pct)}٪</td></tr>`).join("")}</table>`:""}`;
+    ${G.exams.slice(-8).reverse().map(e=>`<tr><td>${e.type==="paper"?"🖨️ ":""}${esc(e.scope)}</td><td>${ar(e.score)} من ${ar(e.total)}</td><td>${ar(e.pct)}٪</td></tr>`).join("")}</table>`:""}`;
+  $("#paperBtn2").addEventListener("click",renderPaperSetup);
   $("#startExamBtn").addEventListener("click",()=>{
     const scope=$("#examScope").value,count=+$("#examCount").value;
     let pool,label;
@@ -2134,6 +2277,574 @@ function startExam(items,label,bossChapter,opts){
     $("#backHomeBtn").addEventListener("click",renderHome);
     $("#nbBtn2").addEventListener("click",renderNotebook);
   }
+}
+
+
+/* ---------- وضع الورقة الحقيقية: محاكاة بصورة ورقة اختبار مطبوعة ----------
+   الأسئلة كلها من بطاقات الكتاب في اللعبة نفسها، بلا اختراع أسئلة جديدة:
+   فقرات اختيار تُكمل فراغًا من خطوات الحل وتُظلَّل دوائرها، وفقرات مقالية
+   بصيغة سؤال الكتاب تُكتب على أسطر. لا تلميحات ولا ألوان مساعدة ولا عملات،
+   وبعد التسليم النهائي تصحيح بالقلم الأحمر وختم درجة وشرح، والأخطاء تدخل
+   دفتر الأخطاء. ورقة كل نطاق ثابتة في يومها (على الشاشة وللطباعة معًا)
+   وتتجدد في اليوم التالي. */
+const PAPER_LETTERS=["أ","ب","ج","د"];
+const PAPER_SCOPES=[
+ {id:"all",icon:"🖨️",title:"الورقة الشاملة",sub:"كل منهج لغتي الجميلة — الجزء الأول",
+  minutes:60,items:25,marks:40,
+  desc:"أربعة أقسام: الفهم والمفردات والاستماع، ثم الإملاء، ثم النحو والصرف، ثم الأساليب والتواصل والتعبير."},
+ {id:"unit",icon:"👑",title:"ورقة اختبار الوحدة",sub:"أسئلة اختبار الوحدة الأولى من الكتاب",
+  minutes:45,items:18,marks:36,
+  desc:"أسئلة اختبار الوحدة نفسها من صفحات الكتاب ١٥٦ – ١٦٠، بصورة ورقة مطبوعة كاملة."},
+ {id:"reading",icon:"📖",title:"ورقة الفهم والمفردات",sub:"الفهم القرائي والمفردات والاستماع والشعر",
+  minutes:60,items:22,marks:40,
+  desc:"تدريب مركز على فهم النصوص ومعاني الكلمات والاستماع وفهم الشعر."},
+ {id:"spelling",icon:"🏰",title:"ورقة الإملاء والهمزات",sub:"الظاهرة الإملائية وهمزتا الوصل والقطع",
+  minutes:60,items:22,marks:40,
+  desc:"تدريب مركز على الهمزات والظواهر الإملائية التي درستها في الكتاب."},
+ {id:"grammar",icon:"🏙️",title:"ورقة النحو والصرف",sub:"الوظيفة النحوية والمشتقات ومراجعة المكتسبات",
+  minutes:60,items:22,marks:40,
+  desc:"كان وإن وأخواتهما، واسم الفاعل واسم المفعول واسم الآلة، ومراجعة المكتسبات."},
+ {id:"expression",icon:"✍️",title:"ورقة الأساليب والتعبير",sub:"الأساليب اللغوية والتواصل والتلخيص وبنية النص",
+  minutes:60,items:22,marks:40,
+  desc:"أساليب المدح والذم والتعجب والاستثناء، والتواصل الكتابي والتلخيص ووصف الشخصية."},
+];
+let PAPER=null;
+let paperName=(G.heroName&&G.heroName!=="بطل")?G.heroName:"",paperClass="";
+const paperMarksWord=m=>m===1?"درجة واحدة":m===2?"درجتان":ar(m)+" درجات";
+const paperChipMarks=m=>m===1?"درجة":m===2?"درجتان":ar(m)+" درجات";
+function paperHijriToday(){
+  try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"})
+    .format(new Date()).replace(/[0-9]/g,d=>ARD[d]);}catch(e){return "";}
+}
+function paperGroup(rec){
+  const k=rec.kind||"";
+  if(/إملاء|ترقيم/.test(k))return "spelling";
+  if(["نحو","وظيفة نحوية","صنف لغوي","إعراب","صرف","مراجعة المكتسبات"].includes(k))return "grammar";
+  if(["فهم قرائي","مفردات","استراتيجية قرائية","استخراج من النص","فهم شعري","تذوق شعري",
+      "تحليل","تصفح","قراءة وفهم","قراءة","استماع","نص شعري"].includes(k))return "reading";
+  return "expression";
+}
+const PAPER_BAD_KINDS=new Set(["رسم كتابي","إلقاء شعري","نشاط أسري","مشروع","واجب منزلي",
+  "تقويم ذاتي","قراءة جهرية","قراءة صامتة","بحث","بحث وإلقاء","بحث وكتابة","تواصل شفهي",
+  "نشاط شفهي","تعبير بالرسم","إثراء","أتعلم وأتسلى","ملاحظة خط"]);
+const PAPER_BAD_PHRASE=/المظلل|الملون|بالأحمر|بالأزرق|بالأصفر|الصفحة السابقة|الصفحة التالية|النص السابق|القطعة السابقة|بالتعاون|مجموعتي|زملائي|من بجانبي|دفتري|أسرتي|يُملى|يملى|يُمليه|أعلاه|أدناه|معجمي اللغوي|أعود إلى|صفحات التهيئة|الجدول المصاحب|أملأ الجدول|املأ الجدول|في الجدول|أكمل الخريطة|الطريقتين السابقتين|على نمط المثال|النموذج الثالث|الفقرة الأولى|الفقرة الثانية|في الفقرة|قراءة تمشيطية|شفهي/;
+function paperEligible(rec,type,unitPaper){
+  if(!rec||PAPER_BAD_KINDS.has(rec.kind))return false;
+  const q=(rec.question||"").trim();
+  if(q.length<10||q.length>560)return false;
+  if(/يُملى|يملى|يُمليه/.test(q))return false; /* الإملاء المسموع يحتاج معلمًا يملي */
+  if(!unitPaper&&PAPER_BAD_PHRASE.test(q))return false;
+  /* سؤال يحيل إلى نص غير مطبوع في الورقة لا يصلح للورقة الحقيقية */
+  if(!unitPaper&&/(النص|القطعة|الفقرة) الآتي/.test(q)&&q.length<260)return false;
+  if(type==="written"){
+    const ans=(rec.answerText||"").replace(/^الإجابة:\s*/,"").trim();
+    return ans.length>=18&&!/أرسم|ألقي|أقرأ جهر/.test(q);
+  }
+  return rec.steps.some(st=>st.key&&st.key.split(/\s+/).length<=4&&st.text.length<=300);
+}
+function paperChoiceStep(rec,seed){
+  const cand=rec.steps.map((st,i)=>i).filter(i=>{
+    const st=rec.steps[i];
+    return st.key&&st.key.split(/\s+/).length<=4&&st.text.length<=300
+      &&!PAPER_BAD_PHRASE.test(st.text)&&!/جدول|خريطة|معجمي/.test(st.text)
+      &&!["تناسب السياق","علامة الصح","علامة الخطأ"].includes(norm(st.key));
+  });
+  for(const si of seededShuffle(cand,seed+"#steps#"+rec.qid).slice(0,4)){
+    const options=makeOptions(rec,si,seed);
+    if(options.length===4&&options.every(o=>o.length<=90))
+      return {stepIdx:si,options};
+  }
+  return null;
+}
+function paperPick(pool,count,type,seed,used,marks){
+  const shuffled=seededShuffle(pool,seed+"#"+type);
+  const out=[],lessonCount={};
+  for(let pass=0;pass<2&&out.length<count;pass++){
+    for(const rec of shuffled){
+      if(out.length>=count)break;
+      if(used.has(rec.qid)||!paperEligible(rec,type,false))continue;
+      if(pass===0&&(lessonCount[rec.lesson]||0)>=2)continue;
+      if(type==="choice"){
+        const cs=paperChoiceStep(rec,seed);
+        if(!cs)continue;
+        out.push({rec,type,marks,stepIdx:cs.stepIdx,options:cs.options,
+          chosen:null,input:"",verdict:undefined});
+      }else{
+        out.push({rec,type,marks,stepIdx:null,options:[],
+          chosen:null,input:"",verdict:undefined});
+      }
+      used.add(rec.qid);
+      lessonCount[rec.lesson]=(lessonCount[rec.lesson]||0)+1;
+    }
+  }
+  return out;
+}
+function buildPaper(scopeId){
+  const scope=PAPER_SCOPES.find(s=>s.id===scopeId)||PAPER_SCOPES[0];
+  const seed="paper#"+scope.id+"#"+todayStr();
+  const used=new Set();
+  let sections=[];
+  if(scope.id==="unit"){
+    const spec=[
+      {title:"السؤال الأول: الفهم القرائي",qids:["156:0","156:1","157:0"],written:["156:0","156:1","157:0"]},
+      {title:"السؤال الثاني: الإملاء والأساليب والمشتقات",qids:["157:1","157:2","157:3","157:4","157:5"],written:[]},
+      {title:"السؤال الثالث: الوظيفة النحوية",qids:["158:0","158:1","158:2","158:3","158:4","158:5","158:6"],written:["158:0"]},
+      {title:"السؤال الرابع: الإملاء والمشتقات",qids:["159:0","160:0","160:1"],written:["159:0","160:1"]},
+    ];
+    sections=spec.map(s=>({title:s.title,items:s.qids.map(qid=>{
+      const rec=QINDEX.get(qid);if(!rec||!paperEligible(rec,"written",true))return null;
+      if(!s.written.includes(qid)){
+        const cs=paperChoiceStep(rec,seed);
+        if(cs)return {rec,type:"choice",marks:2,stepIdx:cs.stepIdx,options:cs.options,
+          chosen:null,input:"",verdict:undefined};
+      }
+      return {rec,type:"written",marks:2,stepIdx:null,options:[],
+        chosen:null,input:"",verdict:undefined};
+    }).filter(Boolean)}));
+  }else if(scope.id==="all"){
+    const spec=[
+      {title:"السؤال الأول: الفهم والمفردات والاستماع",group:"reading",choice:5,written:1},
+      {title:"السؤال الثاني: الظاهرة الإملائية",group:"spelling",choice:5,written:1},
+      {title:"السؤال الثالث: الوظيفة النحوية والصرف",group:"grammar",choice:6,written:1},
+      {title:"السؤال الرابع: الأساليب والتواصل والتعبير",group:"expression",choice:4,written:2},
+    ];
+    sections=spec.map(s=>{
+      const pool=QLIST.filter(r=>paperGroup(r)===s.group);
+      return {title:s.title,items:[
+        ...paperPick(pool,s.choice,"choice",seed+"#"+s.group,used,1),
+        ...paperPick(pool,s.written,"written",seed+"#"+s.group,used,4),
+      ]};
+    });
+  }else{
+    const pool=QLIST.filter(r=>paperGroup(r)===scope.id);
+    sections=[
+      {title:"السؤال الأول: اختر الإجابة الصحيحة",
+       items:paperPick(pool,16,"choice",seed,used,1)},
+      {title:"السؤال الثاني: أجب كتابة",
+       items:paperPick(pool,6,"written",seed,used,4)},
+    ];
+  }
+  sections=sections.filter(s=>s.items.length);
+  const items=[];
+  sections.forEach(s=>{s.marks=s.items.reduce((a,it)=>a+it.marks,0);
+    s.items.forEach(it=>{it.section=s.title;it.index=items.length;items.push(it);});});
+  return {scope,seed,sections,items,minutes:scope.minutes,
+    totalMarks:items.reduce((a,it)=>a+it.marks,0),
+    startedAt:0,endsAt:0,submitted:false,saved:false,timeUp:false,usedMin:0,
+    warned15:false,warned5:false};
+}
+function paperSectionNote(section){
+  const hasChoice=section.items.some(it=>it.type==="choice");
+  const hasWritten=section.items.some(it=>it.type==="written");
+  if(hasChoice&&hasWritten)
+    return "أكمل الفراغ في فقرات الاختيار بتظليل دائرة الإجابة الصحيحة، واكتب إجابتك على الأسطر في الفقرات المقالية.";
+  if(hasChoice)return "أكمل الفراغ في كل فقرة باختيار الإجابة الصحيحة وتظليل دائرتها.";
+  return "اكتب إجابتك كاملة على الأسطر المخصصة، واضبط أواخر الكلمات حيث يلزم.";
+}
+function paperQuestionHTML(it,mode){
+  const live=mode==="exam",report=mode==="report";
+  const pen=report&&typeof it.verdict==="boolean"
+    ?`<span class="rp-pen ${it.verdict?"ok":"bad"}" aria-label="${it.verdict?"صحيحة":"خاطئة"}">${it.verdict?"✓":"✗"}</span> `:"";
+  const chip=it.marks!==1?`<span class="rp-marks">${paperChipMarks(it.marks)}</span>`:"";
+  let body="";
+  if(it.type==="choice"){
+    const key=it.rec.steps[it.stepIdx].key;
+    const wide=it.options.some(o=>o.length>26);
+    body=`<p class="rp-complete">${blankStepHtml(it.rec.steps[it.stepIdx])}</p>
+    <div class="rp-opts${wide?" wide":""}">${it.options.map((o,oi)=>{
+      const picked=report&&it.chosen!==null&&norm(it.chosen)===norm(o);
+      const cls=report
+        ?(picked&&it.verdict===false?" picked rp-wrongpick":picked?" picked":"")
+          +(norm(o)===norm(key)&&it.verdict===false?" rp-correct":"")
+        :"";
+      return `<label class="rp-opt${cls}" data-q="${it.index}" data-opt="${esc(o)}">
+        <input type="radio" name="pq-${it.index}" value="${esc(o)}"${live?"":" disabled"}${picked?" checked":""}>
+        <span class="rp-circle">${PAPER_LETTERS[oi]}</span><span>${esc(o)}</span></label>`;
+    }).join("")}</div>`;
+  }else{
+    body=`<div class="rp-answer"><textarea data-q="${it.index}" rows="${it.marks>=4?5:4}"
+      aria-label="مكان كتابة الإجابة"${live?"":" readonly"}>${report?esc(it.input||""):""}</textarea></div>`;
+  }
+  return `<div class="rp-q" id="pq-${it.index}">${chip}
+    <div>${pen}<span class="rp-qnum">${ar(it.index+1)}-</span> ${esc(it.rec.question)}</div>
+    ${body}</div>`;
+}
+function paperSheetHTML(paper,mode){
+  const today=paperHijriToday();
+  return `<section class="real-paper" aria-label="ورقة اختبار ${esc(paper.scope.title)}">
+  <div class="rp-frame">
+    <div class="rp-head">
+      <div class="rp-kingdom">المملكة العربية السعودية<br>وزارة التعليم</div>
+      <h2>أسئلة اختبار مادة لغتي الجميلة</h2>
+      <div class="rp-sub">${esc(paper.scope.title)} — ${esc(paper.scope.sub)}</div>
+      <div class="rp-meta">
+        <span>المادة: لغتي الجميلة</span>
+        <span>الصف: السادس الابتدائي</span>
+        <span>الفصل الدراسي: الأول</span>
+        <span>الزمن: ${ar(paper.minutes)} دقيقة</span>
+        <span>الدرجة الكلية: ${ar(paper.totalMarks)}</span>
+        ${today?`<span>اليوم والتاريخ: ${esc(today)}</span>`:""}
+      </div>
+    </div>
+    <div class="rp-name-row">
+      <label>اسم الطالب: <input type="text" id="rpName" value="${esc(paperName)}" autocomplete="off"${mode==="report"?" readonly":""}></label>
+      <label class="short">الشعبة: <input type="text" id="rpClass" value="${esc(paperClass)}" autocomplete="off"${mode==="report"?" readonly":""}></label>
+    </div>
+    <div class="rp-instructions"><b class="t">تعليمات عامة</b>
+      <ol>
+        <li>اكتب اسمك وشعبتك في المكان المخصص أعلى الورقة.</li>
+        <li>اقرأ كل سؤال بعناية قبل الإجابة، وأجب عن جميع الأسئلة.</li>
+        <li>في فقرات الاختيار: ${mode==="print"?"ضع دائرة بقلمك حول حرف الإجابة الصحيحة.":"اضغط على حرف الإجابة الصحيحة فتُظلَّل دائرتها."}</li>
+        <li>في الأسئلة المقالية: اكتب إجابتك كاملة على الأسطر المخصصة، واضبط أواخر الكلمات حيث يلزم.</li>
+        <li>استعمل ورقة المسودة لترتيب أفكارك، ولا تُسلَّم المسودة مع الورقة.</li>
+        <li>راجع إجاباتك قبل التسليم، فلا رجوع إلى الورقة بعد تسليمها.</li>
+      </ol>
+    </div>
+    ${paper.sections.map(s=>`<div class="rp-section">
+      <div class="rp-section-head"><span>${esc(s.title)}</span><span>(${paperMarksWord(s.marks)})</span></div>
+      <div class="rp-section-note">${paperSectionNote(s)}</div>
+      ${s.items.map(it=>paperQuestionHTML(it,mode)).join("")}
+    </div>`).join("")}
+    <div class="rp-end">انتهت الأسئلة — بالتوفيق والنجاح</div>
+    <div class="rp-foot">ورقة تدريبية بصورة الاختبار من «مملكة لغتي» — ليست ورقة رسمية، وأسئلتها من أسئلة الكتاب في اللعبة.</div>
+  </div></section>`;
+}
+function bindPaperName(){
+  const n=$("#rpName"),c=$("#rpClass");
+  if(n)n.addEventListener("input",()=>{paperName=n.value;
+    if(paperName.trim()){G.heroName=paperName.trim().slice(0,30);saveG();}
+    const n2=$("#rpName2");if(n2)n2.value=paperName;});
+  if(c)c.addEventListener("input",()=>{paperClass=c.value;});
+}
+function renderPaperSetup(){
+  go("exam");
+  const past=G.exams.filter(e=>e.type==="paper").slice(-6).reverse();
+  app.innerHTML=`
+  <div class="toolbar"><button class="btn blue" id="paperHomeBtn">🗺️ الخريطة</button>
+    <button class="btn purple" id="paperExamBtn">📝 اختبار محاكاة</button></div>
+  <section class="paper-hero">
+    <h2>🖨️ وضع الورقة الحقيقية</h2>
+    <p>هنا لا لعبة ولا ألوان ولا تلميحات: ورقة بيضاء بصورة الاختبار المطبوع تمامًا،
+    بترويستها الرسمية وتعليماتها وأقسامها ودرجاتها ومؤقّتها. تظلّل دوائر الاختيار،
+    وتكتب إجاباتك المقالية على الأسطر، وتسلّم تسليمًا نهائيًا — ثم تُصحَّح ورقتك
+    بالقلم الأحمر ويُختم عليها بالدرجة، وتدخل أخطاؤك دفتر الأخطاء، ويظهر لك الشرح فقرة فقرة.</p>
+    <p><b>اختر ورقة وابدأ على الشاشة، أو اطبعها وحلّها بقلمك على الورق.</b>
+    أسئلة كل ورقة من أسئلة الكتاب في اللعبة نفسها، وورقة اليوم ثابتة على الشاشة وللطباعة معًا وتتجدد غدًا.</p>
+  </section>
+  <div class="paper-rules"><b>قواعد الورقة الحقيقية:</b>
+    <ol>
+      <li>مؤقّت صارم، وينبّهك المراقب قبل النهاية بربع ساعة ثم بخمس دقائق، وتُسلَّم الورقة تلقائيًا عند انتهاء الوقت.</li>
+      <li>لا تلميحات ولا عملات ولا قلوب ولا شرح قبل التسليم — كما في قاعة الاختبار تمامًا.</li>
+      <li>التسليم نهائي: راجع إجاباتك قبل أن تضغط «تسليم الورقة».</li>
+      <li>الفقرات المقالية تقارنها بعد التسليم بالإجابة النموذجية وتصحّحها بأمانة كما يصحح المعلم، ثم تثبت درجتك وتُختم.</li>
+      <li>نسخة الطباعة تأتي مع ورقة مسودة مسطّرة، ومفتاح إجابات يبقى على الشاشة لولي الأمر ولا يُطبع.</li>
+    </ol>
+  </div>
+  <div class="cards">
+    ${PAPER_SCOPES.map(s=>`<article class="card" style="border-color:#111">
+      <h3>${s.icon} ${esc(s.title)}</h3>
+      <div class="meta">${esc(s.sub)}</div>
+      <p>${esc(s.desc)}</p>
+      <p class="meta">${ar(s.items)} فقرة • الدرجة ${ar(s.marks)} • الزمن ${ar(s.minutes)} دقيقة</p>
+      <div class="toolbar" style="margin-bottom:0">
+        <button class="btn paper-btn" data-paper-start="${s.id}">ابدأ الورقة على الشاشة</button>
+        <button class="btn blue" data-paper-print="${s.id}">نسخة للطباعة</button>
+      </div>
+    </article>`).join("")}
+  </div>
+  ${past.length?`<h2 class="section">أوراقك الحقيقية السابقة</h2>
+    <div class="page-list">${past.map(e=>
+      `<span class="page-chip">🖨️ ${esc(e.scope.replace(/^الورقة الحقيقية — /,""))}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>`:""}`;
+  $("#paperHomeBtn").addEventListener("click",renderHome);
+  $("#paperExamBtn").addEventListener("click",renderExamSetup);
+  app.querySelectorAll("[data-paper-start]").forEach(b=>
+    b.addEventListener("click",()=>startPaperExam(b.dataset.paperStart)));
+  app.querySelectorAll("[data-paper-print]").forEach(b=>
+    b.addEventListener("click",()=>renderPaperPrint(b.dataset.paperPrint)));
+}
+function startPaperExam(scopeId){
+  PAPER=buildPaper(scopeId);
+  PAPER.startedAt=Date.now();
+  PAPER.endsAt=Date.now()+PAPER.minutes*60000;
+  renderPaperExam();
+  toast("بدأ الاختبار — اكتب اسمك، واقرأ التعليمات، وبالتوفيق");
+}
+function buildPaperScratch(z){
+  z.innerHTML=`<div style="font-weight:900;color:#111">ورقة مسودة — اكتب بإصبعك أو القلم لترتيب أفكارك، ولا تُسلَّم مع الورقة:</div>
+    <canvas class="scratch" width="900" height="440" aria-label="ورقة مسودة للكتابة بالإصبع أو القلم"></canvas>
+    <div class="q-actions"><button class="btn" data-paper-eraser>🧽 ممحاة</button>
+    <button class="btn" data-paper-clear>🗑 امسح المسودة كلها</button></div>`;
+  const cv=z.querySelector("canvas"),ctx=cv.getContext("2d");
+  ctx.lineWidth=5;ctx.lineCap="round";ctx.strokeStyle="#111";
+  const drawLines=()=>{ctx.save();ctx.strokeStyle="#c9ccd1";ctx.lineWidth=2;
+    for(let y=70;y<440;y+=74){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}ctx.restore();};
+  drawLines();
+  let drawing=false,last=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*440/r.height};};
+  cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+  let erasing=false;
+  z.querySelector("[data-paper-eraser]").addEventListener("click",e=>{
+    erasing=!erasing;
+    ctx.strokeStyle=erasing?"#ffffff":"#111";ctx.lineWidth=erasing?34:5;
+    e.currentTarget.textContent=erasing?"✏️ قلم":"🧽 ممحاة";});
+  z.querySelector("[data-paper-clear]").addEventListener("click",()=>{
+    ctx.clearRect(0,0,900,440);drawLines();});
+}
+function renderPaperExam(){
+  if(!PAPER||PAPER.submitted)return renderPaperSetup();
+  go("paper");
+  app.innerHTML=`
+  <div class="paper-bar">
+    <span class="pb-title">${esc(PAPER.scope.title)} — لغتي الجميلة سادس</span>
+    <span class="pb-timer" id="paperTimer" role="timer" aria-label="الوقت المتبقي">${ar(PAPER.minutes)}:٠٠</span>
+    <span class="pb-count" id="paperCount"></span>
+    <span class="spacer"></span>
+    <button type="button" id="paperScratchBtn">ورقة مسودة</button>
+    <button type="button" id="paperQuit">خروج</button>
+    <button type="button" class="dark" id="paperSubmit">تسليم الورقة</button>
+  </div>
+  <details class="paper-nav-wrap"><summary>خريطة الأسئلة — اضغط رقمًا للانتقال إليه</summary>
+  <nav class="paper-nav" id="paperNav" aria-label="التنقل بين الأسئلة">
+    ${PAPER.items.map(it=>`<button type="button" data-goto="${it.index}"
+      title="السؤال ${ar(it.index+1)}">${ar(it.index+1)}</button>`).join("")}
+  </nav></details>
+  ${paperSheetHTML(PAPER,"exam")}
+  <div class="paper-scratch" id="paperScratch" hidden></div>
+  <div id="paperConfirmSlot"></div>`;
+  bindPaperName();
+  const answered=it=>it.type==="choice"?it.chosen!==null:!!(it.input&&it.input.trim());
+  const refresh=()=>{
+    const done=PAPER.items.filter(answered).length;
+    const c=$("#paperCount");
+    if(c)c.textContent="أجبت عن "+ar(done)+" من "+ar(PAPER.items.length);
+    app.querySelectorAll("#paperNav button").forEach(b=>
+      b.classList.toggle("done",answered(PAPER.items[+b.dataset.goto])));
+  };
+  app.querySelectorAll(".rp-opt input").forEach(inp=>
+    inp.addEventListener("change",()=>{
+      const lab=inp.closest(".rp-opt"),qi=+lab.dataset.q;
+      PAPER.items[qi].chosen=lab.dataset.opt;
+      app.querySelectorAll(`.rp-opt[data-q="${qi}"]`).forEach(x=>
+        x.classList.toggle("picked",x===lab));
+      refresh();
+    }));
+  app.querySelectorAll(".rp-answer textarea").forEach(inp=>
+    inp.addEventListener("input",()=>{
+      PAPER.items[+inp.dataset.q].input=inp.value;
+      refresh();
+    }));
+  app.querySelectorAll("#paperNav button").forEach(b=>
+    b.addEventListener("click",()=>{
+      const el=document.getElementById("pq-"+b.dataset.goto);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    }));
+  let scratchOpen=false;
+  $("#paperScratchBtn").addEventListener("click",e=>{
+    scratchOpen=!scratchOpen;
+    const z=$("#paperScratch");
+    if(scratchOpen&&!z.firstChild)buildPaperScratch(z);
+    z.hidden=!scratchOpen;
+    e.target.textContent=scratchOpen?"إخفاء المسودة":"ورقة مسودة";
+    if(scratchOpen)z.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  const confirmBox=(msg,okLabel,onOk)=>{
+    const slot=$("#paperConfirmSlot");
+    slot.innerHTML=`<div class="paper-confirm" role="alertdialog" aria-label="تأكيد">
+      <div>${msg}</div>
+      <div class="row"><button type="button" class="dark" id="pcOk">${okLabel}</button>
+      <button type="button" id="pcCancel">أكمل الحل</button></div></div>`;
+    $("#pcCancel").addEventListener("click",()=>{slot.innerHTML="";});
+    $("#pcOk").addEventListener("click",()=>{slot.innerHTML="";onOk();});
+  };
+  $("#paperSubmit").addEventListener("click",()=>{
+    const left=PAPER.items.filter(it=>!answered(it)).length;
+    confirmBox(left
+      ?"بقي <b>"+ar(left)+"</b> من الأسئلة بلا إجابة. التسليم نهائي ولا رجوع إلى الورقة بعده — هل تسلّم الآن؟"
+      :"أجبت عن الأسئلة كلها. التسليم نهائي ولا رجوع إلى الورقة بعده — هل تسلّم الآن؟",
+      "نعم، سلّم الورقة",()=>submitPaper(false));
+  });
+  $("#paperQuit").addEventListener("click",()=>
+    confirmBox("الخروج الآن ينهي الاختبار وتضيع إجاباتك في هذه الورقة. هل تخرج فعلًا؟",
+      "نعم، اخرج",()=>{clearExamTimer();PAPER=null;renderPaperSetup();}));
+  const tick=()=>{
+    if(!PAPER||PAPER.submitted)return;
+    const left=Math.max(0,PAPER.endsAt-Date.now());
+    const mm=Math.floor(left/60000),ss=Math.floor((left%60000)/1000);
+    const el=$("#paperTimer");
+    if(el){
+      el.textContent=ar(mm)+":"+ar(String(ss).padStart(2,"0"));
+      el.classList.toggle("low",left<5*60000);
+    }
+    if(!PAPER.warned15&&left<=15*60000&&left>5*60000){
+      PAPER.warned15=true;
+      toast("تنبيه المراقب: تبقّى ربع ساعة على نهاية الاختبار");
+    }
+    if(!PAPER.warned5&&left<=5*60000&&left>0){
+      PAPER.warned5=true;
+      toast("تنبيه المراقب: تبقّى خمس دقائق — راجع إجاباتك وظلّل ما بقي");
+    }
+    if(left<=0)submitPaper(true);
+  };
+  clearExamTimer();
+  examTimer=setInterval(tick,1000);tick();
+  refresh();
+  window.scrollTo(0,0);
+}
+function submitPaper(timeUp){
+  if(!PAPER||PAPER.submitted)return;
+  PAPER.submitted=true;
+  PAPER.timeUp=!!timeUp;
+  PAPER.usedMin=Math.max(1,Math.round((Date.now()-PAPER.startedAt)/60000));
+  clearExamTimer();
+  PAPER.items.forEach(it=>{
+    if(it.type==="choice"){
+      const key=it.rec.steps[it.stepIdx].key;
+      it.verdict=it.chosen!==null&&norm(it.chosen)===norm(key);
+    }else{
+      it.verdict=(it.input&&it.input.trim())?null:false;
+    }
+  });
+  if(timeUp)toast("انتهى الوقت — سُلّمت الورقة تلقائيًا كما في قاعة الاختبار");
+  renderPaperReport();
+}
+function renderPaperReport(keepScroll){
+  if(!PAPER||!PAPER.submitted)return renderPaperSetup();
+  const scrollY=keepScroll?window.scrollY:0;
+  go("exam");
+  const pending=PAPER.items.filter(it=>it.verdict===null).length;
+  const earned=PAPER.items.reduce((s,it)=>s+(it.verdict?it.marks:0),0);
+  const pct=PAPER.totalMarks?Math.round(earned/PAPER.totalMarks*100):0;
+  const rightCount=PAPER.items.filter(it=>it.verdict===true).length;
+  if(!pending&&!PAPER.saved){
+    PAPER.saved=true;
+    G.exams.push({scope:"الورقة الحقيقية — "+PAPER.scope.title,score:earned,
+      total:PAPER.totalMarks,pct,date:todayStr(),type:"paper"});
+    if(G.exams.length>30)G.exams=G.exams.slice(-30);
+    PAPER.items.forEach(it=>{
+      if(!it.verdict)G.mistakes[it.rec.qid]={stage:0,due:addDays(new Date(),1)};
+    });
+    touchStreak();saveG();checkBadges();saveG();refreshHeader();
+  }
+  const secs=PAPER.sections.map(s=>{
+    const got=s.items.reduce((a,it)=>a+(it.verdict?it.marks:0),0);
+    const right=s.items.filter(it=>it.verdict===true).length;
+    return {title:s.title,got,max:s.marks,right,n:s.items.length};
+  });
+  const weak=[...new Set(PAPER.items.filter(it=>it.verdict===false)
+    .map(it=>it.rec.kind+" — "+it.rec.lesson))];
+  app.innerHTML=`
+  <div class="toolbar"><button class="btn blue" id="paperHomeBtn2">🗺️ الخريطة</button>
+    <button class="btn paper-btn" id="paperAgainBtn">🖨️ ورقة حقيقية أخرى</button>
+    <button class="btn pink" id="paperNoteBtn">📕 دفتر الأخطاء</button></div>
+  <section class="paper-score">
+    <div class="rp-stamp${pending?" pending":""}"><div><b>${ar(earned)}⁄${ar(PAPER.totalMarks)}</b>
+      <span>${pending?"الدرجة حتى الآن":"الدرجة"} (${ar(pct)}٪)</span></div></div>
+    <div style="flex:1;min-width:240px">
+      <h2 class="section" style="margin:0 0 4px;color:#111">${pending?"أكمل تصحيح ورقتك يا بطل"
+        :pct>=90?"ممتاز! ورقة تليق ببطل 🏆"
+        :pct>=75?"جيد جدًا! راجع أخطاءك وستصل للقمة 💪"
+        :pct>=50?"بداية طيبة — دفتر الأخطاء سيقويك 📕"
+        :"لا بأس، كل بطل يتعثر ثم يقوم 🦸"}</h2>
+      <p style="margin:4px 0">${paperName?"الطالب: <b>"+esc(paperName)+"</b> • ":""}${esc(PAPER.scope.title)}<br>
+      فقرات صحيحة: ${ar(rightCount)} من ${ar(PAPER.items.length)} •
+      ${PAPER.timeUp?"انتهى الوقت وسُلّمت الورقة تلقائيًا":"أنهيت الورقة في "+ar(PAPER.usedMin)+" دقيقة من "+ar(PAPER.minutes)}.</p>
+      <p style="margin:4px 0">${pending
+        ?"بقي "+ar(pending)+" فقرة مقالية: قارن إجابتك بالإجابة النموذجية أسفل وصحّح بأمانة كما يصحح المعلم — إذا كتبت الفكرة الأساسية كاملة فهي صحيحة — ثم تثبت درجتك النهائية وتُختم."
+        :"الفقرات الخاطئة دخلت دفتر الأخطاء تلقائيًا لتراجعها غدًا، ويمكنك مراجعة كل سؤال في صفحته من الكتاب."}</p>
+    </div>
+  </section>
+  <h2 class="section">كشف درجات الأقسام</h2>
+  <table class="rp-table"><thead><tr><th>القسم</th><th>الدرجة</th><th>فقرات صحيحة</th></tr></thead>
+  <tbody>${secs.map(s=>`<tr><td>${esc(s.title)}</td>
+    <td><b>${ar(s.got)}</b> من ${ar(s.max)}</td>
+    <td>${ar(s.right)} من ${ar(s.n)}</td></tr>`).join("")}</tbody></table>
+  ${weak.length&&!pending?`<div class="empty" style="text-align:right;margin-top:16px">
+    <b>🎯 مهارات ودروس تحتاج تقوية:</b> ${weak.map(esc).join("، ")}.
+    راجعها غدًا من دفتر الأخطاء حتى تتقنها ذهبيًا 🌟</div>`:""}
+  <h2 class="section">ورقتك بعد التصحيح بالقلم الأحمر</h2>
+  ${paperSheetHTML(PAPER,"report")}
+  <h2 class="section">التصحيح والشرح فقرة فقرة</h2>
+  ${PAPER.items.map(it=>{
+    const key=it.type==="choice"?it.rec.steps[it.stepIdx].key:"";
+    const letter=it.type==="choice"
+      ?PAPER_LETTERS[it.options.findIndex(o=>norm(o)===norm(key))]:"";
+    const mine=it.type==="choice"?(it.chosen||""):(it.input||"").trim();
+    const model=(it.rec.answerText||"").replace(/^الإجابة:\s*/,"").trim();
+    return `<div class="paper-result ${it.verdict===true?"ok":it.verdict===false?"bad":"pending"}">
+    <div><b>${it.verdict===true?"✅":it.verdict===false?"❌":"✏️"} السؤال ${ar(it.index+1)}</b>
+      <span class="meta">${esc(it.section)} • ${esc(it.rec.kind)} • ${esc(it.rec.lesson)} (صفحة ${ar(it.rec.page)}) • ${paperChipMarks(it.marks)}</span></div>
+    <div class="question" style="margin-top:8px">${esc(it.rec.question)}</div>
+    ${it.type==="choice"?`<div>${it.rec.steps[it.stepIdx].html}</div>`:""}
+    <div>إجابتك: <b>${mine?esc(mine):"— بلا إجابة —"}</b></div>
+    <div class="answer" style="margin:8px 0"><b>الإجابة النموذجية:</b>
+      ${letter?"("+letter+") ":""}${it.type==="choice"?esc(key)+" — ":""}${esc(model)}</div>
+    <details ${it.verdict===true?"":"open"}><summary>👣 خطوات الحل والشرح</summary>
+      <ol class="steps">${it.rec.steps.map(st=>`<li>${st.html}</li>`).join("")}</ol>
+      ${it.verdict===true?"":ruleCardHtml(it.rec.kind,it.rec.chapter)}</details>
+    ${it.verdict===null?`<div class="toolbar"><span style="font-weight:900">هل إجابتك صحيحة؟ صحّح بأمانة:</span>
+      <button class="btn green" data-paper-mark="${it.index}:1">✅ صحيحة</button>
+      <button class="btn pink" data-paper-mark="${it.index}:0">❌ خاطئة</button></div>`:""}
+    ${it.verdict===false?`<button class="btn blue" data-paper-goto="${it.rec.qid}">راجع السؤال في الكتاب</button>`:""}
+  </div>`;}).join("")}`;
+  $("#paperHomeBtn2").addEventListener("click",renderHome);
+  $("#paperAgainBtn").addEventListener("click",renderPaperSetup);
+  $("#paperNoteBtn").addEventListener("click",renderNotebook);
+  app.querySelectorAll("[data-paper-mark]").forEach(b=>b.addEventListener("click",()=>{
+    const [i,v]=b.dataset.paperMark.split(":");
+    PAPER.items[+i].verdict=v==="1";
+    renderPaperReport(true);
+  }));
+  app.querySelectorAll("[data-paper-goto]").forEach(b=>b.addEventListener("click",()=>{
+    const r=QINDEX.get(b.dataset.paperGoto);if(r)renderPage(r.page,r.qid,true);}));
+  window.scrollTo(0,scrollY);
+}
+function renderPaperPrint(scopeId){
+  const paper=buildPaper(scopeId);
+  go("paper-print");
+  app.innerHTML=`
+  <div class="paper-bar">
+    <span class="pb-title">نسخة طباعة — ${esc(paper.scope.title)}</span>
+    <span class="pb-count">اطبع من متصفحك أو جهازك: مشاركة ← طباعة، أو Ctrl+P</span>
+    <span class="spacer"></span>
+    <button type="button" id="paperKeyBtn">مفتاح الإجابات (لولي الأمر)</button>
+    <button type="button" class="dark" id="paperBackBtn">رجوع</button>
+  </div>
+  ${paperSheetHTML(paper,"print")}
+  <section class="rp-scratch-sheet" aria-label="ورقة مسودة">
+    <h3>ورقة مسودة</h3>
+    <div class="rp-name-row"><label>اسم الطالب: <input type="text" id="rpName2" value="${esc(paperName)}" autocomplete="off"></label></div>
+    <div class="rp-scratch-lines"></div>
+  </section>
+  <section class="rp-key no-print" id="paperKey" hidden>
+    <h3 style="margin-top:0">مفتاح إجابات ${esc(paper.scope.title)} — لولي الأمر، لا يُطبع مع الورقة</h3>
+    ${paper.sections.map(s=>`<p><b>${esc(s.title)}</b> (${paperMarksWord(s.marks)})<br>
+      ${s.items.map(it=>{
+        if(it.type==="choice"){
+          const key=it.rec.steps[it.stepIdx].key;
+          const letter=PAPER_LETTERS[it.options.findIndex(o=>norm(o)===norm(key))];
+          return `${ar(it.index+1)}- (${letter}) ${esc(key)}`;
+        }
+        const model=(it.rec.answerText||"").replace(/^الإجابة:\s*/,"").trim();
+        return `${ar(it.index+1)}- ${esc(model)}`;
+      }).join(" &nbsp;•&nbsp; ")}</p>`).join("")}
+  </section>`;
+  bindPaperName();
+  const n2=$("#rpName2");
+  if(n2)n2.addEventListener("input",()=>{paperName=n2.value;
+    const n1=$("#rpName");if(n1)n1.value=paperName;});
+  $("#paperBackBtn").addEventListener("click",renderPaperSetup);
+  $("#paperKeyBtn").addEventListener("click",e=>{
+    const k=$("#paperKey");
+    k.hidden=!k.hidden;
+    e.target.textContent=k.hidden?"مفتاح الإجابات (لولي الأمر)":"إخفاء مفتاح الإجابات";
+    if(!k.hidden)k.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  window.scrollTo(0,0);
 }
 
 /* ---------- لوحة الجاهزية ---------- */
