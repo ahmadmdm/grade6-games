@@ -102,7 +102,7 @@ svg{max-width:100%;height:auto}
 .step-hidden{display:none!important}
 .done-btn.done{background:#d3f4e2;color:#077a58;box-shadow:none;border:2px solid var(--green)}
 .nav-row{display:flex;justify-content:space-between;gap:10px;margin:22px 0;flex-wrap:wrap}
-.toast{position:fixed;bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));right:50%;transform:translateX(50%) translateY(120px);background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:12px 28px;z-index:99;transition:transform .35s,opacity .35s,visibility .35s;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:18px;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast{max-width:min(92vw,560px);position:fixed;bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));right:50%;transform:translateX(50%) translateY(120px);background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:12px 28px;z-index:99;transition:transform .35s,opacity .35s,visibility .35s;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:18px;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
 .toast.show{transform:translateX(50%) translateY(0);opacity:1;visibility:visible}
 .empty{background:#fff;border-radius:20px;padding:30px;text-align:center;color:#5a6b87;font-size:19px}
 @media(max-width:640px){body{font-size:17px}.hero{padding:24px 18px}.hero h1{font-size:31px}.logo{font-size:20px}.logo small{display:none}.eq{margin:8px 2px;font-size:19px}table.data th,table.data td{padding:4px 8px;font-size:15px}.q{padding:16px 14px}.continue-cta{font-size:19px}}
@@ -420,6 +420,124 @@ details.steps-fold>summary{cursor:pointer;font-weight:800;color:var(--blue-deep)
 .deep-body li{margin:9px 0}
 @media(max-width:640px){.deep-body{padding:4px 14px 14px;font-size:17px}.deep-btn{width:100%}}
 @media(max-width:640px){.central-options{grid-template-columns:1fr}.central-world{padding:16px}}
+
+/* ===== وضع الورقة الحقيقية: ورقة مطبوعة أبيض وأسود بلا ألوان مساعدة ===== */
+.btn.paper-btn{background:#fff;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #111}
+html.paper-mode,body.paper-mode{overflow-x:clip}
+body.paper-mode{background:#c9ced6}
+body.paper-mode header.top{display:none}
+body.paper-mode main{max-width:940px;padding-top:0}
+.paper-bar{position:sticky;top:0;z-index:60;background:#22262b;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;margin:0 -14px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.paper-bar .pb-title{font-weight:800;font-size:16px}
+.paper-bar .pb-timer{font-weight:900;font-size:23px;background:#000;border:1.5px solid #5b6470;border-radius:8px;padding:1px 18px;line-height:1.5}
+.paper-bar .pb-timer.low{background:#7a0c1d;border-color:#ff8fa3}
+.paper-bar .pb-count{font-size:15px;color:#d7dce3;font-weight:700}
+.paper-bar .spacer{flex:1}
+.paper-bar button{font-family:inherit;font-weight:800;font-size:16px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:8px 18px;min-height:46px;cursor:pointer}
+.paper-bar button.dark{background:#fff;color:#111}
+.paper-nav-wrap{max-width:860px;margin:12px auto 0;text-align:center}
+.paper-nav-wrap summary{cursor:pointer;display:inline-block;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:7px 20px;font-weight:800;font-size:15.5px;min-height:44px}
+.paper-nav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:12px 2px 0}
+body.paper-mode .toast{background:#22262b;border-radius:12px;font-size:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.paper-nav button{width:36px;height:36px;border:1.5px solid #6b7280;background:#fff;color:#111;border-radius:7px;font-weight:800;font-size:14.5px;padding:0;cursor:pointer;font-family:inherit}
+.paper-nav button.done{background:#22262b;color:#fff;border-color:#22262b}
+.real-paper{background:#fff;color:#111;max-width:860px;margin:16px auto 30px;padding:30px 34px 24px;border:1px solid #9aa0a6;box-shadow:0 16px 38px rgba(0,0,0,.3);font-family:'ArDigits','Noto Naskh Arabic',serif;font-size:19.5px;line-height:2}
+.real-paper .rp-frame{border:2.5px solid #111;outline:1px solid #111;outline-offset:5px;padding:20px 26px 16px}
+.rp-head{text-align:center;border-bottom:3px double #111;padding-bottom:12px;margin-bottom:8px}
+.rp-head .rp-kingdom{font-weight:700;font-size:18.5px;line-height:1.8}
+.rp-head h2{font-family:inherit;font-size:28px;margin:8px 0 0;font-weight:700;line-height:1.6}
+.rp-head .rp-sub{font-size:17px}
+.rp-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 22px;text-align:right;font-size:17.5px;margin-top:12px;line-height:1.95}
+.rp-name-row{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 2px;font-weight:700}
+.rp-name-row label{display:flex;align-items:baseline;gap:8px;flex:2 1 170px;min-width:0}
+.rp-name-row label.short{flex:1 1 90px;min-width:0}
+.rp-name-row input{flex:1;border:none;border-bottom:2px dotted #111;background:transparent;font:inherit;font-weight:700;padding:0 6px;min-width:0;width:100%;color:#111;border-radius:0}
+.rp-name-row input:focus{outline:none;border-bottom:2px solid #111;background:#f4f4f4}
+.rp-instructions{border:1.5px solid #111;padding:10px 20px 12px;margin:18px 0 4px;font-size:17.5px;line-height:1.95}
+.rp-instructions b.t{display:block;text-align:center;margin-bottom:2px}
+.rp-instructions ol{margin:4px 0;padding-inline-start:26px}
+.rp-section{margin-top:28px}
+.rp-section-head{background:#111;color:#fff;font-weight:700;font-size:20px;padding:5px 16px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-q{padding:13px 4px 15px;border-bottom:1px solid #c9ccd1;scroll-margin-top:118px}
+.rp-q:last-child{border-bottom:none}
+.rp-q .rp-qnum{font-weight:700}
+.rp-q .rp-marks{float:left;font-size:15px;border:1.5px solid #111;border-radius:999px;padding:0 13px;line-height:1.75;margin-top:5px;font-weight:700}
+.rp-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px;margin:10px 4px 2px}
+.rp-opts.wide{grid-template-columns:1fr 1fr}
+.rp-opt{display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px 10px;border:1.5px solid transparent;border-radius:8px;line-height:1.75;position:relative}
+.rp-opt:hover{border-color:#9aa0a6}
+.rp-opt input{position:absolute;opacity:0;pointer-events:none}
+.rp-opt .rp-circle{flex:none;width:35px;height:35px;border:2.2px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17.5px;line-height:1;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-opt.picked{border-color:#111;background:#f1f1f1}
+.rp-opt.picked .rp-circle{background:#111;color:#fff}
+.rp-opt:focus-within{outline:2.5px solid #111;outline-offset:2px}
+.rp-opt.rp-correct .rp-circle{border-color:#0b6e2f;color:#0b6e2f;box-shadow:0 0 0 2px #0b6e2f}
+.rp-opt.rp-wrongpick{border-color:#b3001b}
+.rp-opt.rp-wrongpick .rp-circle{background:#b3001b;border-color:#b3001b;color:#fff}
+.rp-answer{margin:10px 4px 2px}
+.rp-answer label{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.rp-answer input,.rp-answer textarea{border:none;background:transparent;font:inherit;font-weight:700;color:#111;padding:2px 8px;border-radius:0}
+.rp-answer input{flex:1;border-bottom:2px dotted #111;min-width:0}
+.rp-answer textarea{width:100%;min-width:0;resize:vertical;min-height:104px;line-height:35px;background-image:repeating-linear-gradient(transparent,transparent 34px,#b9bec6 34px,#b9bec6 35px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-answer input:focus,.rp-answer textarea:focus{outline:none;background-color:#f7f7f7}
+.real-paper .qfig{filter:grayscale(1);background:#fff;border:1.5px solid #111;border-radius:0;max-width:620px}
+.real-paper .qfig figcaption{color:#333}
+.real-paper table.data{width:100%}
+.real-paper table.data th,.real-paper table.data td{padding:4px 6px;font-size:15.5px;overflow-wrap:anywhere;background:#fff;color:#111;border-color:#111}
+.real-paper .blank{background:none;border:none;border-bottom:2px dotted #111;border-radius:0;color:transparent;min-width:78px;padding:0}
+.rp-end{text-align:center;font-weight:700;margin-top:26px;border-top:3px double #111;padding-top:13px}
+.rp-foot{text-align:center;font-size:14px;color:#444;margin-top:4px;line-height:1.8}
+.rp-pen{font-weight:900;font-size:22px;line-height:1}
+.rp-pen.ok{color:#0b6e2f}
+.rp-pen.bad{color:#b3001b}
+.paper-confirm{position:fixed;inset-inline:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:#fff;color:#111;border:2.5px solid #111;border-radius:14px;padding:16px 20px;box-shadow:0 16px 38px rgba(0,0,0,.4);max-width:640px;margin:auto;text-align:center;font-weight:700;font-size:18px;line-height:1.9}
+.paper-confirm .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.paper-confirm button{font-family:inherit;font-weight:800;font-size:17px;border:2px solid #111;border-radius:10px;padding:9px 24px;background:#fff;color:#111;min-height:50px;cursor:pointer}
+.paper-confirm button.dark{background:#111;color:#fff}
+.paper-scratch{max-width:860px;margin:0 auto 30px;background:#fff;border:1.5px dashed #555;padding:14px 18px}
+.paper-scratch .tool-row b{color:#111!important}
+.paper-scratch .btn{background:#fff!important;color:#111!important;border:2px solid #111;box-shadow:none!important;border-radius:10px}
+.paper-scratch .scratch{background:#fff;background-image:repeating-linear-gradient(transparent,transparent 33px,#d4d8de 33px,#d4d8de 34px);border:1.5px solid #9aa0a6;border-radius:0}
+.paper-hero{background:#fff;color:#111;border:2.5px solid #111;border-radius:6px;padding:24px 28px;margin:18px 0;box-shadow:8px 8px 0 #111}
+.paper-hero h2{font-family:'ArDigits','Noto Naskh Arabic',serif;font-size:31px;margin:0 0 4px;line-height:1.6}
+.paper-hero p{margin:6px 0}
+.paper-rules{background:#fff;border:2px solid #111;border-radius:6px;padding:16px 24px;margin:16px 0;line-height:2}
+.paper-rules ol{margin:6px 0;padding-inline-start:26px}
+.paper-score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#fff;border:2.5px solid #111;border-radius:6px;padding:20px 26px;margin:18px 0;box-shadow:8px 8px 0 #111;color:#111}
+.rp-stamp{flex:none;border:4px solid #b3001b;color:#b3001b;border-radius:50%;width:152px;height:152px;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);font-weight:900;line-height:1.35;padding:10px}
+.rp-stamp b{font-size:37px;display:block}
+.rp-stamp span{font-size:15.5px}
+table.rp-table{width:100%;border-collapse:collapse;background:#fff;color:#111;font-size:17.5px}
+.rp-table th,.rp-table td{border:1.5px solid #111;padding:8px 14px;text-align:right;line-height:1.8}
+.rp-table th{background:#111;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-key{background:#fff;border:2px dashed #555;border-radius:6px;padding:16px 24px;margin:0 auto 30px;max-width:860px;color:#111;line-height:2}
+.rp-scratch-sheet{background:#fff;color:#111;max-width:860px;margin:0 auto 30px;border:1px solid #9aa0a6;box-shadow:0 16px 38px rgba(0,0,0,.3);padding:26px 34px}
+.rp-scratch-sheet h3{text-align:center;font-family:'ArDigits','Noto Naskh Arabic',serif;margin:0 0 10px;font-size:23px}
+.rp-scratch-lines{height:820px;background-image:repeating-linear-gradient(transparent,transparent 39px,#c3c8cf 39px,#c3c8cf 40px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(max-width:760px){
+  .rp-opts{grid-template-columns:1fr 1fr}
+  .rp-opts.wide{grid-template-columns:1fr}
+  .real-paper{padding:12px 6px;font-size:18.5px}
+  .real-paper .rp-frame{padding:12px 10px 8px;outline-offset:3px}
+  .rp-meta{grid-template-columns:1fr 1fr}
+  .paper-bar{margin:0 -14px;gap:8px;padding:8px 10px}
+  .paper-bar .pb-title{display:none}
+  .paper-bar .pb-timer{font-size:20px;padding:1px 13px}
+  .paper-bar button{padding:7px 13px;font-size:15px;min-height:44px}
+  .rp-stamp{width:128px;height:128px}
+  .rp-stamp b{font-size:31px}
+}
+@media print{
+  body.paper-mode{background:#fff}
+  body.paper-mode main{max-width:none;padding:0}
+  .paper-bar,.paper-nav-wrap,.paper-confirm,.paper-scratch,.no-print{display:none!important}
+  .real-paper{box-shadow:none;border:none;margin:0;max-width:none;padding:0}
+  .rp-q{break-inside:avoid}
+  .rp-section-head{break-after:avoid}
+  .rp-opt:hover{border-color:transparent}
+  .rp-scratch-sheet{box-shadow:none;border:none;margin:0;max-width:none;break-before:page}
+}
+@page{margin:13mm}
 </style>
 </head>
 <body>
@@ -528,7 +646,7 @@ function loadGame() {
   g.exams = Array.isArray(g.exams) ? g.exams
     .filter((e) => e && typeof e === "object" && isFinite(Number(e.pct)))
     .map((e) => ({ date: typeof e.date === "string" ? e.date : "",
-      type: e.type === "full" ? "full" : e.type === "central" ? "central" : "chapter",
+      type: e.type === "full" ? "full" : e.type === "central" ? "central" : e.type === "paper" ? "paper" : "chapter",
       chapter: num(e.chapter, 0) || null, score: num(e.score, 0),
       total: num(e.total, 0), pct: Math.min(100, num(e.pct, 0)) })) : [];
   if (typeof g.lastPlay !== "string") g.lastPlay = "";
@@ -581,6 +699,9 @@ function syncNav(v, opts) {
     b.classList.toggle("active", b.dataset.nav === active));
   const nav = $("#bottomNav");
   if (nav) nav.style.display = /paper/.test(v.view) ? "none" : "";
+  const pm = v.view === "paper-exam" || v.view === "paper-print";
+  document.body.classList.toggle("paper-mode", pm);
+  document.documentElement.classList.toggle("paper-mode", pm);
   try {
     if (opts.replace) history.replaceState(v, "");
     else if (opts.push !== false && JSON.stringify(history.state) !== JSON.stringify(v))
@@ -603,9 +724,13 @@ function goView(v, opts) {
   if (v.view === "central-station") return renderCentralStation(v.n, opts);
   if (v.view === "central-paper" && EXAM && EXAM.type === "central" && !EXAM.submitted) return renderCentralPaper();
   if (v.view === "central-report" && EXAM && EXAM.type === "central" && EXAM.submitted) return renderCentralReport();
+  if (v.view === "paper-setup") return renderPaperSetup(opts);
+  if (v.view === "paper-print") return renderPaperPrint(v.n, opts);
+  if (v.view === "paper-exam" && EXAM && EXAM.type === "paper" && !EXAM.submitted) return renderPaperExam();
+  if (v.view === "paper-report" && EXAM && EXAM.type === "paper" && EXAM.submitted) return renderPaperReport();
   if (v.view === "exam") return renderExamSetup(opts);
-  if (v.view === "exam-paper" && EXAM && !EXAM.submitted) return renderExamPaper();
-  if (v.view === "exam-report" && EXAM && EXAM.submitted) return renderExamReport();
+  if (v.view === "exam-paper" && EXAM && EXAM.type !== "central" && EXAM.type !== "paper" && !EXAM.submitted) return renderExamPaper();
+  if (v.view === "exam-report" && EXAM && EXAM.type !== "central" && EXAM.type !== "paper" && EXAM.submitted) return renderExamReport();
   return renderHome(opts);
 }
 
@@ -690,6 +815,7 @@ const BADGES = [
   { id: "boss1", emoji: "⚔️", name: "قاهر أول زعيم", test: () => Object.keys(G.boss).length >= 1 },
   { id: "boss-all", emoji: "👑", name: "قاهر الزعماء الخمسة", test: () => Object.keys(G.boss).length >= 5 },
   { id: "exam90", emoji: "🎓", name: "جاهز للاختبار", test: () => G.exams.some((e) => e.pct >= 90) },
+  { id: "paper1", emoji: "🖨️", name: "واجه الورقة الحقيقية", test: () => G.exams.some((e) => e.type === "paper") },
   { id: "frac-master", emoji: "🍰", name: "ملك الكسور", test: () => {
       const ch = BOOK.chapters.find((c) => c.n === 4);
       return ch && chapterStats(ch).gold >= 20;
@@ -949,6 +1075,7 @@ function renderHome(opts) {
     <button class="btn continue-cta" id="continueBtn">${cont.label}<small>${esc(cont.sub)}</small></button>
     <div class="quick-row">
       <button class="btn ghost" id="examBtn">📝 اختبار محاكاة</button>
+      <button class="btn ghost" id="paperBtn">🖨️ الورقة الحقيقية</button>
       <button class="btn ghost" id="noteBtn">📕 دفتر الأخطاء${due ? " (" + ar(due) + " اليوم)" : ""}</button>
       <button class="btn ghost" id="readyBtn">🏆 لوحة الجاهزية</button>
     </div>
@@ -1034,6 +1161,7 @@ function renderHome(opts) {
     toast("🎲 سؤال مفاجئ من صفحة " + ar(p.page));
   });
   $("#examBtn").addEventListener("click", renderExamSetup);
+  $("#paperBtn").addEventListener("click", renderPaperSetup);
   $("#readyBtn").addEventListener("click", renderReadiness);
   $("#noteBtn").addEventListener("click", renderNotebook);
   $("#shopBtn").addEventListener("click", renderShop);
@@ -2416,6 +2544,14 @@ function renderExamSetup(opts) {
   <h2 class="section">📝 اختبار محاكاة مدرسي</h2>
   <p>مثل اختبار المدرسة الحقيقي تمامًا: وقت محدد ⏰، ورقة أسئلة، <b>بلا تلميحات وبلا عملات</b>. اكتب إجابتك النهائية لكل سؤال، واستعمل لوحة المسودة كما تستعمل ورقة المسودة في الفصل. بعد التسليم يصلك تقرير الدرجة والأخطاء، وتعيد حل الأسئلة الخاطئة فقط.</p>
   ${hudHTML()}
+  <section class="paper-hero">
+    <h2>🖨️ وضع الورقة الحقيقية</h2>
+    <p>أقرب ما يكون ليوم الاختبار الفعلي: ورقة بيضاء بصورة الاختبار المركزي المطبوع،
+    <b>بلا تلميحات وبلا ألوان مساعدة وبلا عملات</b> — ترويسة رسمية، وأقسام بدرجاتها،
+    ودوائر تظلّلها، وأسطر تكتب عليها، ومؤقّت ساعة كاملة وتسليم نهائي لا رجوع بعده.
+    وبعد التسليم تُصحَّح ورقتك بالقلم الأحمر مع ختم الدرجة وشرح مفصّل لكل فقرة.</p>
+    <button class="btn paper-btn" id="paperBtn2">🖨️ ادخل وضع الورقة الحقيقية</button>
+  </section>
   <div class="grid">
     ${BOOK.chapters.map((ch) => `<article class="ch-card" style="--c:${ch.color}">
       <div class="ch-emoji">${worldOf(ch.n).emoji}</div>
@@ -2441,8 +2577,9 @@ function renderExamSetup(opts) {
   </div>
   ${G.exams.length ? `<h2 class="section">نتائج محاكاتك السابقة</h2>
     <div class="page-list">${G.exams.slice(-8).reverse().map((e) =>
-      `<span class="page-chip">${e.type === "full" ? "شامل" : e.type === "central" ? "مركزي " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : "فصل " + ar(e.chapter)}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>` : ""}`;
+      `<span class="page-chip">${e.type === "full" ? "شامل" : e.type === "central" ? "مركزي " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : e.type === "paper" ? "ورقة حقيقية " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : "فصل " + ar(e.chapter)}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>` : ""}`;
   $("#homeBtn").addEventListener("click", () => renderHome({ restore: true }));
+  $("#paperBtn2").addEventListener("click", renderPaperSetup);
   app.querySelectorAll("[data-exam]").forEach((b) => b.addEventListener("click", () => startExam("chapter", +b.dataset.exam)));
   $("#fullExamBtn").addEventListener("click", () => startExam("full", null));
   app.querySelectorAll("[data-central-exam]").forEach((b) =>
@@ -2723,7 +2860,10 @@ function centralWorldCardHTML() {
       ولكل فقرة زر «اشرح لي بالتفصيل الممل 🧠» يظهر بعد محاولتك الأولى:
       الفكرة والقاعدة والخطوات مع «ليش سوينا كذا؟» والتحقق وليش الخيارات الثانية غلط ومثال مشابه محلول.
       وفيها سؤال واحد معيب في ورقة جدة نفسها (الخيار الصحيح غير موجود)،
-      موسوم بتنبيه صريح ولا يُحسب ضدك أبدًا.</p>
+      موسوم بتنبيه صريح ولا يُحسب ضدك أبدًا.
+      وجديدًا: وضع «الورقة الحقيقية 🖨️» يعرض كل اختبار بصورة ورقة مطبوعة أبيض وأسود
+      بلا تلميحات ولا ألوان مساعدة، بمؤقّت الساعة الكاملة وتسليم نهائي،
+      ثم تصحيح بالقلم الأحمر وختم الدرجة — لتتعود شكل الاختبار الفعلي ورهبته قبل يومه.</p>
       <div class="mini-progress"><div style="width:${tot.pct}%"></div></div>
       <div class="meta">⭐ أنجزت ${ar(tot.d)} من ${ar(tot.t)} فقرة (${ar(tot.pct)}٪) • 🌟 ذهبية ${ar(tot.gold)}</div></div>
     </div>
@@ -2776,6 +2916,7 @@ function renderCentral(opts) {
       <div class="w-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn blue" data-station="${idx}">🛠️ تدرّب على فقراته</button>
         <button class="btn purple" data-central-exam="${idx}">📝 محاكاة كاملة (${ar(ex.minutes)} دقيقة)</button>
+        <button class="btn paper-btn" data-paper-exam="${idx}">🖨️ الورقة الحقيقية</button>
       </div>
       </div></section>`;
     }).join("")}
@@ -2788,6 +2929,8 @@ function renderCentral(opts) {
     b.addEventListener("click", () => renderCentralStation(+b.dataset.station)));
   app.querySelectorAll("[data-central-exam]").forEach((b) =>
     b.addEventListener("click", () => startCentralExam(+b.dataset.centralExam)));
+  app.querySelectorAll("[data-paper-exam]").forEach((b) =>
+    b.addEventListener("click", () => startPaperExam(+b.dataset.paperExam)));
   updateHeader();
   restoreScroll(opts);
 }
@@ -2804,6 +2947,7 @@ function renderCentralStation(idx, opts) {
   <div class="toolbar">
     <button class="btn blue" id="centralBtn">🏆 محطات المناطق</button>
     <button class="btn purple" id="simBtn">📝 محاكاة الاختبار كاملًا</button>
+    <button class="btn paper-btn" id="paperStationBtn">🖨️ الورقة الحقيقية</button>
     <span class="pill" style="background:#fff;color:var(--blue);border-color:#c4d6f2">${ex.emoji} ${esc(ex.name)} — ${ar(s.t)} فقرة</span>
     <span class="pill" style="background:#fff7dd;color:#9a6b00;border-color:#e8b93c">🪙 ${ar(G.coins)}</span>
     <span class="pill" style="background:#ffeef2;color:#c9184a;border-color:#ffb3c2">❤️ ${ar(G.hearts)}</span>
@@ -2825,6 +2969,7 @@ function renderCentralStation(idx, opts) {
   </div>`;
   $("#centralBtn").addEventListener("click", () => renderCentral({ restore: true }));
   $("#simBtn").addEventListener("click", () => startCentralExam(idx));
+  $("#paperStationBtn").addEventListener("click", () => startPaperExam(idx));
   $("#simBtn2").addEventListener("click", () => startCentralExam(idx));
   const pv = $("#prevStation"); if (pv) pv.addEventListener("click", () => renderCentralStation(idx - 1));
   const nx = $("#nextStation"); if (nx) nx.addEventListener("click", () => renderCentralStation(idx + 1));
@@ -3045,6 +3190,454 @@ function renderCentralReport() {
 }
 
 
+
+/* ---------- وضع الورقة الحقيقية: محاكاة بصورة ورقة اختبار مطبوعة ----------
+   نفس فقرات الاختبارات المركزية ودرجاتها ووقتها، لكن بلا تلميحات ولا ألوان
+   مساعدة ولا عملات: ترويسة رسمية، أقسام بدرجاتها، دوائر تظليل، أسطر للمقالي،
+   أشكال بالأبيض والأسود، مؤقّت ساعة وتنبيهات مراقب، وتسليم نهائي.
+   بعد التسليم: تصحيح بالقلم الأحمر وختم الدرجة وشرح مفصّل ودفتر أخطاء. */
+const PAPER_REGIONS = [
+  "إدارة التعليم بمنطقة جدة",
+  "الإدارة العامة للتعليم بمنطقة عسير",
+  "الإدارة العامة للتعليم بمحافظة الأحساء",
+  "الإدارة العامة للتعليم بمنطقة تبوك",
+  "الإدارة العامة للتعليم بمنطقة الجوف",
+  "الإدارة العامة للتعليم بالمنطقة الشرقية"
+];
+let paperName = "", paperClass = "";
+const fmtMarks = (m) => ar(String(Math.round(m * 100) / 100)).replace(".", "٫");
+const marksWord = (m) => {
+  const r = Math.round(m * 100) / 100;
+  if (r === 1) return "درجة واحدة";
+  if (r === 2) return "درجتان";
+  if (Number.isInteger(r) && r >= 3 && r <= 10) return fmtMarks(r) + " درجات";
+  return fmtMarks(r) + " درجة";
+};
+const chipMarks = (m) => m === 1 ? "درجة" : m === 2 ? "درجتان"
+  : fmtMarks(m) + " " + (m > 2 && m <= 10 ? "درجات" : "درجة");
+function hijriToday() {
+  try {
+    return new Intl.DateTimeFormat("ar-SA-u-ca-islamic",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+      .format(new Date()).replace(/[0-9]/g, (d) => AR[d]);
+  } catch (e) { return ""; }
+}
+function paperSections(ex) {
+  const secs = [];
+  ex.items.forEach((it, qi) => {
+    let s = secs[secs.length - 1];
+    if (!s || s.title !== it.section) { s = { title: it.section, rows: [] }; secs.push(s); }
+    s.rows.push({ it, qi });
+  });
+  secs.forEach((s) => { s.marks = s.rows.reduce((a, r) => a + (r.it.marks || 0), 0); });
+  return secs;
+}
+/* سؤال واحد بصورة الورقة: mode = exam | print | report */
+function paperQuestionHTML(row, mode) {
+  const it = row.it;
+  const live = mode === "exam";
+  const saved = (mode === "report" && EXAM) ? EXAM.items[row.qi] : null;
+  const pen = saved && saved.verdict !== undefined && saved.verdict !== null
+    ? `<span class="rp-pen ${saved.verdict ? "ok" : "bad"}" aria-label="${saved.verdict ? "صحيحة" : "خاطئة"}">${saved.verdict ? "✓" : "✗"}</span> ` : "";
+  const chip = it.marks && it.marks !== 1
+    ? `<span class="rp-marks">${chipMarks(it.marks)}</span>` : "";
+  let body = "";
+  if (it.choices.length) {
+    const wide = it.choices.some((c) => c.t.length > 26);
+    body = `<div class="rp-opts${wide ? " wide" : ""}">${it.choices.map((c) => {
+      const picked = saved && saved.choice === c.k;
+      const cls = saved
+        ? (picked && saved.verdict === false ? " picked rp-wrongpick" : picked ? " picked" : "")
+          + (c.k === it.correct && saved.verdict === false ? " rp-correct" : "")
+        : "";
+      return `<label class="rp-opt${cls}" data-q="${row.qi}" data-k="${esc(c.k)}">
+        <input type="radio" name="pq-${row.qi}" value="${esc(c.k)}"${live ? "" : " disabled"}${picked ? " checked" : ""}>
+        <span class="rp-circle">${esc(c.k.length <= 2 ? c.k : "")}</span>
+        <span>${fmtMath(c.t)}</span></label>`;
+    }).join("")}</div>`;
+  } else if (it.type === "إكمال فراغ") {
+    body = `<div class="rp-answer"><label>الإجابة:
+      <input type="text" class="rp-input" data-q="${row.qi}" autocomplete="off"
+        value="${saved ? esc(saved.input || "") : ""}"${live ? "" : " readonly"}></label></div>`;
+  } else {
+    body = `<div class="rp-answer"><textarea class="rp-text" data-q="${row.qi}" rows="3"
+      aria-label="مكان كتابة الحل"${live ? "" : " readonly"}>${saved ? esc(saved.input || "") : ""}</textarea></div>`;
+  }
+  return `<div class="rp-q" id="pq-${row.qi}">${chip}
+    <div>${pen}<span class="rp-qnum">${esc(it.qnum)}-</span> ${fmtMath(it.q)}</div>
+    ${it.fig ? (CENTRAL.figures[it.fig] || "") : ""}${body}</div>`;
+}
+/* الورقة كاملة بترويستها وتعليماتها وأقسامها */
+function paperSheetHTML(ex, idx, mode) {
+  const secs = paperSections(ex);
+  const total = ex.items.reduce((a, it) => a + (it.marks || 0), 0);
+  const today = hijriToday();
+  return `<section class="real-paper" aria-label="ورقة اختبار ${esc(ex.name)}">
+  <div class="rp-frame">
+    <div class="rp-head">
+      <div class="rp-kingdom">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(PAPER_REGIONS[idx] || "")}</div>
+      <h2>أسئلة اختبار مادة الرياضيات</h2>
+      <div class="rp-sub">${esc(ex.title)}</div>
+      <div class="rp-meta">
+        <span>المادة: الرياضيات</span>
+        <span>الصف: السادس الابتدائي</span>
+        <span>الفصل الدراسي: الأول</span>
+        <span>الزمن: ${ar(ex.minutes)} دقيقة</span>
+        <span>الدرجة الكلية: ${fmtMarks(total)}</span>
+        ${today ? `<span>اليوم والتاريخ: ${esc(today)}</span>` : ""}
+      </div>
+    </div>
+    <div class="rp-name-row">
+      <label>اسم الطالب: <input type="text" id="rpName" value="${esc(paperName)}" autocomplete="off"${mode === "report" ? " readonly" : ""}></label>
+      <label class="short">الشعبة: <input type="text" id="rpClass" value="${esc(paperClass)}" autocomplete="off"${mode === "report" ? " readonly" : ""}></label>
+    </div>
+    <div class="rp-instructions"><b class="t">تعليمات عامة</b>
+      <ol>
+        <li>اكتب اسمك وشعبتك في المكان المخصص أعلى الورقة.</li>
+        <li>اقرأ كل سؤال بعناية قبل الإجابة، وأجب عن جميع الأسئلة.</li>
+        <li>في أسئلة الاختيار: ${mode === "print" ? "ضع دائرة بقلمك حول حرف الإجابة الصحيحة." : "اضغط على حرف الإجابة الصحيحة فتُظلَّل دائرتها."}</li>
+        <li>في الأسئلة المقالية: اكتب خطوات الحل كاملة في المكان المخصص، فالدرجة على الخطوات والناتج معًا.</li>
+        <li>استعمل ورقة المسودة للحسابات، ولا تُسلَّم المسودة مع الورقة.</li>
+        <li>راجع إجاباتك قبل التسليم، فلا رجوع إلى الورقة بعد تسليمها.</li>
+      </ol>
+    </div>
+    ${secs.map((s) => `<div class="rp-section">
+      <div class="rp-section-head"><span>${esc(s.title)}</span>
+      ${/درج/.test(s.title) ? "" : `<span>(${marksWord(s.marks)})</span>`}</div>
+      ${s.rows.map((r) => paperQuestionHTML(r, mode)).join("")}
+    </div>`).join("")}
+    <div class="rp-end">انتهت الأسئلة — بالتوفيق والنجاح</div>
+    <div class="rp-foot">ورقة تدريبية بصورة الاختبار المركزي من «مغامرة الأرقام» — ليست ورقة رسمية.</div>
+  </div></section>`;
+}
+function bindPaperName() {
+  const n = $("#rpName"), c = $("#rpClass");
+  if (n) n.addEventListener("input", () => { paperName = n.value; });
+  if (c) c.addEventListener("input", () => { paperClass = c.value; });
+}
+function renderPaperSetup(opts) {
+  opts = opts || {};
+  clearExamTimer();
+  syncNav({ view: "paper-setup" }, opts);
+  const past = G.exams.filter((e) => e.type === "paper").slice(-6).reverse();
+  app.innerHTML = `
+  <div class="toolbar"><button class="btn blue" id="homeBtn">🗺️ الخريطة</button>
+    <button class="btn purple" id="examBtn">📝 اختبار محاكاة</button></div>
+  <section class="paper-hero">
+    <h2>🖨️ وضع الورقة الحقيقية</h2>
+    <p>هنا لا لعبة ولا ألوان ولا تلميحات: ورقة بيضاء بصورة الاختبار المركزي المطبوع تمامًا،
+    بترويستها وأقسامها ودرجاتها الأربعين وساعتها الكاملة. تظلّل الدوائر، وتكتب خطواتك على الأسطر،
+    وتسلّم تسليمًا نهائيًا — ثم تُصحَّح ورقتك بالقلم الأحمر ويُختم عليها بالدرجة،
+    وتدخل أخطاؤك دفتر الأخطاء، ويظهر لك الشرح المفصّل لكل فقرة.</p>
+    <p><b>اختر ورقة منطقة وابدأ، أو اطبعها وحلّها بقلمك على الورق.</b></p>
+  </section>
+  <div class="paper-rules"><b>قواعد الورقة الحقيقية:</b>
+    <ol>
+      <li>الزمن ${ar(60)} دقيقة كاملة، وينبّهك المراقب قبل النهاية بربع ساعة ثم بخمس دقائق، ويُسلَّم الاختبار تلقائيًا عند انتهاء الوقت.</li>
+      <li>لا تلميحات ولا عملات ولا قلوب ولا شرح قبل التسليم — كما في قاعة الاختبار تمامًا.</li>
+      <li>التسليم نهائي: راجع إجاباتك قبل أن تضغط «تسليم الورقة».</li>
+      <li>أي سؤال معيب في ورقة الاختبار الأصلية يُحتسب لك كاملًا ولا يُحسب ضدك، ويظهر تنبيهه بعد التسليم.</li>
+      <li>نسخة الطباعة تأتي مع ورقة مسودة مسطّرة، ومفتاح إجابات يبقى على الشاشة لولي الأمر ولا يُطبع.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    ${CENTRAL.exams.map((ex, i) => {
+      const secs = paperSections(ex);
+      return `<article class="ch-card" style="--c:#111">
+      <div class="ch-emoji">🖨️</div>
+      <h3>ورقة ${esc(ex.name)}</h3>
+      <div class="meta">${esc(ex.title)}</div>
+      <p>${ar(ex.items.length)} فقرة في ${ar(secs.length)} ${secs.length <= 2 ? "قسمين" : "أقسام"} •
+      الدرجة ${ar(40)} • الزمن ${ar(ex.minutes)} دقيقة.</p>
+      <div class="w-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn paper-btn" data-paper-start="${i}">ابدأ الورقة على الشاشة</button>
+        <button class="btn blue" data-paper-print="${i}">نسخة للطباعة</button>
+      </div>
+    </article>`;
+    }).join("")}
+  </div>
+  ${past.length ? `<h2 class="section">أوراقك الحقيقية السابقة</h2>
+    <div class="page-list">${past.map((e) =>
+      `<span class="page-chip">🖨️ ${esc((CENTRAL.exams[e.chapter] || {}).name || "")}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>` : ""}`;
+  $("#homeBtn").addEventListener("click", () => renderHome({ restore: true }));
+  $("#examBtn").addEventListener("click", renderExamSetup);
+  app.querySelectorAll("[data-paper-start]").forEach((b) =>
+    b.addEventListener("click", () => startPaperExam(+b.dataset.paperStart)));
+  app.querySelectorAll("[data-paper-print]").forEach((b) =>
+    b.addEventListener("click", () => renderPaperPrint(+b.dataset.paperPrint)));
+  updateHeader();
+  restoreScroll(opts);
+}
+function startPaperExam(idx) {
+  const ex = CENTRAL.exams[idx];
+  if (!ex) return;
+  EXAM = { type: "paper", chapter: idx, centralIdx: idx, minutes: ex.minutes,
+    items: ex.items.map((it, qi) => ({ it, qi, input: "", choice: "", verdict: undefined })),
+    startedAt: Date.now(), endsAt: Date.now() + ex.minutes * 60000,
+    timerId: null, submitted: false, saved: false, warned15: false, warned5: false };
+  renderPaperExam();
+  toast("بدأ الاختبار — اكتب اسمك، واقرأ التعليمات، وبالتوفيق");
+}
+function renderPaperExam() {
+  const ex = CENTRAL.exams[EXAM.centralIdx];
+  syncNav({ view: "paper-exam" });
+  app.innerHTML = `
+  <div class="paper-bar">
+    <span class="pb-title">ورقة ${esc(ex.name)} — رياضيات سادس</span>
+    <span class="pb-timer" id="paperTimer" role="timer" aria-label="الوقت المتبقي">${ar(EXAM.minutes)}:٠٠</span>
+    <span class="pb-count" id="paperCount"></span>
+    <span class="spacer"></span>
+    <button type="button" id="paperScratchBtn">ورقة مسودة</button>
+    <button type="button" id="paperQuit">خروج</button>
+    <button type="button" class="dark" id="paperSubmit">تسليم الورقة</button>
+  </div>
+  <details class="paper-nav-wrap"><summary>خريطة الأسئلة — اضغط رقمًا للانتقال إليه</summary>
+  <nav class="paper-nav" id="paperNav" aria-label="التنقل بين الأسئلة">
+    ${EXAM.items.map((row, i) => `<button type="button" data-goto="${row.qi}"
+      title="السؤال ${esc(row.it.qnum)}">${ar(i + 1)}</button>`).join("")}
+  </nav></details>
+  ${paperSheetHTML(ex, EXAM.centralIdx, "exam")}
+  <div class="paper-scratch" id="paperScratch" hidden></div>
+  <div id="paperConfirmSlot"></div>`;
+  bindPaperName();
+  const answered = (row) => !!(row.choice || (row.input && row.input.trim()));
+  const refresh = () => {
+    const done = EXAM.items.filter(answered).length;
+    const c = $("#paperCount");
+    if (c) c.textContent = "أجبت عن " + ar(done) + " من " + ar(EXAM.items.length);
+    app.querySelectorAll("#paperNav button").forEach((b) =>
+      b.classList.toggle("done", answered(EXAM.items[+b.dataset.goto])));
+  };
+  EXAM.items.forEach((row) => {
+    if (row.choice) {
+      const lab = app.querySelector(`.rp-opt[data-q="${row.qi}"][data-k="${CSS.escape(row.choice)}"]`);
+      if (lab) { lab.classList.add("picked"); const inp = lab.querySelector("input"); if (inp) inp.checked = true; }
+    }
+    if (row.input) {
+      const inp = app.querySelector(`.rp-input[data-q="${row.qi}"], .rp-text[data-q="${row.qi}"]`);
+      if (inp) inp.value = row.input;
+    }
+  });
+  app.querySelectorAll(".rp-opt input").forEach((inp) =>
+    inp.addEventListener("change", () => {
+      const lab = inp.closest(".rp-opt"), qi = +lab.dataset.q;
+      EXAM.items[qi].choice = lab.dataset.k;
+      app.querySelectorAll(`.rp-opt[data-q="${qi}"]`).forEach((x) =>
+        x.classList.toggle("picked", x === lab));
+      refresh();
+    }));
+  app.querySelectorAll(".rp-input, .rp-text").forEach((inp) => {
+    eastenInput(inp);
+    inp.addEventListener("input", () => {
+      EXAM.items[+inp.dataset.q].input = inp.value.trim();
+      refresh();
+    });
+  });
+  app.querySelectorAll("#paperNav button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const el = document.getElementById("pq-" + b.dataset.goto);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  let scratchOpen = false;
+  $("#paperScratchBtn").addEventListener("click", (e) => {
+    scratchOpen = !scratchOpen;
+    const z = $("#paperScratch");
+    if (scratchOpen && !z.firstChild) buildScratch(z);
+    z.hidden = !scratchOpen;
+    e.target.textContent = scratchOpen ? "إخفاء المسودة" : "ورقة مسودة";
+    if (scratchOpen) z.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  const confirmBox = (msg, okLabel, onOk) => {
+    const slot = $("#paperConfirmSlot");
+    slot.innerHTML = `<div class="paper-confirm" role="alertdialog" aria-label="تأكيد">
+      <div>${msg}</div>
+      <div class="row"><button type="button" class="dark" id="pcOk">${okLabel}</button>
+      <button type="button" id="pcCancel">أكمل الحل</button></div></div>`;
+    $("#pcCancel").addEventListener("click", () => { slot.innerHTML = ""; });
+    $("#pcOk").addEventListener("click", () => { slot.innerHTML = ""; onOk(); });
+  };
+  $("#paperSubmit").addEventListener("click", () => {
+    const left = EXAM.items.filter((r) => !answered(r)).length;
+    confirmBox(left
+      ? "بقي <b>" + ar(left) + "</b> من الأسئلة بلا إجابة. التسليم نهائي ولا رجوع إلى الورقة بعده — هل تسلّم الآن؟"
+      : "أجبت عن الأسئلة كلها. التسليم نهائي ولا رجوع إلى الورقة بعده — هل تسلّم الآن؟",
+      "نعم، سلّم الورقة", () => submitPaper(false));
+  });
+  $("#paperQuit").addEventListener("click", () =>
+    confirmBox("الخروج الآن ينهي الاختبار وتضيع إجاباتك في هذه الورقة. هل تخرج فعلًا؟",
+      "نعم، اخرج", () => { clearInterval(EXAM.timerId); EXAM = null; renderPaperSetup({ restore: true }); }));
+  const tick = () => {
+    if (!EXAM || EXAM.type !== "paper" || EXAM.submitted) return;
+    const left = Math.max(0, EXAM.endsAt - Date.now());
+    const mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
+    const el = $("#paperTimer");
+    if (el) {
+      el.textContent = ar(mm) + ":" + ar(String(ss).padStart(2, "0"));
+      el.classList.toggle("low", left < 5 * 60000);
+    }
+    if (!EXAM.warned15 && left <= 15 * 60000 && left > 5 * 60000) {
+      EXAM.warned15 = true;
+      toast("تنبيه المراقب: تبقّى ربع ساعة على نهاية الاختبار");
+    }
+    if (!EXAM.warned5 && left <= 5 * 60000 && left > 0) {
+      EXAM.warned5 = true;
+      toast("تنبيه المراقب: تبقّى خمس دقائق — راجع إجاباتك وظلّل ما بقي");
+    }
+    if (left <= 0) submitPaper(true);
+  };
+  clearInterval(EXAM.timerId);
+  EXAM.timerId = setInterval(tick, 1000); tick();
+  refresh();
+  window.scrollTo(0, 0);
+}
+function submitPaper(timeUp) {
+  if (!EXAM || EXAM.type !== "paper" || EXAM.submitted) return;
+  EXAM.submitted = true;
+  EXAM.timeUp = !!timeUp;
+  EXAM.usedMin = Math.max(1, Math.round((Date.now() - EXAM.startedAt) / 60000));
+  clearInterval(EXAM.timerId);
+  EXAM.items.forEach((row) => {
+    const it = row.it;
+    if (it.defective) row.verdict = true; /* معيب في الورقة الأصلية: لا يُحسب ضد الطفل */
+    else if (it.choices.length) row.verdict = !!row.choice && row.choice === it.correct;
+    else row.verdict = centralTextVerdict(it, row.input);
+  });
+  if (timeUp) toast("انتهى الوقت — سُلّمت الورقة تلقائيًا كما في قاعة الاختبار");
+  renderPaperReport();
+}
+function renderPaperReport() {
+  const ex = CENTRAL.exams[EXAM.centralIdx];
+  syncNav({ view: "paper-report" });
+  const pending = EXAM.items.filter((r) => r.verdict === null).length;
+  const earned = EXAM.items.reduce((s, r) => s + (r.verdict ? r.it.marks : 0), 0);
+  const score = Math.round(earned);
+  const pct = Math.round((earned / 40) * 100);
+  const rightCount = EXAM.items.filter((r) => r.verdict === true).length;
+  if (!pending && !EXAM.saved) {
+    EXAM.saved = true;
+    G.exams.push({ date: todayStr(), type: "paper", chapter: EXAM.centralIdx,
+      score, total: 40, pct });
+    EXAM.items.forEach((row) => {
+      if (!row.verdict && !row.it.defective) {
+        G.mistakes[ex.page + ":" + row.qi] = { page: ex.page, qi: row.qi, stage: 0,
+          due: todayStr(1), reason: "أخطأ فيه في الورقة الحقيقية لاختبار " + ex.name + " المركزي" };
+      }
+    });
+    touchStreak(); saveG(); checkBadges();
+  }
+  const secs = paperSections(ex).map((s) => {
+    const got = s.rows.reduce((a, r) => a + (EXAM.items[r.qi].verdict ? r.it.marks : 0), 0);
+    const right = s.rows.filter((r) => EXAM.items[r.qi].verdict === true).length;
+    return { title: s.title, got, max: s.marks, right, n: s.rows.length };
+  });
+  const weakSkills = EXAM.items.filter((r) => r.verdict === false)
+    .map((r) => r.it.skill + " (سؤال " + r.it.qnum + ")");
+  app.innerHTML = `
+  <div class="toolbar"><button class="btn blue" id="centralBtn">🏆 محطات المناطق</button>
+    <button class="btn paper-btn" id="againBtn">🖨️ ورقة حقيقية أخرى</button>
+    <button class="btn pink" id="noteBtn">📕 دفتر الأخطاء</button></div>
+  <section class="paper-score">
+    <div class="rp-stamp"><div><b>${ar(score)}⁄${ar(40)}</b><span>الدرجة (${ar(pct)}٪)</span></div></div>
+    <div style="flex:1;min-width:240px">
+      <h2 class="section" style="margin:0 0 4px">${pending ? "أكمل تصحيح ورقتك يا بطل"
+        : pct >= 90 ? "ممتاز! ورقة تليق ببطل 🏆"
+        : pct >= 75 ? "جيد جدًا! راجع أخطاءك وستصل للقمة 💪"
+        : pct >= 50 ? "بداية طيبة — دفتر الأخطاء سيقويك 📕"
+        : "لا بأس، كل بطل يتعثر ثم يقوم 🦸"}</h2>
+      <p style="margin:4px 0">${paperName ? "الطالب: <b>" + esc(paperName) + "</b> • " : ""}${esc(ex.title)}<br>
+      فقرات صحيحة: ${ar(rightCount)} من ${ar(EXAM.items.length)} •
+      ${EXAM.timeUp ? "انتهى الوقت وسُلّمت الورقة تلقائيًا" : "أنهيت الورقة في " + ar(EXAM.usedMin) + " دقيقة من " + ar(EXAM.minutes)}.</p>
+      <p style="margin:4px 0">${pending
+        ? "بقي " + ar(pending) + " فقرة إجابتها وصفية: قارنها بالإجابة النموذجية أسفل وصحّح بأمانة كما يصحح المعلم، ثم تثبت درجتك النهائية وتُختم."
+        : "الفقرات الخاطئة دخلت دفتر الأخطاء تلقائيًا لتراجعها غدًا، ويمكنك إعادة حلها الآن على طاولة الحل."}</p>
+    </div>
+  </section>
+  <h2 class="section">كشف درجات الأقسام</h2>
+  <table class="rp-table"><thead><tr><th>القسم</th><th>الدرجة</th><th>فقرات صحيحة</th></tr></thead>
+  <tbody>${secs.map((s) => `<tr><td>${esc(s.title)}</td>
+    <td><b>${fmtMarks(s.got)}</b> من ${fmtMarks(s.max)}</td>
+    <td>${ar(s.right)} من ${ar(s.n)}</td></tr>`).join("")}</tbody></table>
+  ${weakSkills.length && !pending ? `<div class="empty" style="text-align:right">
+    <b>🎯 مهارات تحتاج تقوية:</b> ${weakSkills.map(esc).join("، ")}.
+    أعد حل فقراتها من أزرارها أسفل، ثم راجعها غدًا من دفتر الأخطاء حتى تتقنها ذهبيًا 🌟</div>` : ""}
+  <h2 class="section">ورقتك بعد التصحيح بالقلم الأحمر</h2>
+  ${paperSheetHTML(ex, EXAM.centralIdx, "report")}
+  <h2 class="section">التصحيح والشرح فقرة فقرة</h2>
+  ${EXAM.items.map((row, i) => {
+    const it = row.it;
+    const mine = it.choices.length
+      ? (row.choice ? ((it.choices.find((c) => c.k === row.choice) || {}).t || row.choice) : "")
+      : row.input;
+    return `<div class="result-row ${row.verdict === true ? "ok" : row.verdict === false ? "bad" : ""}">
+    <div><b>${row.verdict === true ? "✅" : row.verdict === false ? "❌" : "✏️"} السؤال ${esc(it.qnum)}</b>
+      <span class="meta">${esc(it.type)} • 🎯 ${esc(it.skill)} • فصل ${esc(it.chapter)}</span></div>
+    <div class="question" style="font-size:20px">${fmtMath(it.q)}</div>
+    ${it.fig ? (CENTRAL.figures[it.fig] || "") : ""}
+    ${it.defective ? defectiveAlertHTML() +
+      `<div class="feedback show ok">✅ احتُسبت درجته لك كاملة لأن العيب في الورقة لا فيك.</div>` : ""}
+    <div>إجابتك: <b>${mine ? fmtMath(mine) : "— بلا إجابة —"}</b></div>
+    <div class="answer" style="margin:8px 0"><b>الإجابة النموذجية:</b> ${it.letter ? "(" + esc(it.letter) + ") " : ""}${fmtMath(it.ans)}</div>
+    <details class="steps-fold"><summary>👣 خطوات الحل</summary>
+      <ol class="steps">${it.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      <div class="check"><b>⚠️ غلطة شائعة:</b> ${esc(it.mistake)}</div></details>
+    ${deepZoneHTML(EXAM.centralIdx, row.qi, false)}
+    ${row.verdict === null ? `<div class="tool-row"><span>هل إجابتك صحيحة؟ صحّح بأمانة:</span>
+      <button class="btn green" data-mark="${i}:1">✅ صحيحة</button>
+      <button class="btn pink" data-mark="${i}:0">❌ خاطئة</button></div>` : ""}
+    ${row.verdict === false ? `<button class="btn blue" data-retry="${row.qi}">🛠️ أعد حلّه على طاولة الحل</button>` : ""}
+  </div>`;
+  }).join("")}`;
+  $("#centralBtn").addEventListener("click", () => renderCentral({ restore: true }));
+  $("#againBtn").addEventListener("click", renderPaperSetup);
+  $("#noteBtn").addEventListener("click", renderNotebook);
+  app.querySelectorAll("[data-mark]").forEach((b) => b.addEventListener("click", () => {
+    const [i, v] = b.dataset.mark.split(":");
+    EXAM.items[+i].verdict = v === "1";
+    renderPaperReport();
+  }));
+  app.querySelectorAll("[data-retry]").forEach((b) => b.addEventListener("click", () =>
+    renderCentralStation(EXAM.centralIdx, { focus: +b.dataset.retry })));
+  app.querySelectorAll(".deep-zone").forEach((z) => bindDeepZone(z));
+  window.scrollTo(0, 0);
+}
+function renderPaperPrint(idx, opts) {
+  opts = opts || {};
+  const ex = CENTRAL.exams[idx];
+  if (!ex) return renderPaperSetup(opts);
+  clearExamTimer();
+  syncNav({ view: "paper-print", n: idx }, opts);
+  app.innerHTML = `
+  <div class="paper-bar">
+    <span class="pb-title">نسخة طباعة — ورقة ${esc(ex.name)}</span>
+    <span class="pb-count">اطبع من متصفحك أو جهازك: مشاركة ← طباعة، أو Ctrl+P</span>
+    <span class="spacer"></span>
+    <button type="button" id="keyBtn">مفتاح الإجابات (لولي الأمر)</button>
+    <button type="button" class="dark" id="backBtn">رجوع</button>
+  </div>
+  ${paperSheetHTML(ex, idx, "print")}
+  <section class="rp-scratch-sheet" aria-label="ورقة مسودة">
+    <h3>ورقة مسودة</h3>
+    <div class="rp-name-row"><label>اسم الطالب: <input type="text" id="rpName2" value="${esc(paperName)}" autocomplete="off"></label></div>
+    <div class="rp-scratch-lines"></div>
+  </section>
+  <section class="rp-key no-print" id="paperKey" hidden>
+    <h3 style="margin-top:0">مفتاح إجابات ورقة ${esc(ex.name)} — لولي الأمر، لا يُطبع مع الورقة</h3>
+    ${paperSections(ex).map((s) => `<p><b>${esc(s.title)}</b> (${marksWord(s.marks)})<br>
+      ${s.rows.map((r) => `${esc(r.it.qnum)}- ${r.it.letter ? "(" + esc(r.it.letter) + ") " : ""}${fmtMath(r.it.ans)}${r.it.defective ? " ⚠️ سؤال معيب في الورقة الأصلية: تُحتسب درجته للطالب" : ""}`).join(" &nbsp;•&nbsp; ")}</p>`).join("")}
+  </section>`;
+  bindPaperName();
+  const n2 = $("#rpName2");
+  if (n2) n2.addEventListener("input", () => { paperName = n2.value; const n1 = $("#rpName"); if (n1) n1.value = n2.value; });
+  $("#backBtn").addEventListener("click", () => renderPaperSetup({ restore: true }));
+  $("#keyBtn").addEventListener("click", (e) => {
+    const k = $("#paperKey");
+    k.hidden = !k.hidden;
+    e.target.textContent = k.hidden ? "مفتاح الإجابات (لولي الأمر)" : "إخفاء مفتاح الإجابات";
+    if (!k.hidden) k.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  window.scrollTo(0, 0);
+}
+
 /* ---------- لوحة الجاهزية للاختبار الحقيقي ---------- */
 function readinessData() {
   const coverage = totalQ ? Math.round((bookDone() / totalQ) * 100) : 0;
@@ -3117,7 +3710,7 @@ function renderReadiness(opts) {
   </ul>
   ${G.exams.length ? `<h2 class="section">نتائج المحاكاة</h2>
     <div class="page-list">${G.exams.slice(-8).reverse().map((e) =>
-      `<span class="page-chip">${e.type === "full" ? "شامل" : e.type === "central" ? "مركزي " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : "فصل " + ar(e.chapter)}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>` : ""}`;
+      `<span class="page-chip">${e.type === "full" ? "شامل" : e.type === "central" ? "مركزي " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : e.type === "paper" ? "ورقة حقيقية " + esc((CENTRAL.exams[e.chapter] || {}).name || "") : "فصل " + ar(e.chapter)}: ${ar(e.score)} من ${ar(e.total)} (${ar(e.pct)}٪)</span>`).join("")}</div>` : ""}`;
   $("#homeBtn").addEventListener("click", () => renderHome({ restore: true }));
   $("#examBtn").addEventListener("click", renderExamSetup);
   $("#noteBtn").addEventListener("click", renderNotebook);
