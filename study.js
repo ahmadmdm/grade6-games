@@ -25,12 +25,25 @@
     st.concepts[cid] = c; setLessonState(lesson.id, st); return c;
   }
   function conceptCounts(lesson) {
-    var st = lessonState(lesson.id), out = { total: (lesson.concepts || []).length, studied: 0, understood: 0, mastered: 0 };
+    var out = { total: (lesson.concepts || []).length, studied: 0, understood: 0, mastered: 0, fixing: 0, pending: 0, repair: 0 };
     (lesson.concepts || []).forEach(function (c) {
-      var s = st.concepts[c.id] || {};
-      if (s.studied) out.studied++; if (s.understood) out.understood++; if (s.mastered) out.mastered++;
+      var key = window.MasteryBatal ? window.MasteryBatal.stateOf(lesson, c).key : "new";
+      if (key === "mastered") out.mastered++;
+      else if (key === "fixing") out.fixing++;
+      else if (key === "pending") out.pending++;
+      else if (key === "repair") out.repair++;
+      else if (key === "understood") out.understood++;
+      else if (key === "studied") out.studied++;
     });
+    out.studied += out.understood + out.fixing + out.pending + out.repair + out.mastered;
+    out.understood += out.fixing + out.pending + out.repair + out.mastered;
     return out;
+  }
+  function countsLine(cc) {
+    return "👀 ذاكر " + ar(cc.studied) + " • 💡 فهم " + ar(cc.understood) +
+      " • 🎯 يثبّت/قيد التثبيت " + ar(cc.fixing + cc.pending) +
+      (cc.repair ? " • 🔁 يحتاج تثبيتًا " + ar(cc.repair) : "") +
+      " • 🏆 أتقن فعلًا " + ar(cc.mastered) + " من " + ar(cc.total) + " مفاهيم";
   }
   function summary() {
     var p = progress(), done = 0, mastered = 0, totalC = 0;
@@ -38,7 +51,9 @@
       if (p[l.id] && p[l.id].done) done++;
       var cc = conceptCounts(l); mastered += cc.mastered; totalC += cc.total;
     });
-    return { done: done, total: LESSONS.length, pct: LESSONS.length ? Math.round(done / LESSONS.length * 100) : 0, mastered: mastered, totalConcepts: totalC };
+    var ms = window.MasteryBatal ? window.MasteryBatal.summary() : null;
+    return { done: done, total: LESSONS.length, pct: LESSONS.length ? Math.round(done / LESSONS.length * 100) : 0,
+      mastered: ms ? ms.mastered : mastered, fixing: ms ? ms.fixing + ms.pending : 0, repair: ms ? ms.repair : 0, totalConcepts: totalC };
   }
 
   /* ---------- التنقل لأسئلة حقيقية في اللعبة ---------- */
@@ -178,8 +193,11 @@
     }).join("") + "</ol>";
   }
   function conceptBadge(lesson, c) {
+    if (window.MasteryBatal) {
+      var st = window.MasteryBatal.stateOf(lesson, c);
+      return '<span class="study-tag ' + st.key + '">' + st.label + "</span>";
+    }
     var s = conceptState(lesson, c.id);
-    if (s.mastered) return '<span class="study-tag mastered">🏆 أتقن</span>';
     if (s.understood) return '<span class="study-tag understood">💡 فهم</span>';
     if (s.studied) return '<span class="study-tag studied">👀 ذاكر</span>';
     return '<span class="study-tag">جديد</span>';
@@ -230,14 +248,14 @@
           if (+b.getAttribute("data-ans") === item.answer) {
             b.classList.add("okbtn");
             if (mode === "similar") {
-              setConcept(lesson, c.id, { studied: true, understood: true, mastered: true });
-              msg.innerHTML = "🏆 أحسنت! أتقنت «" + esc(c.title) + "». " + esc(item.why || "") +
+              setConcept(lesson, c.id, { studied: true, understood: true });
+              msg.innerHTML = "💡 أحسنت! فهمت «" + esc(c.title) + "». " + esc(item.why || "") +
                 '<div class="study-row">' + (c.pages || []).map(function (p) {
                   return '<button type="button" class="study-btn" data-realpage="' + p + '">الآن سؤال حقيقي: صفحة ' + ar(p) + " 🎮</button>";
                 }).join("") + "</div>";
               bindRealPages(box);
             } else {
-              setConcept(lesson, c.id, { studied: true, understood: true, mastered: !usedHint || conceptState(lesson, c.id).mastered });
+              setConcept(lesson, c.id, { studied: true, understood: true });
               msg.innerHTML = "✅ صح يا بطل! هكذا حللناها:" + stepsHTML(item.steps) +
                 '<div class="study-row"><button type="button" class="study-btn" data-similar>🔁 جرّب سؤالًا مشابهًا وحدك</button>' +
                 (c.pages || []).slice(0, 1).map(function (p) {
@@ -296,7 +314,7 @@
     var st = lessonState(lesson.id), cc = conceptCounts(lesson);
     var h = '<div class="study-head"><b>📚 رحلة البطل المعرفية — ' + esc(lesson.chapter) + '</b>' +
       '<button type="button" id="studyClose" aria-label="إغلاق">✕</button></div>' + stageDots(step) +
-      '<p class="study-cap study-progress-line">مفاهيم هذا الدرس: 👀 ذاكر ' + ar(cc.studied) + " • 💡 فهم " + ar(cc.understood) + " • 🏆 أتقن " + ar(cc.mastered) + " من " + ar(cc.total) + "</p>";
+      '<p class="study-cap study-progress-line">مفاهيم هذا الدرس: ' + countsLine(cc) + "</p>";
     if (step === 0) {
       h += '<img class="study-hero" src="../' + esc(lesson.image) + '" alt="صورة ' + esc(lesson.chapter) + '" loading="lazy">' +
         "<h3>" + esc(lesson.title) + "</h3><p class=\"study-hook\">" + esc(lesson.hook) + "</p>";
@@ -450,8 +468,8 @@
                     var smsg = simBox.querySelector("[data-msg]");
                     if (+sb.getAttribute("data-ans") === item.answer) {
                       sb.classList.add("okbtn");
-                      setConcept(lesson, concept.id, { studied: true, understood: true, mastered: true });
-                      smsg.innerHTML = "🏆 ممتاز! أصلحت الفكرة. الآن أعد سؤال البوابة في الأعلى 💪";
+                      setConcept(lesson, concept.id, { studied: true, understood: true });
+                      smsg.innerHTML = "💡 ممتاز! أصلحت الفكرة وفهمتها. الآن أعد سؤال البوابة في الأعلى 💪";
                     } else {
                       sb.classList.add("badbtn");
                       smsg.innerHTML = "قريب! " + esc(concept.analogy2 || "") + " جرّب ثانية 💪";
@@ -477,19 +495,25 @@
       var st = p[l.id] || {}, cc = conceptCounts(l);
       return '<button type="button" class="study-lesson' + (st.done ? " done" : "") + '" data-lesson="' + esc(l.id) + '">' +
         '<img src="../' + esc(l.image) + '" alt="" loading="lazy"><span><b>' + esc(l.chapter) + "</b><small>" +
-        esc(l.title) + "</small><small>👀 ذاكر " + ar(cc.studied) + " • 💡 فهم " + ar(cc.understood) + " • 🏆 أتقن " + ar(cc.mastered) + " من " + ar(cc.total) + " مفاهيم</small><small>" +
+        esc(l.title) + "</small><small>" + countsLine(cc) + "</small><small>" +
         (st.done ? "🏅 وسام المذاكرة محقق — حلّ الأسئلة المرتبة" : st.step ? "أكمل من حيث وقفت ←" : "ابدأ الرحلة ←") +
         "</small></span></button>";
     }).join("");
     wrap.innerHTML = '<div class="study-box" role="dialog" aria-label="وضع المذاكرة">' +
       '<div class="study-head"><b>📚 ذاكر أولًا — رحلة البطل المعرفية</b><button type="button" id="studyClose" aria-label="إغلاق">✕</button></div>' +
       '<p class="study-sub">ذاكر المفهوم، تدرّب موجهًا بتلميحات، جرّب سؤالًا حقيقيًا من اللعبة، وإن أخطأت تصلحك حلقة الإصلاح. أنجزت <b>' +
-      ar(sum.done) + " من " + ar(sum.total) + "</b> رحلات، وأتقنت <b>" + ar(sum.mastered) + " من " + ar(sum.totalConcepts) + "</b> مفاهيم.</p>" +
+      ar(sum.done) + " من " + ar(sum.total) + "</b> رحلات.</p>" +
+      '<div class="study-card pocket"><b>🏆 أتقنت فعلًا: ' + ar(sum.mastered) + " من " + ar(sum.totalConcepts) + " مفاهيم</b>" +
+      "<p>الإتقان الحقيقي لا يأتي من التدريب الموجّه وحده: يحتاج سؤالين حقيقيين مختلفين بلا تلميح، أحدهما في جلسة ثانية. قيد التثبيت الآن: <b>" + ar(sum.fixing) + "</b>" +
+      (sum.repair ? "، ويحتاج تثبيتًا: <b>" + ar(sum.repair) + "</b>" : "") + ".</p>" +
+      '<div class="study-row"><button type="button" class="study-btn" id="stWeakest">🎯 درّبني على أضعف مفهوم</button></div></div>' +
       '<div class="study-lessons">' + cards + "</div></div>";
     document.body.appendChild(wrap);
     document.body.style.overflow = "hidden";
     wrap.addEventListener("click", function (e) { if (e.target === wrap) closePanel(); });
     wrap.querySelector("#studyClose").onclick = closePanel;
+    var wk = wrap.querySelector("#stWeakest");
+    if (wk) wk.onclick = function () { if (window.MasteryBatal) window.MasteryBatal.openWeakest(); };
     wrap.querySelectorAll("[data-lesson]").forEach(function (b) {
       b.onclick = function () {
         var lesson = LESSONS.filter(function (l) { return l.id === b.getAttribute("data-lesson"); })[0];
@@ -595,5 +619,16 @@
   efab.id = "explainFab"; efab.type = "button"; efab.textContent = "🧠 فهّمني أكثر";
   efab.onclick = openExplainMore;
   document.body.appendChild(efab);
-  window.StudyBatal = { open: openStudy, explainMore: openExplainMore, openLesson: function (id) { var l = LESSONS.filter(function (x) { return x.id === id; })[0]; if (l) openLesson(l, 0); }, summary: summary, lessons: LESSONS };
+  window.StudyBatal = { open: openStudy, explainMore: openExplainMore,
+    openLesson: function (id) { var l = LESSONS.filter(function (x) { return x.id === id; })[0]; if (l) openLesson(l, 0); },
+    openConcept: function (id, cid) {
+      var l = LESSONS.filter(function (x) { return x.id === id; })[0];
+      if (!l) return;
+      openLesson(l, 2);
+      setTimeout(function () {
+        var el = document.getElementById("concept-" + cid);
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #f59e0b"; }
+      }, 60);
+    },
+    summary: summary, lessons: LESSONS };
 })();

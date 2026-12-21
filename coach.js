@@ -251,12 +251,20 @@
   function panelHTML(tab) {
     var st = readState(), an = analysis(st), plan = planState();
     var weak = an.weakestPages[0];
-    var blocks = [
+    var ms = window.MasteryBatal ? window.MasteryBatal.summary() : null;
+    var blocks = [];
+    if (ms && (ms.fixing + ms.pending + ms.repair) > 0) {
+      blocks.push({ id: "mastery", icon: "🎯", title: "ثبّت مفهومًا قريبًا من الإتقان", mins: 10,
+        desc: "عندك " + ar(ms.fixing + ms.pending) + " مفاهيم قيد التثبيت" + (ms.repair ? " و" + ar(ms.repair) + " تحتاج تثبيتًا" : "") +
+          ". سؤال حقيقي واحد بلا تلميح قد يحوّلها لإتقان حقيقي 🏆",
+        btn: "🎯 درّبني على أضعف مفهوم", act: "mastery" });
+    }
+    blocks = blocks.concat([
       { id: "errors", icon: "📕", title: "مراجعة الأخطاء المستحقة", mins: 15, desc: "عندك " + ar(st.due.length) + " خطأ مستحق اليوم. حلّها من دفتر الأخطاء دون تلميحات.", btn: "افتح دفتر الأخطاء", act: "notebook" },
       { id: "weak", icon: "🎯", title: "تدريب أضعف مهارة", mins: 15, desc: weak ? "أكثر أخطائك حول صفحة " + ar(weak.page) + " (" + ar(weak.errors) + " أخطاء). درّبها الآن." : "لا أخطاء مسجلة بعد؛ أكمل دروسًا جديدة.", btn: weak ? "درّبني على صفحة " + ar(weak.page) : "أكمل اللعب", act: "weak", page: weak ? weak.page : 0 },
       { id: "mock", icon: "📝", title: "محاكاة قصيرة", mins: 20, desc: "اختبار محاكاة بوقت ودرجة، مثل ورقة الاختبار الحقيقية.", btn: "ابدأ المحاكاة", act: "exam" },
       { id: "bolt", icon: "⚡", title: "مراجعة البرق", mins: 3, desc: "استرجاع سريع من أخطائك المستحقة في ٣ دقائق.", btn: "ابدأ البرق", act: "bolt" }
-    ];
+    ]);
     var h = '<div class="coach-head"><b>🌙 مدرب البطـــل — ' + esc(TITLE) + '</b><button type="button" id="coachClose" aria-label="إغلاق">✕</button></div>';
     h += '<div class="coach-tabs">' +
       [["coach", "🌙 ليلة الاختبار"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"], ["backup", "💾 النسخة الاحتياطية"]].map(function (t) {
@@ -285,6 +293,14 @@
         return '<div class="coach-cell" style="background:' + heatColor(c.errors, maxE) + '"><b>' + esc(c.name) + "</b><span>" +
           (c.errors ? ar(c.errors) + " أخطاء" : "لا أخطاء ✓") + "</span></div>";
       }).join("") + "</div>";
+      if (ms) {
+        h += '<div class="coach-card"><b>🏆 حلقة الإتقان الحقيقي</b>' +
+          "<p>أتقن فعلًا <b>" + ar(ms.mastered) + " من " + ar(ms.total) + "</b> مفاهيم بسؤالين حقيقيين بلا تلميح أحدهما في جلسة ثانية. " +
+          "قيد التثبيت: <b>" + ar(ms.fixing + ms.pending) + "</b>" + (ms.names.fixing.concat(ms.names.pending).length ? " (" + ms.names.fixing.concat(ms.names.pending).map(esc).join("، ") + ")" : "") +
+          ". يحتاج تثبيتًا: <b>" + ar(ms.repair) + "</b>" + (ms.names.repair.length ? " (" + ms.names.repair.map(esc).join("، ") + ")" : "") + ".</p>" +
+          (ms.lastDemotion ? "<p>آخر مفهوم نزلت حالته: <b>" + esc(ms.lastDemotion.title) + "</b> بعد خطأ في سؤال حقيقي من صفحة " + ar(ms.lastDemotion.page) + ".</p>" : "") +
+          '<div class="coach-row"><button type="button" class="coach-btn" data-act="mastery">🎯 درّبني على أضعف مفهوم</button></div></div>';
+      }
       h += "<h3>أضعف ٥ صفحات</h3>";
       if (!an.weakestPages.length) h += '<p class="coach-sub">لا أخطاء مسجلة بعد 🎉 العب وارجع.</p>';
       an.weakestPages.forEach(function (w, i) {
@@ -317,7 +333,11 @@
         "<li>متوسط آخر محاكاة: <b>" + (an.examAvg == null ? "لم تُجرَ بعد" : ar(an.examAvg) + "٪") + "</b></li>" +
         "<li>أخطاء في الدفتر: <b>" + ar(st.mistakes.length) + "</b>، مستحق منها اليوم: <b>" + ar(st.due.length) + "</b></li>" +
         "<li>أضعف الصفحات: <b>" + (an.weakestPages.length ? an.weakestPages.map(function (w) { return "صفحة " + ar(w.page); }).join("، ") : "لا أخطاء مسجلة") + "</b></li>" +
-        "<li>رحلات المذاكرة المنجزة: <b>" + (window.StudyBatal ? ar(StudyBatal.summary().done) + " من " + ar(StudyBatal.summary().total) + " (" + ar(StudyBatal.summary().pct) + "٪)" : "—") + "</b></li>" +
+        "<li>رحلات المذاكرة المنجزة: <b>" + (window.StudyBatal ? ar(window.StudyBatal.summary().done) + " من " + ar(window.StudyBatal.summary().total) + " (" + ar(window.StudyBatal.summary().pct) + "٪)" : "—") + "</b></li>" +
+        (ms ? "<li>مفاهيم متقنة فعلًا: <b>" + ar(ms.mastered) + " من " + ar(ms.total) + "</b>" + (ms.names.mastered.length ? " (" + ms.names.mastered.map(esc).join("، ") + ")" : "") + "</li>" +
+          "<li>مفاهيم قيد التثبيت: <b>" + ar(ms.fixing + ms.pending) + "</b>" + (ms.names.fixing.concat(ms.names.pending).length ? " (" + ms.names.fixing.concat(ms.names.pending).map(esc).join("، ") + ")" : "") + "</li>" +
+          "<li>مفاهيم تحتاج تثبيتًا: <b>" + ar(ms.repair) + "</b>" + (ms.names.repair.length ? " (" + ms.names.repair.map(esc).join("، ") + ")" : "") + "</li>" +
+          (ms.lastDemotion ? "<li>آخر مفهوم نزلت حالته: <b>" + esc(ms.lastDemotion.title) + "</b> بعد خطأ في سؤال حقيقي من صفحة " + ar(ms.lastDemotion.page) + " بتاريخ " + ar(ms.lastDemotion.date) + "</li>" : "") : "") +
         "<li>" + esc(lastBackupLabel()) + "</li></ul>" +
         "<p><b>خطة الليلة المقترحة:</b> مراجعة الأخطاء المستحقة ١٥ دقيقة، تدريب أضعف صفحة ١٥ دقيقة، محاكاة قصيرة ٢٠ دقيقة، مراجعة برق ٣ دقائق، ثم نوم بدري.</p></div>" +
         '<div class="coach-row"><button type="button" class="coach-btn" id="coachPrint">🖨 طباعة / حفظ PDF</button>' +
@@ -352,6 +372,7 @@
         else if (act === "exam") goExam();
         else if (act === "bolt") startBolt();
         else if (act === "weak" && page) goPage(page);
+        else if (act === "mastery") { closePanel(); if (window.MasteryBatal) window.MasteryBatal.openWeakest(); }
         else closePanel();
       };
     });
