@@ -170,7 +170,7 @@
       { id: "mock", icon: "📝", title: "محاكاة قصيرة", mins: 20, desc: "اختبار محاكاة بوقت ودرجة، مثل ورقة الاختبار الحقيقية.", btn: "ابدأ المحاكاة", act: "exam" },
       { id: "bolt", icon: "⚡", title: "مراجعة البرق", mins: 3, desc: "استرجاع سريع من أخطائك المستحقة في ٣ دقائق.", btn: "ابدأ البرق", act: "bolt" }
     ];
-    var h = '<div class="coach-head"><b>🌙 مدرب البطل — ' + esc(TITLE) + '</b><button type="button" id="coachClose" aria-label="إغلاق">✕</button></div>';
+    var h = '<div class="coach-head"><b>🌙 مدرب البطـــل — ' + esc(TITLE) + '</b><button type="button" id="coachClose" aria-label="إغلاق">✕</button></div>';
     h += '<div class="coach-tabs">' +
       [["coach", "🌙 ليلة الاختبار"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"]].map(function (t) {
         return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : "") + ">" + t[1] + "</button>";
@@ -278,13 +278,13 @@
   /* ---------- الأنماط وزر الدخول ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#coachFab{position:fixed;inset-inline-start:12px;bottom:86px;z-index:9998;background:" + ACCENT + ";color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}" +
+    "#coachFab{font-family:'Readex Pro','Thmanyah Sans',sans-serif!important;position:fixed;inset-inline-start:12px;bottom:86px;z-index:9998;background:" + ACCENT + ";color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}" +
     "#coachPanel{position:fixed;inset:0;z-index:9999;background:rgba(20,30,50,.45);overflow:auto;padding:14px}" +
-    ".coach-box{max-width:640px;margin:10px auto;background:#fffdf7;color:#17304f;border:2px solid #eadfc6;border-radius:20px;padding:18px;font-family:inherit}" +
+    ".coach-box{font-family:'Thmanyah Sans','Readex Pro',sans-serif;max-width:640px;margin:10px auto;background:#fffdf7;color:#17304f;border:2px solid #eadfc6;border-radius:20px;padding:18px;font-family:inherit}" +
     ".coach-head{display:flex;justify-content:space-between;align-items:center;font-size:21px;margin-bottom:10px}" +
     "#coachClose{background:#f3ead2;border:none;border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer}" +
     ".coach-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}" +
-    ".coach-tabs button{flex:1;min-width:140px;padding:11px;border-radius:12px;border:2px solid #eadfc6;background:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
+    ".coach-tabs button{font-family:'Readex Pro','Thmanyah Sans',sans-serif;flex:1;min-width:140px;padding:11px;border-radius:12px;border:2px solid #eadfc6;background:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
     ".coach-tabs button.on{background:" + ACCENT + ";color:#fff;border-color:" + ACCENT + "}" +
     ".coach-sub{line-height:1.9;font-size:16px}" +
     ".coach-card{border:2px solid #eee2c8;border-radius:16px;padding:14px;margin:10px 0;background:#fff}" +
@@ -301,12 +301,13 @@
     ".coach-cell{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;border:1px solid #eee2c8}" +
     ".coach-report{line-height:2;font-size:16px}.coach-report ul{padding-inline-start:20px}" +
     "#boltBar{position:fixed;bottom:86px;inset-inline:10px;z-index:9998;background:#17304f;color:#fff;border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-family:inherit}" +
+    ".coach-head b,.coach-box h3{font-family:'Thmanyah Display','Thmanyah Sans',sans-serif;font-weight:900}" +
     "#boltBar button{border:none;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}" +
     "#boltOk{background:#22c55e;color:#fff}#boltNo{background:#f59e0b;color:#fff}#boltStop{background:#e5e7eb}" +
     "@media print{body.coach-printing>*{display:none!important}body.coach-printing #coachPanel{display:block!important;position:static;background:#fff;padding:0}body.coach-printing .coach-tabs,body.coach-printing .coach-row,body.coach-printing #coachClose{display:none!important}}";
   document.head.appendChild(css);
   var fab = document.createElement("button");
-  fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطل";
+  fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطـــل";
   fab.onclick = function () { openPanel("coach"); };
   document.body.appendChild(fab);
   window.CoachBatal = { open: openPanel, bolt: startBolt, state: readState };
