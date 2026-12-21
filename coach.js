@@ -155,6 +155,92 @@
   function planState() { return lsGet(planKey(), {}); }
   function setPlan(k, v) { var p = planState(); p[k] = v; try { localStorage.setItem(planKey(), JSON.stringify(p)); } catch (e) {} }
 
+
+  /* ---------- نسخة البطل الاحتياطية 💾 ---------- */
+  var BACKUP_KEYS = {
+    math: ["math6-game", "math6-done"],
+    lughati: ["lughati6-kingdom-v1"],
+    science: ["science6-hero-v1"]
+  };
+  function backupKeys() {
+    var keys = (BACKUP_KEYS[GAME] || []).slice(), prefix = "coach-plan-" + GAME + "-";
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(prefix) === 0 && keys.indexOf(k) < 0) keys.push(k);
+      }
+    } catch (e) {}
+    return keys;
+  }
+  function collectBackup() {
+    var data = {};
+    backupKeys().forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v != null) data[k] = v; } catch (e) {}
+    });
+    return { app: "batal-backup", version: 1, game: GAME, title: TITLE, exportedAt: new Date().toISOString(), data: data };
+  }
+  function backupText() { return JSON.stringify(collectBackup()); }
+  function lastBackupLabel() {
+    var v = null;
+    try { v = localStorage.getItem("coach-backup-last-" + GAME); } catch (e) {}
+    if (!v) return "لم تُعمل نسخة احتياطية بعد — اعملها اليوم 💾";
+    var days = Math.floor((Date.now() - new Date(v).getTime()) / 86400000);
+    if (days <= 0) return "آخر نسخة احتياطية: اليوم ✅";
+    if (days === 1) return "آخر نسخة احتياطية: أمس";
+    return "آخر نسخة احتياطية: قبل " + ar(days) + " أيام";
+  }
+  function markBackup() { try { localStorage.setItem("coach-backup-last-" + GAME, new Date().toISOString()); } catch (e) {} }
+  function downloadBackup(text, suffix) {
+    var name = "نسخة-البطل-الاحتياطية-" + TITLE + "-" + today() + (suffix || "") + ".json";
+    var blob = new Blob([text], { type: "application/json;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    return name;
+  }
+  function countDoneIn(data) {
+    try {
+      if (GAME === "math") return (JSON.parse(data["math6-done"] || "[]") || []).length;
+      if (GAME === "lughati") return Object.keys((JSON.parse(data["lughati6-kingdom-v1"] || "{}") || {}).solved || {}).length;
+      return Object.keys((JSON.parse(data["science6-hero-v1"] || "{}") || {}).done || {}).length;
+    } catch (e) { return 0; }
+  }
+  function validateBackup(obj) {
+    if (!obj || obj.app !== "batal-backup") return "هذا الملف ليس نسخة بطل احتياطية.";
+    if (obj.version !== 1) return "إصدار النسخة غير مدعوم.";
+    if (obj.game !== GAME) return "هذه نسخة مادة أخرى (" + (obj.title || obj.game || "؟") + ")، افتحها داخل لعبتها.";
+    if (!obj.data || typeof obj.data !== "object" || Array.isArray(obj.data)) return "بنية النسخة تالفة.";
+    var allowed = backupKeys(), ks = Object.keys(obj.data);
+    if (!ks.length) return "النسخة فارغة.";
+    for (var i = 0; i < ks.length; i++) {
+      var k = ks[i];
+      if (allowed.indexOf(k) < 0 && k.indexOf("coach-plan-" + GAME + "-") !== 0) return "النسخة فيها مفتاح غير معروف: " + k;
+      if (typeof obj.data[k] !== "string") return "قيمة تالفة في النسخة.";
+      try { JSON.parse(obj.data[k]); } catch (e) { return "قيمة تالفة في النسخة."; }
+    }
+    return null;
+  }
+  function importBackupText(text, msgEl) {
+    var obj;
+    try { obj = JSON.parse(text); } catch (e) { msgEl.textContent = "⚠️ ما قدرت أقرأ النسخة، تأكد أنها كاملة ثم حاول ثانية. تقدمك الحالي ما انمسّ."; return; }
+    var err = validateBackup(obj);
+    if (err) { msgEl.textContent = "⚠️ " + err + " تقدمك الحالي ما انمسّ."; return; }
+    var doneN = countDoneIn(obj.data);
+    var when = obj.exportedAt ? ar(String(obj.exportedAt).slice(0, 10)) : "؟";
+    if (!confirm("استرجاع نسخة " + TITLE + " بتاريخ " + when + "؟\nفيها " + ar(doneN) + " سؤالًا منجزًا.\nسيُستبدل تقدم هذا الجهاز، وقبلها سننزّل نسخة تلقائية من تقدمك الحالي.")) {
+      msgEl.textContent = "أُلغي الاسترجاع، تقدمك كما هو.";
+      return;
+    }
+    try { localStorage.setItem("coach-preimport-" + GAME, backupText()); } catch (e) {}
+    downloadBackup(backupText(), "-قبل-الاسترجاع");
+    backupKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    Object.keys(obj.data).forEach(function (k) { localStorage.setItem(k, obj.data[k]); });
+    markBackup();
+    msgEl.innerHTML = "🎉 تم الاسترجاع! رجع لك <b>" + ar(doneN) + " سؤالًا منجزًا</b> مع دفتر أخطائك ومحاكاتك. " +
+      '<button type="button" class="coach-btn" onclick="location.reload()">حدّث الصفحة لتشاهد تقدمك</button>';
+  }
+
   /* ---------- واجهة اللوحة ---------- */
   function heatColor(errors, max) {
     if (!errors) return "#e7f6ec";
@@ -172,7 +258,7 @@
     ];
     var h = '<div class="coach-head"><b>🌙 مدرب البطـــل — ' + esc(TITLE) + '</b><button type="button" id="coachClose" aria-label="إغلاق">✕</button></div>';
     h += '<div class="coach-tabs">' +
-      [["coach", "🌙 ليلة الاختبار"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"]].map(function (t) {
+      [["coach", "🌙 ليلة الاختبار"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"], ["backup", "💾 النسخة الاحتياطية"]].map(function (t) {
         return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>";
 
@@ -205,6 +291,22 @@
         h += '<div class="coach-card"><b>' + ar(i + 1) + ". صفحة " + ar(w.page) + "</b> <span class=\"coach-mins\">" + ar(w.errors) + " أخطاء" + (c ? " — " + esc(c.name) : "") + "</span>" +
           '<div class="coach-row"><button type="button" class="coach-btn" data-act="weak" data-page="' + w.page + '">🎯 درّبني عليها الآن</button></div></div>';
       });
+    } else if (tab === "backup") {
+      h += '<p class="coach-sub">تقدمك محفوظ في هذا الجهاز فقط. اعمل نسخة احتياطية واحفظها عند ولي أمرك، ولو غيّرت الجهاز استرجعها هنا فيرجع تقدمك ودفتر أخطائك ومحاكاتك كاملة.</p>' +
+        '<p class="coach-note">' + esc(lastBackupLabel()) + '</p>' +
+        '<div class="coach-card"><b>💾 انسخ نسختي الاحتياطية</b>' +
+        '<p>ينزّل ملفًا واحدًا فيه تقدم ' + esc(TITLE) + ' كاملًا. احفظه في ملفاتك أو أرسله لولي أمرك.</p>' +
+        '<div class="coach-row"><button type="button" class="coach-btn" id="bkDownload">💾 تنزيل النسخة الاحتياطية</button>' +
+        '<button type="button" class="coach-btn ghost" id="bkCopy">📋 نسخها كنص</button>' +
+        '<button type="button" class="coach-btn ghost" id="bkShare">📤 مشاركتها</button></div>' +
+        '<p class="coach-mins" id="bkMsg"></p></div>' +
+        '<div class="coach-card"><b>♻️ استرجع تقدمي على هذا الجهاز</b>' +
+        '<p>اختر ملف النسخة الاحتياطية أو الصق نصها. سنتحقق أنها لنفس المادة وسليمة، وننزّل نسخة من تقدمك الحالي قبل أي استبدال.</p>' +
+        '<div class="coach-row"><label class="coach-btn" for="bkFile">📂 اختر ملف النسخة</label>' +
+        '<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></div>' +
+        '<textarea id="bkPaste" rows="4" placeholder="أو الصق نص النسخة الاحتياطية هنا…" style="width:100%;box-sizing:border-box;border:2px solid #eadfc6;border-radius:12px;padding:10px;font-family:inherit;font-size:14px"></textarea>' +
+        '<div class="coach-row"><button type="button" class="coach-btn" id="bkImport">♻️ استرجع تقدمي</button></div>' +
+        '<p class="coach-mins" id="bkImportMsg"></p></div>';
     } else {
       h += '<div id="coachReport" class="coach-report">' +
         "<h3>📋 تقرير ولي الأمر — " + esc(TITLE) + "</h3>" +
@@ -213,7 +315,8 @@
         "<li>الجاهزية التقريبية: <b>" + ar(an.readiness) + "٪</b> (تقدير متحفظ، لا وعد بالدرجة)</li>" +
         "<li>متوسط آخر محاكاة: <b>" + (an.examAvg == null ? "لم تُجرَ بعد" : ar(an.examAvg) + "٪") + "</b></li>" +
         "<li>أخطاء في الدفتر: <b>" + ar(st.mistakes.length) + "</b>، مستحق منها اليوم: <b>" + ar(st.due.length) + "</b></li>" +
-        "<li>أضعف الصفحات: <b>" + (an.weakestPages.length ? an.weakestPages.map(function (w) { return "صفحة " + ar(w.page); }).join("، ") : "لا أخطاء مسجلة") + "</b></li></ul>" +
+        "<li>أضعف الصفحات: <b>" + (an.weakestPages.length ? an.weakestPages.map(function (w) { return "صفحة " + ar(w.page); }).join("، ") : "لا أخطاء مسجلة") + "</b></li>" +
+        "<li>" + esc(lastBackupLabel()) + "</li></ul>" +
         "<p><b>خطة الليلة المقترحة:</b> مراجعة الأخطاء المستحقة ١٥ دقيقة، تدريب أضعف صفحة ١٥ دقيقة، محاكاة قصيرة ٢٠ دقيقة، مراجعة برق ٣ دقائق، ثم نوم بدري.</p></div>" +
         '<div class="coach-row"><button type="button" class="coach-btn" id="coachPrint">🖨 طباعة / حفظ PDF</button>' +
         '<button type="button" class="coach-btn ghost" id="coachShare">📤 مشاركة نص التقرير</button></div>';
@@ -265,6 +368,49 @@
         }, 1000);
       };
     });
+
+    var bkMsg = document.getElementById("bkMsg");
+    var bkDl = document.getElementById("bkDownload");
+    if (bkDl) bkDl.onclick = function () {
+      var name = downloadBackup(backupText()); markBackup();
+      if (bkMsg) bkMsg.textContent = "✅ نُزّلت نسختك: " + name + " — احفظها في مكان آمن.";
+    };
+    var bkCp = document.getElementById("bkCopy");
+    if (bkCp) bkCp.onclick = function () {
+      var t = backupText();
+      function done() { markBackup(); if (bkMsg) bkMsg.textContent = "✅ نُسخت نسختك الاحتياطية، الصقها في ملاحظة آمنة عند ولي أمرك."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { if (bkMsg) bkMsg.textContent = "تعذر النسخ التلقائي، استخدم تنزيل النسخة."; });
+      else if (bkMsg) bkMsg.textContent = "تعذر النسخ التلقائي، استخدم تنزيل النسخة.";
+    };
+    var bkSh = document.getElementById("bkShare");
+    if (bkSh) bkSh.onclick = function () {
+      var t = backupText();
+      try {
+        var file = new File([t], "نسخة-البطل-الاحتياطية-" + TITLE + "-" + today() + ".json", { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ title: "نسخة البطل الاحتياطية — " + TITLE, files: [file] }).then(function () { markBackup(); }).catch(function () {});
+          return;
+        }
+      } catch (e) {}
+      if (navigator.share) navigator.share({ title: "نسخة البطل الاحتياطية — " + TITLE, text: t }).then(function () { markBackup(); }).catch(function () {});
+      else if (bkMsg) bkMsg.textContent = "المشاركة غير متاحة هنا، استخدم التنزيل أو النسخ.";
+    };
+    var bkImportMsg = document.getElementById("bkImportMsg");
+    var bkFile = document.getElementById("bkFile");
+    if (bkFile) bkFile.onchange = function () {
+      var f = bkFile.files && bkFile.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { importBackupText(String(r.result || ""), bkImportMsg); };
+      r.onerror = function () { bkImportMsg.textContent = "⚠️ ما قدرت أقرأ الملف، حاول ثانية."; };
+      r.readAsText(f);
+    };
+    var bkImp = document.getElementById("bkImport");
+    if (bkImp) bkImp.onclick = function () {
+      var t = (document.getElementById("bkPaste") || {}).value || "";
+      if (!t.trim()) { bkImportMsg.textContent = "الصق نص النسخة أولًا أو اختر ملفها."; return; }
+      importBackupText(t.trim(), bkImportMsg);
+    };
     var pr = document.getElementById("coachPrint");
     if (pr) pr.onclick = function () { document.body.classList.add("coach-printing"); window.print(); setTimeout(function () { document.body.classList.remove("coach-printing"); }, 500); };
     var sh = document.getElementById("coachShare");
@@ -310,5 +456,5 @@
   fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطـــل";
   fab.onclick = function () { openPanel("coach"); };
   document.body.appendChild(fab);
-  window.CoachBatal = { open: openPanel, bolt: startBolt, state: readState };
+  window.CoachBatal = { open: openPanel, bolt: startBolt, state: readState, backupText: backupText, importBackupText: importBackupText, validateBackup: validateBackup };
 })();
