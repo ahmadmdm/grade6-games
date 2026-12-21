@@ -164,6 +164,7 @@
   };
   function backupKeys() {
     var keys = (BACKUP_KEYS[GAME] || []).slice(), prefix = "coach-plan-" + GAME + "-";
+    keys.push("study-progress-" + GAME);
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
@@ -316,6 +317,7 @@
         "<li>متوسط آخر محاكاة: <b>" + (an.examAvg == null ? "لم تُجرَ بعد" : ar(an.examAvg) + "٪") + "</b></li>" +
         "<li>أخطاء في الدفتر: <b>" + ar(st.mistakes.length) + "</b>، مستحق منها اليوم: <b>" + ar(st.due.length) + "</b></li>" +
         "<li>أضعف الصفحات: <b>" + (an.weakestPages.length ? an.weakestPages.map(function (w) { return "صفحة " + ar(w.page); }).join("، ") : "لا أخطاء مسجلة") + "</b></li>" +
+        "<li>رحلات المذاكرة المنجزة: <b>" + (window.StudyBatal ? ar(StudyBatal.summary().done) + " من " + ar(StudyBatal.summary().total) + " (" + ar(StudyBatal.summary().pct) + "٪)" : "—") + "</b></li>" +
         "<li>" + esc(lastBackupLabel()) + "</li></ul>" +
         "<p><b>خطة الليلة المقترحة:</b> مراجعة الأخطاء المستحقة ١٥ دقيقة، تدريب أضعف صفحة ١٥ دقيقة، محاكاة قصيرة ٢٠ دقيقة، مراجعة برق ٣ دقائق، ثم نوم بدري.</p></div>" +
         '<div class="coach-row"><button type="button" class="coach-btn" id="coachPrint">🖨 طباعة / حفظ PDF</button>' +
