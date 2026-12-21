@@ -475,6 +475,11 @@
     "#boltOk{background:#22c55e;color:#fff}#boltNo{background:#f59e0b;color:#fff}#boltStop{background:#e5e7eb}" +
     "@media print{body.coach-printing>*{display:none!important}body.coach-printing #coachPanel{display:block!important;position:static;background:#fff;padding:0}body.coach-printing .coach-tabs,body.coach-printing .coach-row,body.coach-printing #coachClose{display:none!important}}";
   document.head.appendChild(css);
+  var examFab = document.createElement("a");
+  examFab.id = "examFab"; examFab.href = "../exam/" + GAME + ".html";
+  examFab.textContent = "🧾 ورقة الامتحان";
+  examFab.style.cssText = "position:fixed;inset-inline-start:12px;bottom:146px;z-index:9998;background:#fff;color:" + ACCENT + ";border:2.5px solid " + ACCENT + ";border-radius:999px;padding:10px 18px;font-size:16px;font-weight:900;text-decoration:none;font-family:'Readex Pro','Thmanyah Sans',sans-serif";
+  document.body.appendChild(examFab);
   var fab = document.createElement("button");
   fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطـــل";
   fab.onclick = function () { openPanel("coach"); };
