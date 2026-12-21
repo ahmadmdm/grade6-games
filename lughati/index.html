@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>مملكة لغتي — لعبة لغتي الجميلة سادس</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Kufi+Arabic:wght@500;700;900&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
  --ink:#23203a;--muted:#5d5a7a;--bg:#f3efff;--bg2:#e8f6ff;--card:#ffffff;--line:#ddd6f5;
@@ -527,6 +524,19 @@ table.rp-table{width:100%;border-collapse:collapse;background:#fff;color:#111;fo
  .rp-scratch-sheet{border:none;margin:0;max-width:none;break-before:page}
 }
 @page{margin:13mm}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<style id="thmanyah-theme">
+:root{--font-display:'Thmanyah Display','Thmanyah Sans','Readex Pro',sans-serif;--font-body:'ArDigits','Thmanyah Sans','Readex Pro',system-ui,Tahoma,sans-serif;--font-ui:'Readex Pro','Thmanyah Sans',system-ui,Tahoma,sans-serif;--font-long:'ArDigits','Thmanyah Serif Text','Thmanyah Sans','Readex Pro',serif}
+body{font-family:var(--font-body)!important}
+h1,h2,h3,.q-title,.vz-title,.rp-title,.pb-title,.coach-head b{font-family:var(--font-display)!important;letter-spacing:0!important}
+h1{font-weight:900!important}h2,h3{font-weight:700!important}
+button,input,select,textarea,.btn,.badge,.chip,.meta,.prog,.page-chip,.q-chip,.kind-chip,.mini-chip,.stat-chip,.coach-mins,nav,small{font-family:var(--font-ui)!important}
+.why,.simple-step,.step-text,.steps li,.hint-msg,.deep-note,.sub,.card p,.features li,footer{font-family:var(--font-long)!important}
+p,li{line-height:1.95}
 </style>
 </head>
 <body>
@@ -1075,7 +1085,7 @@ function renderHome(scrollMap){
   app.innerHTML=`
   <section class="hero">
     <span class="badge">لغتي الجميلة — سادس ابتدائي، الجزء الأول • وحدة قدوات ومثل عليا</span>
-    <h1>🏰 مملكة لغتي</h1>
+    <h1>🏰 مملكـــة لغتـــي</h1>
     <p>ثمانية عوالم و${ar(totalQ)} سؤالًا من الكتاب صفحة صفحة. أكمل الفراغ في كل خطوة بيدك، واجمع النجوم الذهبية 🏅 حين تحل دون تلميحات.</p>
     <div class="identity-strip" aria-label="بطل واحد في ثلاث مغامرات">
       <span>🦸 بطل واحد، ثلاث مغامرات:</span>
