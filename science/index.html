@@ -279,6 +279,110 @@ details.done-steps summary{cursor:pointer;font-weight:800;color:#077a58;min-heig
  main{padding:0;max-width:none}
  .certificate{box-shadow:none;margin:0}
 }
+
+/* ===== وضع الورقة الحقيقية: ورقة اختبار مطبوعة أبيض وأسود ===== */
+body.in-paper{background:#c9ced1}
+body.in-paper header.top,body.in-paper .bnav,body.in-paper footer{display:none!important}
+body.in-paper main{max-width:940px;padding:0 10px 60px}
+.rp-bar{position:sticky;top:0;z-index:65;background:#1c1c1c;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:0 -10px 16px}
+.rp-bar .rp-title{font-weight:800;font-size:16px}
+.rp-bar .rp-count{font-size:15px;color:#ddd}
+.rp-timer{font-family:'ArDigits','Noto Naskh Arabic',serif;font-size:24px;font-weight:700;background:#fff;color:#111;border-radius:6px;padding:0 14px;line-height:1.6}
+.rp-timer.low{background:#c00;color:#fff}
+.rp-bar button{background:#fff;color:#111;border:2px solid #fff;border-radius:6px;padding:6px 14px;font-weight:800;font-size:15px;min-height:44px}
+.rp-bar button.ghost{background:transparent;color:#fff}
+.rp-bar button.submit{background:#c00;border-color:#c00;color:#fff}
+.rp-bar .spacer{flex:1}
+.rp-sheet{background:#fff;color:#111;max-width:880px;margin:0 auto;padding:34px 42px 40px;border:1px solid #8a8a8a;font-family:'ArDigits','Noto Naskh Arabic',Georgia,serif;font-size:19px;line-height:2}
+.rp-sheet .key{background:#e8e8e8;color:#111;font-weight:700;text-decoration:underline}
+.rp-sheet .blank{border-bottom:2px dotted #111;color:#111;min-width:110px}
+.rp-head{display:flex;justify-content:space-between;gap:16px;border-bottom:4px double #111;padding-bottom:10px;font-size:17px;line-height:1.9}
+.rp-head .rp-center{text-align:center;font-weight:700}
+.rp-head .rp-center .rp-subject{font-size:23px}
+.rp-head .rp-side{min-width:180px}
+.rp-gradebox{border:2px solid #111;text-align:center;padding:2px 10px;margin-top:6px;font-weight:700;line-height:1.7}
+.rp-meta{display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1.5px solid #111;padding:8px 0;font-size:17.5px}
+.rp-meta label{font-weight:700}
+.rp-meta input{border:none;border-bottom:2px dotted #333;background:transparent;font:inherit;font-weight:700;color:#111;padding:0 6px;min-height:36px}
+.rp-meta input:focus{outline:2px solid #111;outline-offset:1px}
+.rp-instructions{border:1.5px solid #111;padding:8px 18px;margin:16px 0;font-size:17px}
+.rp-instructions b{display:block}
+.rp-instructions ol{margin:4px 0;padding-inline-start:24px}
+.rp-sec{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #111;background:#eee;padding:4px 16px;margin:26px 0 6px;font-weight:700;font-size:20px}
+.rp-sec .rp-deg{border:1.5px solid #111;background:#fff;padding:0 12px;font-size:17px;white-space:nowrap}
+.rp-q{position:relative;padding:12px 0 8px;border-bottom:1px solid #d9d9d9}
+.rp-q .rp-stem{font-weight:600}
+.rp-q .rp-num{font-weight:800}
+.rp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 22px;margin-top:4px}
+.rp-opt{display:flex;gap:9px;align-items:flex-start;background:transparent;-webkit-tap-highlight-color:transparent;border:none;font:inherit;color:#111;text-align:right;padding:7px 4px;min-height:46px;line-height:1.8;cursor:pointer}
+.rp-opt .rp-letter{font-weight:800}
+.rp-bubble{width:22px;height:22px;border:2.2px solid #111;border-radius:50%;flex:none;margin-top:7px;background:#fff}
+.rp-opt.sel .rp-bubble{background:#111}
+.rp-opt.key-circled .rp-bubble{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #c00}
+.rp-opt:disabled{cursor:default;color:#111;opacity:1}
+.rp-mark{position:absolute;inset-inline-end:0;top:8px;color:#c00;font-size:34px;font-weight:900;line-height:1;transform:rotate(-7deg);font-family:'ArDigits','Noto Naskh Arabic',serif}
+.rp-fill-line{margin-top:2px}
+.rp-fill{border:none;border-bottom:2.2px dotted #111;background:transparent;font:inherit;font-weight:700;text-align:center;width:min(240px,62vw);color:#111;padding:0 6px;min-height:40px}
+.rp-fill:focus{outline:2px solid #111;outline-offset:1px}
+.rp-red{color:#c00;font-weight:700}
+.rp-essay{width:100%;border:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#b5b5b5 35px,#b5b5b5 36px);font:inherit;color:#111;line-height:36px;min-height:144px;resize:vertical;padding:0 4px}
+.rp-essay:focus{outline:2px solid #111;outline-offset:2px}
+.rp-essay-ans{white-space:pre-wrap;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#b5b5b5 35px,#b5b5b5 36px);line-height:36px;min-height:108px;padding:0 4px}
+.rp-model{border:1.5px solid #c00;color:#8f0000;padding:6px 16px;margin-top:12px;font-size:17.5px}
+.rp-model b{color:#c00}
+.rp-self{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:16.5px}
+.rp-self button{border:2px solid #111;background:#fff;color:#111;border-radius:6px;padding:4px 16px;font:inherit;font-weight:800;min-height:44px}
+.rp-self button.sel{background:#111;color:#fff}
+.rp-explain-btn{background:none;border:1.5px solid #111;border-radius:6px;color:#111;font:inherit;font-size:15.5px;font-weight:700;padding:2px 14px;min-height:40px;margin-top:8px}
+.rp-explain{display:none;background:#fafafa;border:1px solid #bbb;padding:8px 18px;margin-top:10px;font-size:17px;line-height:1.95}
+.rp-explain.open{display:block}
+.rp-explain .idea,.rp-explain .answer,.rp-explain .check{background:none;border:none;padding:0;font-size:17px}
+.rp-explain ol{margin:4px 0;padding-inline-start:24px}
+.rp-sheet figure.fig{background:#fff;border:1.5px solid #999;border-radius:0;filter:grayscale(1) contrast(1.06)}
+.rp-sheet figure.fig figcaption{color:#333}
+.rp-sheet table.data th{background:#eee;color:#111}
+.rp-sheet table.data th,.rp-sheet table.data td{border:1.5px solid #666}
+.rp-end{text-align:center;font-weight:700;border-top:4px double #111;margin-top:28px;padding-top:12px}
+.rp-stamp-wrap{display:flex;justify-content:center;margin:18px 0 4px}
+.rp-stamp{width:150px;height:150px;border:3.5px solid #c00;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5.5px #c00;color:#c00;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);font-weight:800;line-height:1.45;padding:12px}
+.rp-stamp .rp-stamp-score{font-size:34px}
+.rp-stamp .rp-stamp-grade{font-size:17px}
+.rp-summary{background:#fff;color:#111;max-width:880px;margin:0 auto 16px;border:1px solid #8a8a8a;padding:18px 24px;font-size:17.5px;line-height:1.95}
+.rp-summary h2{margin:0 0 6px;font-size:24px}
+.rp-scores{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px}
+.rp-scores th,.rp-scores td{border:1.5px solid #666;padding:5px 12px;text-align:right}
+.rp-scores th{background:#eee}
+.rp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rp-actions button{border:2px solid #111;background:#111;color:#fff;border-radius:6px;padding:7px 18px;font:inherit;font-weight:800;min-height:48px}
+.rp-actions button.ghost{background:#fff;color:#111}
+.rp-modal-wrap{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.rp-modal{background:#fff;color:#111;border:2.5px solid #111;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px 26px;font-size:18px;line-height:1.95}
+.rp-modal h3{margin:0 0 8px;font-size:22px}
+.rp-modal .rp-actions{justify-content:flex-start}
+.rp-key-list{font-size:16.5px;line-height:2}
+.rp-key-list li{margin-bottom:6px}
+.rp-scratch-print{display:none;background:#fff;color:#111;max-width:880px;margin:16px auto 0;border:1px solid #8a8a8a;padding:30px 42px;font-family:'ArDigits','Noto Naskh Arabic',serif}
+.rp-scratch-print h3{text-align:center;border-bottom:4px double #111;padding-bottom:8px}
+.rp-scratch-lines{height:900px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#c4c4c4 43px,#c4c4c4 44px)}
+.rp-print-note{background:#fff;color:#111;max-width:880px;margin:0 auto 16px;border:2px dashed #111;padding:14px 22px;font-size:17px;line-height:1.95}
+@media(max-width:640px){
+ .rp-sheet{padding:20px 16px 28px;font-size:17.5px}
+ .rp-head{flex-direction:column;gap:4px;font-size:16px}
+ .rp-head .rp-center{order:-1}
+ .rp-opts{grid-template-columns:1fr}
+ .rp-bar .rp-title{display:none}
+ .rp-stamp{width:132px;height:132px}
+}
+@media print{
+ body.in-paper{background:#fff}
+ body.in-paper main{padding:0;max-width:none}
+ .rp-bar,.rp-summary .rp-actions,.rp-explain-btn,.no-print{display:none!important}
+ .rp-sheet,.rp-summary,.rp-scratch-print{border:none;max-width:none;margin:0;padding:0}
+ .rp-summary{margin-bottom:14px}
+ .rp-q,.rp-sec{break-inside:avoid}
+ .rp-scratch-print{display:block;break-before:page}
+ .rp-essay{resize:none}
+}
 </style>
 </head>
 <body>
@@ -631,7 +735,7 @@ var SAVE_KEY='science6-hero-v1';
 var S=null;
 function defaultState(){return {coins:20,xp:0,hearts:5,done:{},read:{},bosses:{},badges:[],owned:[],equip:'',
   notebook:{},mocks:[],daily:{date:'',ids:[],chest:false},streak:{last:'',count:0},
-  flash:{},mini:{},adult:false,lastCard:'',graduated:0,heartsDay:'',seen:{},muted:false}}
+  flash:{},mini:{},adult:false,lastCard:'',graduated:0,heartsDay:'',seen:{},muted:false,papers:[],name:''}}
 /* تنقية الحفظ: أي قيمة تالفة أو غريبة تُستبدل بآمنة، والمعرّفات المجهولة تُحذف */
 function sanitizeState(raw){
   var d=defaultState();
@@ -672,6 +776,12 @@ function sanitizeState(raw){
     d.mocks.push({scope:num(m.scope,0,8,0),score:num(m.score,0,total,0),total:total,
       at:num(m.at,0,9007199254740991,0)})});
   d.mocks=d.mocks.slice(-100);
+  if(Array.isArray(raw.papers))raw.papers.forEach(function(m){
+    if(!m||typeof m!=='object')return;
+    d.papers.push({scope:num(m.scope,0,7,0),score:num(m.score,0,40,0),total:40,
+      at:num(m.at,0,9007199254740991,0),final:!!m.final})});
+  d.papers=d.papers.slice(-100);
+  d.name=typeof raw.name==='string'?raw.name.slice(0,40):'';
   var daily=obj(raw.daily);
   d.daily={date:typeof daily.date==='string'?daily.date:'',ids:[],chest:!!daily.chest};
   if(Array.isArray(daily.ids))daily.ids.forEach(function(id){
@@ -752,6 +862,7 @@ var BADGES=[
  {id:'boss1',ic:'⚔️',name:'هازم أول زعيم',desc:'اهزم زعيم أي عالم',test:function(){return Object.keys(S.bosses).some(function(k){return S.bosses[k].won})}},
  {id:'bossAll',ic:'👑',name:'بطل العوالم الثمانية',desc:'اهزم زعماء العوالم كلها',test:function(){return CHAPTERS.every(function(c){return S.bosses[c.n]&&S.bosses[c.n].won})}},
  {id:'mock90',ic:'📝',name:'جاهز للاختبار',desc:'٩٠٪ أو أكثر في محاكاة',test:function(){return S.mocks.some(function(m){return m.total&&m.score/m.total>=0.9})}},
+ {id:'paper1',ic:'🖨️',name:'واجه الورقة الحقيقية',desc:'سلّم أول ورقة حقيقية كاملة من ٤٠ درجة',test:function(){return S.papers.length>=1}},
  {id:'note5',ic:'📓',name:'قاهر الأخطاء',desc:'تخرّج ٥ بطاقات من دفتر الأخطاء',test:function(){return S.graduated>=5}},
  {id:'flash25',ic:'🃏',name:'ذاكرة حديدية',desc:'اعرف ٢٥ بطاقة حفظ',test:function(){return Object.keys(S.flash).length>=25}},
  {id:'miniAll',ic:'🧩',name:'ملك التصنيف والترتيب',desc:'افُز بكل ألعاب التصنيف والترتيب',test:function(){return MINI.every(function(m){return S.mini[m.id]})}},
@@ -781,6 +892,7 @@ function go(html){if(examTimer){clearInterval(examTimer);examTimer=null}
   window.scrollTo(0,restore?SCROLL_MEM[VIEW_KEY]:0);
   LAST_KEY=VIEW_KEY;
   document.body.classList.toggle('in-exam',!!(EXAM&&!EXAM.submitted));
+  document.body.classList.toggle('in-paper',!!PAPER);
   updateHeader();setNav()}
 function goMap(){viewHome();CUR_VIEW='map';setNav();
   var el=document.getElementById('worldMap');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -853,6 +965,7 @@ function viewHome(){
   /* أدوات */
   h+='<div class="tools">'
     +'<button class="tool" onclick="viewExamSetup()"><span class="ic">📝</span>محاكاة اختبار<small>مؤقتة وبلا تلميحات</small></button>'
+    +'<button class="tool" onclick="viewExamSetup()"><span class="ic">🖨️</span>الورقة الحقيقية<small>ورقة مطبوعة أبيض وأسود • ساعة • ٤٠ درجة</small></button>'
     +'<button class="tool" onclick="viewNotebook()"><span class="ic">📓</span>دفتر الأخطاء<small>'+(due?ar(due)+' للمراجعة اليوم':'مراجعة متباعدة')+'</small></button>'
     +'<button class="tool" onclick="viewFlashDecks()"><span class="ic">🃏</span>بطاقات الحفظ<small>مصطلحات وأدوات وأجهزة</small></button>'
     +'<button class="tool" onclick="viewMini()"><span class="ic">🧩</span>تصنيف وترتيب<small>دورات وسلاسل وتجارب</small></button>'
@@ -1435,6 +1548,20 @@ var EXAM=null;
 function viewExamSetup(){
   CUR_VIEW='exam';VIEW_KEY='exam';
   var h='<button class="btn white small" onclick="viewHome()">🏠 الرئيسية</button>'
+    +'<section class="qcard"><h2 style="margin-top:0">🖨️ الورقة الحقيقية</h2>'
+    +'<p>ورقة اختبار كما تُطبع في المدرسة: أبيض وأسود، ترويسة رسمية وتعليمات، بلا تلميحات ولا ألوان مساعدة ولا عملات. '
+    +'ثلاثة أسئلة من محتوى اللعبة نفسه: اختيار من متعدد ('+ar(20)+' درجة) تظلّل فيه الدائرة، وأكمل الفراغات ('+ar(10)+' درجات)، وأسئلة مقالية على أسطر ('+ar(10)+' درجات) — المجموع '+ar(40)+' درجة في ساعة كاملة، مع تنبيهات مراقب وتسليم نهائي. '
+    +'بعدها تصحيح بالقلم الأحمر وختم درجة وشرح لكل خطأ، وأخطاؤك تدخل دفتر الأخطاء. وفيها نسخة طباعة نظيفة مع ورقة مسودة، ومفتاح إجابات لولي الأمر لا يُطبع مع الورقة.</p>'
+    +'<div class="grid" style="margin-top:8px">'
+    +'<button class="tool" onclick="startPaper(0)"><span class="ic">🎓</span>الورقة الشاملة<small>الفصول الستة كاملة • '+ar(40)+' درجة • ساعة</small></button>'
+    +[2,3,4,5,6,7].map(function(n){
+      return '<button class="tool" onclick="startPaper('+n+')"><span class="ic">'+chapterOf(n).emoji+'</span>'+esc(PAPER_CHAPTERS[n])+'<small>'+esc(chapterOf(n).title)+' • '+ar(40)+' درجة • ساعة</small></button>'}).join('')
+    +'</div>';
+  if(S.papers.length){
+    h+='<h3>أوراقك الحقيقية السابقة</h3>'+S.papers.slice(-5).reverse().map(function(m){
+      return '<div class="station" style="cursor:default"><span class="pg">'+(m.scope?esc(PAPER_CHAPTERS[m.scope]):'شاملة')+'</span><span class="grow">'+fmtDate(m.at)+'</span><b>'+ar(m.score)+' من '+ar(40)+(m.final?'':' (بانتظار تقييم المقالي)')+'</b></div>'}).join('');
+  }
+  h+='</section>'
     +'<section class="qcard"><h2 style="margin-top:0">📝 اختبار محاكاة مدرسي</h2>'
     +'<p>ورقة اختبار حقيقية: مؤقّت، بلا تلميحات، بلا عملات أثناء الحل. في النهاية تقرير درجتك، وتدخل أخطاؤك دفتر الأخطاء لتراجعها بمواعيد متباعدة.</p>'
     +'<h3>اختر النطاق</h3><div class="grid" style="margin-top:8px">'
@@ -1910,6 +2037,455 @@ function viewCertificate(n){
     +'<p class="mut" style="margin:8px 0 0">🖨️ للطباعة أو الحفظ ملفًا: من متصفحك أو جهازك اختر «طباعة»، وستظهر الشهادة وحدها في الصفحة — علّقوها له احتفالًا بإنجازه.</p></section>';
   go(h);
   var inp=$('#certInput');if(inp)inp.focus();
+}
+
+
+/* ===== وضع الورقة الحقيقية: ورقة اختبار مطبوعة أبيض وأسود =====
+   الأسئلة كلها من بطاقات اللعبة نفسها: اختيار من متعدد من نموذج الاختبار
+   ومراجعات الفصول كما وردت بخياراتها، وأكمل الفراغ من جمل خطوات الحل،
+   والمقالي من أسئلة التفكير الناقد وأختبر نفسي بإجاباتها النموذجية. */
+var PAPER=null,paperTimer=null;
+var PAPER_CHAPTERS={2:'الفصل الأول — الخلايا',3:'الفصل الثاني — الخلية والوراثة',
+ 4:'الفصل الثالث — عمليات الحياة في النباتات والمخلوقات الحية الدقيقة',
+ 5:'الفصل الرابع — عمليات الحياة في الإنسان والحيوانات',
+ 6:'الفصل الخامس — الأنظمة البيئية',7:'الفصل السادس — موارد الأرض والحفاظ عليها'};
+var RP_LETTERS=['أ','ب','ج','د'];
+function paperScopeName(scope){return scope?PAPER_CHAPTERS[scope]:'الفصول الستة كاملة'}
+/* استخراج سؤال اختيار من متعدد حقيقي: خياراته وإجابته كما في البطاقة */
+function parseRealMcq(card){
+  if(card._mcq!==undefined)return card._mcq;
+  card._mcq=null;
+  var parts=String(card.qText||'').split(/(?:^|\s)([أبجد])\.\s/);
+  if(parts.length>=9){
+    var opts={},order=[];
+    for(var j=1;j+1<parts.length;j+=2){opts[parts[j]]=parts[j+1].trim();order.push(parts[j])}
+    var am=String(card.answerText||'').match(/الإجابة الصحيحة:?\s*([أبجد])(?=[\s.،؛:]|$)/);
+    if(am&&order.join('')==='أبجد'){
+      var options=RP_LETTERS.map(function(l){return opts[l].replace(/[،.]\s*$/,'').trim()});
+      var stem=parts[0].trim()
+        .replace(/^أختار الإجابة الصحيحة\s*[:.؟]?\s*/,'')
+        .replace(/^اختر الإجابة الصحيحة\s*[:.؟]?\s*/,'').trim();
+      if(stem&&options.every(function(o){return o.length>=1&&o.length<=160}))
+        card._mcq={stem:stem,options:options,correct:RP_LETTERS.indexOf(am[1])};
+    }
+  }
+  return card._mcq;
+}
+function buildPaper(scope){
+  var seed='paper'+scope+'-'+Date.now();
+  var used={},mcq=[],fill=[],essay=[];
+  var inScope=function(c){return scope?c.ch===scope:(c.ch>=2&&c.ch<=7)};
+  var metaStem=/خمّن|تأكد من الخطوات|قارن إجابتك|راجع إجابتك|بنفس ترتيب الأرقام/;
+  /* السؤال الأول: اختيار حقيقي أولًا، موزعًا على الفصول بالتناوب */
+  var byCh={};
+  CARDS.forEach(function(c){
+    if(!inScope(c)||metaStem.test(c.qText))return;
+    var m=parseRealMcq(c);if(!m)return;
+    (byCh[c.ch]=byCh[c.ch]||[]).push({card:c,stem:m.stem,options:m.options,correct:m.correct,real:true});
+  });
+  Object.keys(byCh).forEach(function(ch){byCh[ch]=shuffled(byCh[ch],seed+'-mcq'+ch)});
+  var added=true;
+  while(mcq.length<20&&added){
+    added=false;
+    Object.keys(byCh).forEach(function(ch){
+      if(mcq.length<20&&byCh[ch].length){
+        var it=byCh[ch].shift();mcq.push(it);used[it.card.id]=1;added=true;
+      }});
+  }
+  /* إكمال العشرين عند الحاجة بفقرات أكمل الكلمة المفتاحية من بطاقات الفصل */
+  var pool=shuffled(examPool(scope).filter(inScope),seed+'-pool');
+  var base=shuffled(CARDS.filter(inScope),seed+'-base');
+  var i,item;
+  for(i=0;i<pool.length&&mcq.length<20;i++){
+    if(used[pool[i].id]||parseRealMcq(pool[i])||metaStem.test(pool[i].qText))continue;
+    item=makeItem(pool[i],seed+'-kw'+i);
+    var ci=item.options.indexOf(item.key);
+    if(ci<0||item.options.length<3)continue;
+    mcq.push({card:pool[i],blanked:item.blanked,options:item.options,correct:ci,real:false});
+    used[pool[i].id]=1;
+  }
+  /* السؤال الثاني: أكمل الفراغ — كلمة قصيرة في جملة واضحة، وسؤال البطاقة سياقًا */
+  var meta=/أتذكر|أقرأ اسم|أربط|الفقرة|الإجابة الصحيحة|أستبعد/;
+  var fillPool=pool.concat(base);
+  for(i=0;i<fillPool.length&&fill.length<10;i++){
+    var c=fillPool[i];
+    if(used[c.id]||parseRealMcq(c)||metaStem.test(c.qText))continue;
+    item=makeItem(c,seed+'-fill'+i);
+    var stepText=stripTags(item.stepHtml);
+    if(!item.key||item.key.length<3||item.key.length>24||item.key.split(/\s+/).length>3)continue;
+    if(stepText.length<30||stepText.length>190||meta.test(stepText))continue;
+    if(norm(c.qText).indexOf(norm(item.key))>=0)continue;
+    fill.push({card:c,blanked:item.blanked,key:item.key});
+    used[c.id]=1;
+  }
+  /* السؤال الثالث: مقالي قصير بإجابة نموذجية من البطاقة */
+  var rank={'تفكير ناقد':0,'أختبر نفسي':1,'استنتاج':2,'تفسير بيانات':3,'فهم قرائي':4,'مفهوم':5,'قراءة شكل':6,'أقرأ الشكل':6};
+  var essPool=shuffled(CARDS.filter(function(c){
+    return inScope(c)&&rank[c.kind]!==undefined&&!parseRealMcq(c)
+      &&c.qText.length>=30&&c.qText.length<=320
+      &&c.answerText.length>=40&&c.answerText.length<=650
+      &&c.qText.indexOf('أختار الإجابة')<0&&!/خمّن|تأكد من الخطوات|قارن إجابتك/.test(c.qText);
+  }),seed+'-essay').sort(function(a,b){return rank[a.kind]-rank[b.kind]});
+  for(i=0;i<essPool.length&&essay.length<5;i++){
+    if(used[essPool[i].id])continue;
+    essay.push({card:essPool[i]});used[essPool[i].id]=1;
+  }
+  return {mcq:mcq,fill:fill,essay:essay};
+}
+function startPaper(scope){
+  var items=buildPaper(scope);
+  PAPER={scope:scope,items:items,ans:{mcq:{},fill:{},essay:{}},marks:{},
+    name:S.name||'',admin:'',school:'',klass:'',
+    submitted:false,finalized:false,confirming:false,quitting:false,showKey:false,
+    printMode:'',openExp:{},warned:{},recordIdx:-1,xp:0,notebookCount:0,
+    endsAt:Date.now()+60*60000,seconds:3600};
+  renderPaper();
+}
+function paperTotalItems(){return PAPER.items.mcq.length+PAPER.items.fill.length+PAPER.items.essay.length}
+function paperAnswered(){
+  var n=Object.keys(PAPER.ans.mcq).length;
+  PAPER.items.fill.forEach(function(it,i){if(String(PAPER.ans.fill[i]||'').trim())n++});
+  PAPER.items.essay.forEach(function(it,i){if(String(PAPER.ans.essay[i]||'').trim())n++});
+  return n;
+}
+function paperScores(){
+  var m=0,f=0,e=0;
+  PAPER.items.mcq.forEach(function(it,i){if(PAPER.ans.mcq[i]===it.correct)m++});
+  PAPER.items.fill.forEach(function(it,i){if(writeAccepted(PAPER.ans.fill[i]||'',it.key))f++});
+  PAPER.items.essay.forEach(function(it,i){e+=PAPER.marks[i]||0});
+  return {mcq:m,fill:f,essay:e,total:m+f+e};
+}
+function paperEssayPending(){
+  return PAPER.items.essay.some(function(it,i){
+    return String(PAPER.ans.essay[i]||'').trim()&&PAPER.marks[i]==null});
+}
+function rpCleanHtml(h){return String(h||'').replace(/class="key"/g,'class="rp-nokey"')}
+function rpFig(card){return rpCleanHtml((card.fig||'')+(card.table||''))}
+function rpBlanked(blanked,inner){
+  var parts=String(blanked).split('؟؟؟');
+  if(parts.length<2)return rpCleanHtml(blanked);
+  return rpCleanHtml(parts[0])+inner+rpCleanHtml(parts.slice(1).join('…………'));
+}
+function rpExplainHtml(kind,i,card){
+  var id='rp-exp-'+kind+'-'+i;
+  var steps=card.steps.map(function(s){return '<li>'+rpCleanHtml(s)+'</li>'}).join('');
+  return '<button type="button" class="rp-explain-btn no-print" onclick="paperExplain(\''+id+'\')">'
+    +(PAPER.openExp[id]?'إخفاء الشرح':'الشرح خطوة خطوة')+'</button>'
+    +'<div class="rp-explain'+(PAPER.openExp[id]?' open':'')+'" id="'+id+'">'
+    +(card.idea?'<p class="idea">'+rpCleanHtml(card.idea)+'</p>':'')
+    +(steps?'<ol>'+steps+'</ol>':'')
+    +(card.answer?'<p class="answer">'+rpCleanHtml(card.answer)+'</p>':'')
+    +(card.check?'<p class="check">'+rpCleanHtml(card.check)+'</p>':'')
+    +'<p class="mut" style="margin:4px 0 0">من الكتاب صفحة '+ar(card.page)+' — '+esc(card.lesson)+'</p>'
+    +'<button type="button" class="rp-explain-btn no-print" onclick="PAPER=null;openCard(\''+card.id+'\',{review:true})">العب البطاقة كاملة في اللعبة</button>'
+    +'</div>';
+}
+function rpMcqHtml(it,i,mode){
+  var chosen=mode==='print'?undefined:PAPER.ans.mcq[i];
+  var correct=chosen===it.correct;
+  var h='<div class="rp-q">';
+  if(mode==='correct')h+='<span class="rp-mark" aria-hidden="true">'+(correct?'✓':'✗')+'</span>';
+  h+='<div class="rp-stem"><span class="rp-num">'+ar(i+1)+'.</span> ';
+  if(it.real)h+=esc(it.stem);
+  else h+=rpCleanHtml(it.card.question)+'</div><div class="rp-fill-line">أكمل الكلمة المفتاحية: '
+    +rpBlanked(it.blanked,'<span class="blank">…………</span>');
+  h+='</div>'+rpFig(it.card)+'<div class="rp-opts" role="group" aria-label="خيارات الفقرة '+ar(i+1)+'">';
+  it.options.forEach(function(o,oi){
+    var cls='rp-opt'+(chosen===oi?' sel':'')
+      +(mode==='correct'&&oi===it.correct&&!correct?' key-circled':'');
+    h+='<button type="button" class="'+cls+'" '+(mode==='solve'?'onclick="paperChoose('+i+','+oi+')" aria-pressed="'+(chosen===oi)+'"':'disabled')
+      +'><span class="rp-bubble" aria-hidden="true"></span><span><span class="rp-letter">'+RP_LETTERS[oi]+'.</span> '+esc(o)+'</span></button>';
+  });
+  h+='</div>';
+  if(mode==='correct'&&!correct)
+    h+='<div class="rp-red">الإجابة الصحيحة: '+RP_LETTERS[it.correct]+'. '+esc(it.options[it.correct])
+      +(chosen==null?' — تركتَها فارغة':'')+'</div>'+rpExplainHtml('mcq',i,it.card);
+  return h+'</div>';
+}
+function rpFillHtml(it,i,mode){
+  var val=mode==='print'?'':(PAPER.ans.fill[i]||'');
+  var ok=writeAccepted(val,it.key);
+  var h='<div class="rp-q">';
+  if(mode==='correct')h+='<span class="rp-mark" aria-hidden="true">'+(ok?'✓':'✗')+'</span>';
+  h+='<div class="rp-stem"><span class="rp-num">'+ar(i+1)+'.</span> '+rpCleanHtml(it.card.question)+'</div>';
+  if(/شكل|صورة|جدول/.test(it.card.qText))h+=rpFig(it.card);
+  var inner;
+  if(mode==='solve')
+    inner='<input class="rp-fill" value="'+esc(val)+'" oninput="paperFill('+i+',this.value)" '
+      +'aria-label="فراغ الفقرة '+ar(i+1)+'" autocomplete="off">';
+  else if(mode==='print')inner='<span class="blank">……………………</span>';
+  else inner='<span class="blank">'+(val.trim()?esc(val):'فارغ')+'</span>'
+    +(ok?'':' <span class="rp-red">الصحيحة: '+esc(it.key)+'</span>');
+  h+='<div class="rp-fill-line">أكمل: '+rpBlanked(it.blanked,inner)+'</div>';
+  if(mode==='correct'&&!ok)h+=rpExplainHtml('fill',i,it.card);
+  return h+'</div>';
+}
+function rpEssayHtml(it,i,mode){
+  var val=mode==='print'?'':(PAPER.ans.essay[i]||'');
+  var h='<div class="rp-q"><div class="rp-stem"><span class="rp-num">'+ar(i+1)+'.</span> '
+    +rpCleanHtml(it.card.question)+' <span class="rp-deg">(درجتان)</span></div>'+rpFig(it.card);
+  if(mode==='solve')
+    h+='<textarea class="rp-essay" rows="4" oninput="paperEssay('+i+',this.value)" '
+      +'aria-label="إجابة السؤال المقالي '+ar(i+1)+'" placeholder="اكتب إجابتك على الأسطر…">'+esc(val)+'</textarea>';
+  else if(mode==='print')h+='<div class="rp-essay-ans"></div>';
+  else{
+    h+='<div class="rp-essay-ans">'+(val.trim()?esc(val):'<span class="rp-red">بلا إجابة</span>')+'</div>';
+    h+='<div class="rp-model"><b>الجواب النموذجي:</b> '+rpCleanHtml(it.card.answer)+'</div>';
+    if(!val.trim())h+='<div class="rp-self"><span class="rp-red">الدرجة: صفر — لم تُكتب إجابة.</span></div>';
+    else{
+      h+='<div class="rp-self"><span>قارن إجابتك بالجواب النموذجي بصدق، وامنح نفسك:</span>'
+        +[2,1,0].map(function(m){
+          return '<button type="button" class="'+(PAPER.marks[i]===m?'sel':'')+'" onclick="paperSelfMark('+i+','+m+')">'
+            +(m===2?'درجتان — كاملة':m===1?'درجة — جزئية':'صفر — لم أصب')+'</button>'}).join('')
+        +'</div>';
+    }
+    h+=rpExplainHtml('essay',i,it.card);
+  }
+  return h+'</div>';
+}
+function rpSheetHtml(mode){
+  var sc=mode==='correct'?paperScores():null;
+  var pending=mode==='correct'&&paperEssayPending();
+  var d=new Date();
+  var h='<section class="rp-sheet" aria-label="ورقة الاختبار">';
+  h+='<div class="rp-head"><div class="rp-side">المملكة العربية السعودية<br>وزارة التعليم<br>'
+    +'إدارة التعليم بـ: '+(mode==='solve'
+      ?'<input value="'+esc(PAPER.admin)+'" oninput="PAPER.admin=this.value" aria-label="إدارة التعليم" style="border:none;border-bottom:2px dotted #333;background:transparent;font:inherit;width:110px">'
+      :esc(PAPER.admin||'………………'))
+    +'<br>المدرسة: '+(mode==='solve'
+      ?'<input value="'+esc(PAPER.school)+'" oninput="PAPER.school=this.value" aria-label="المدرسة" style="border:none;border-bottom:2px dotted #333;background:transparent;font:inherit;width:130px">'
+      :esc(PAPER.school||'………………'))
+    +'</div><div class="rp-center"><div class="rp-subject">اختبار مادة العلوم</div>'
+    +'الصف السادس الابتدائي — الفصل الدراسي الأول<br>'+esc(paperScopeName(PAPER.scope))+'</div>'
+    +'<div class="rp-side">الزمن: ساعة واحدة<br>الدرجة الكلية: '+ar(40)
+    +'<div class="rp-gradebox">درجة الطالب<br>'
+    +(mode==='correct'?(pending?ar(sc.total)+' + المقالي؟':ar(sc.total)+' من '+ar(40)):'…………')
+    +'</div></div></div>';
+  h+='<div class="rp-meta"><span><label>اسم الطالب: </label>'
+    +(mode==='solve'
+      ?'<input value="'+esc(PAPER.name)+'" onchange="paperName(this.value)" aria-label="اسم الطالب" style="width:min(260px,55vw)">'
+      :esc(PAPER.name||'………………………………'))
+    +'</span><span><label>الشعبة: </label>'
+    +(mode==='solve'
+      ?'<input value="'+esc(PAPER.klass)+'" oninput="PAPER.klass=this.value" aria-label="الشعبة" style="width:70px">'
+      :esc(PAPER.klass||'……'))
+    +'</span><span>التاريخ: '+fmtDate(Date.now())+' '+ar(d.getFullYear())+'</span></div>';
+  if(mode==='correct'&&!pending){
+    var pct=Math.round(sc.total/40*100);
+    var grade=pct>=90?'ممتاز':pct>=80?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'يحتاج مراجعة';
+    h+='<div class="rp-stamp-wrap"><div class="rp-stamp"><span>الدرجة</span>'
+      +'<span class="rp-stamp-score">'+ar(sc.total)+' / '+ar(40)+'</span>'
+      +'<span class="rp-stamp-grade">'+grade+' — '+ar(pct)+'٪</span></div></div>';
+  }
+  h+='<div class="rp-instructions"><b>تعليمات عامة:</b><ol>'
+    +'<li>اكتب اسمك وشعبتك في المكان المخصص قبل البدء.</li>'
+    +'<li>الأسئلة ثلاثة: اختيار من متعدد، وأكمل الفراغات، وأسئلة مقالية قصيرة. الدرجة الكلية أربعون.</li>'
+    +'<li>ظلّل دائرة الإجابة الصحيحة تظليلًا كاملًا، ولا تظلّل أكثر من دائرة في الفقرة الواحدة.</li>'
+    +'<li>اكتب إجابة الفراغات والمقالي بخط واضح على الأسطر المخصصة.</li>'
+    +'<li>راجع ورقتك قبل التسليم؛ فالتسليم نهائي ولا رجوع بعده.</li></ol></div>';
+  h+='<div class="rp-sec"><span>السؤال الأول: اختر الإجابة الصحيحة</span><span class="rp-deg">'+ar(20)+' درجة</span></div>'
+    +PAPER.items.mcq.map(function(it,i){return rpMcqHtml(it,i,mode)}).join('');
+  h+='<div class="rp-sec"><span>السؤال الثاني: أكمل الفراغات بالكلمة المناسبة</span><span class="rp-deg">'+ar(10)+' درجات</span></div>'
+    +PAPER.items.fill.map(function(it,i){return rpFillHtml(it,i,mode)}).join('');
+  h+='<div class="rp-sec"><span>السؤال الثالث: أجب عن الأسئلة التالية</span><span class="rp-deg">'+ar(10)+' درجات</span></div>'
+    +PAPER.items.essay.map(function(it,i){return rpEssayHtml(it,i,mode)}).join('');
+  h+='<div class="rp-end">انتهت الأسئلة — بالتوفيق والنجاح</div></section>';
+  return h;
+}
+function rpScratchHtml(){
+  return '<section class="rp-scratch-print" aria-label="ورقة مسودة"><h3>مسودة</h3>'
+    +'<p>استعمل هذه الصفحة للتخطيط والحساب، ولا تُحتسب إجاباتها في الدرجة.</p>'
+    +'<div class="rp-scratch-lines"></div></section>';
+}
+function rpBarHtml(){
+  var left=Math.max(0,Math.round((PAPER.endsAt-Date.now())/1000));
+  var mm=Math.floor(left/60),ss=('0'+(left%60)).slice(-2);
+  return '<div class="rp-bar no-print"><span class="rp-title">الورقة الحقيقية — علوم سادس</span>'
+    +'<span class="rp-timer'+(left<=60?' low':'')+'" id="rpTimer" aria-label="الوقت المتبقي">'+ar(mm)+':'+ar(ss)+'</span>'
+    +'<span class="rp-count" id="rpCount">أجبت عن '+ar(paperAnswered())+' من '+ar(paperTotalItems())+'</span>'
+    +'<span class="spacer"></span>'
+    +'<button type="button" class="ghost" onclick="toggleScratchPaper()">مسودة</button>'
+    +'<button type="button" class="ghost" onclick="viewPaperPrint()">نسخة الطباعة</button>'
+    +'<button type="button" class="ghost" onclick="PAPER.showKey=true;renderPaper(true)">مفتاح ولي الأمر</button>'
+    +'<button type="button" class="ghost" onclick="PAPER.quitting=true;renderPaper(true)">خروج</button>'
+    +'<button type="button" class="submit" onclick="PAPER.confirming=true;renderPaper(true)">تسليم نهائي</button></div>'
+    +'<div id="scratchBox" class="no-print" style="display:none;max-width:880px;margin:0 auto 16px;background:#fff;padding:14px;border:1px solid #8a8a8a">'+scratchHtml()+'</div>';
+}
+function rpSummaryHtml(){
+  var sc=paperScores(),pending=paperEssayPending();
+  var wrongMcq=PAPER.items.mcq.filter(function(it,i){return PAPER.ans.mcq[i]!==it.correct}).length;
+  var wrongFill=PAPER.items.fill.filter(function(it,i){return !writeAccepted(PAPER.ans.fill[i]||'',it.key)}).length;
+  var h='<section class="rp-summary"><h2>تصحيح الورقة بالقلم الأحمر</h2>';
+  if(pending)h+='<p>صحّحنا الاختيار والفراغات. بقي تقييم الأسئلة المقالية: قارن كل إجابة بالجواب النموذجي أسفلها وامنح نفسك درجتها بصدق، وسيظهر ختم الدرجة النهائية.</p>';
+  else h+='<p>انتهى التصحيح. '+(PAPER.xp?'كسبت '+ar(PAPER.xp)+' خبرة لتحسين أفضل ورقة لك في هذا النطاق. ':'')
+    +(PAPER.notebookCount?'دخلت '+ar(PAPER.notebookCount)+' بطاقة من أخطائك دفتر الأخطاء، وستعود لك غدًا ثم بعد ٣ و٧ أيام.':'لا أخطاء دخلت دفتر الأخطاء — ورقة نظيفة!')+'</p>';
+  h+='<table class="rp-scores"><tr><th>السؤال</th><th>الدرجة</th><th>من</th></tr>'
+    +'<tr><td>الأول: اختيار من متعدد</td><td>'+ar(sc.mcq)+'</td><td>'+ar(20)+'</td></tr>'
+    +'<tr><td>الثاني: أكمل الفراغات</td><td>'+ar(sc.fill)+'</td><td>'+ar(10)+'</td></tr>'
+    +'<tr><td>الثالث: مقالي</td><td>'+(pending?ar(sc.essay)+' حتى الآن':ar(sc.essay))+'</td><td>'+ar(10)+'</td></tr>'
+    +'<tr><th>المجموع</th><th>'+ar(sc.total)+(pending?' + ؟':'')+'</th><th>'+ar(40)+'</th></tr></table>'
+    +'<p style="margin:4px 0">أخطاء الاختيار: '+ar(wrongMcq)+' — أخطاء الفراغات: '+ar(wrongFill)
+    +'. الشرح خطوة خطوة تحت كل فقرة أخطأت فيها.</p>'
+    +'<div class="rp-actions">'
+    +'<button type="button" onclick="PAPER=null;viewNotebook()">دفتر الأخطاء</button>'
+    +'<button type="button" class="ghost" onclick="startPaper('+PAPER.scope+')">ورقة جديدة</button>'
+    +'<button type="button" class="ghost" onclick="viewPaperPrint()">اطبع الورقة المصححة</button>'
+    +'<button type="button" class="ghost" onclick="PAPER.showKey=true;renderPaper(true)">مفتاح ولي الأمر</button>'
+    +'<button type="button" class="ghost" onclick="PAPER=null;viewExamSetup()">إلى المحاكاة</button>'
+    +'<button type="button" class="ghost" onclick="PAPER=null;viewHome()">الرئيسية</button>'
+    +'</div></section>';
+  return h;
+}
+function rpModalHtml(){
+  var h='';
+  if(PAPER.confirming){
+    var un=paperTotalItems()-paperAnswered();
+    h+='<div class="rp-modal-wrap no-print"><div class="rp-modal" role="dialog" aria-label="تأكيد التسليم">'
+      +'<h3>تسليم الورقة نهائيًا؟</h3><p>'
+      +(un?'تنبيه المراقب: بقيت '+ar(un)+' فقرة بلا إجابة، وستُحتسب صفرًا. ':'أجبت عن كل الفقرات. ')
+      +'بعد التسليم يبدأ التصحيح بالقلم الأحمر ولا يمكن تعديل أي إجابة.</p>'
+      +'<div class="rp-actions"><button type="button" onclick="submitPaper(false)">نعم، سلّم الورقة</button>'
+      +'<button type="button" class="ghost" onclick="PAPER.confirming=false;renderPaper(true)">أكمل الحل</button></div></div></div>';
+  }
+  if(PAPER.quitting){
+    h+='<div class="rp-modal-wrap no-print"><div class="rp-modal" role="dialog" aria-label="تأكيد الخروج">'
+      +'<h3>مغادرة قاعة الاختبار؟</h3><p>ستُلغى هذه الورقة وإجاباتها ومؤقّتها، ولن تُحتسب لها درجة.</p>'
+      +'<div class="rp-actions"><button type="button" onclick="quitPaper()">نعم، اخرج</button>'
+      +'<button type="button" class="ghost" onclick="PAPER.quitting=false;renderPaper(true)">ابقَ وأكمل</button></div></div></div>';
+  }
+  if(PAPER.showKey){
+    h+='<div class="rp-modal-wrap no-print"><div class="rp-modal" role="dialog" aria-label="مفتاح إجابات ولي الأمر" style="max-width:640px">'
+      +'<h3>مفتاح إجابات ولي الأمر</h3><p>هذا المفتاح للاطلاع على الشاشة فقط، ولا يظهر في نسخة طباعة الورقة.</p>'
+      +'<b>السؤال الأول — اختيار من متعدد:</b><ol class="rp-key-list">'
+      +PAPER.items.mcq.map(function(it){return '<li>'+RP_LETTERS[it.correct]+'. '+esc(it.options[it.correct])+'</li>'}).join('')
+      +'</ol><b>السؤال الثاني — أكمل الفراغات:</b><ol class="rp-key-list">'
+      +PAPER.items.fill.map(function(it){return '<li>'+esc(it.key)+'</li>'}).join('')
+      +'</ol><b>السؤال الثالث — المقالي (الجواب النموذجي):</b><ol class="rp-key-list">'
+      +PAPER.items.essay.map(function(it){return '<li>'+esc(it.card.answerText.replace(/^الإجابة:\s*/,''))+'</li>'}).join('')
+      +'</ol><div class="rp-actions"><button type="button" onclick="PAPER.showKey=false;renderPaper(true)">إغلاق المفتاح</button></div></div></div>';
+  }
+  return h;
+}
+function renderPaper(keepScroll){
+  if(!PAPER)return;
+  CUR_VIEW='exam';VIEW_KEY='exam';
+  var y=keepScroll?(window.scrollY||0):0;
+  var h;
+  if(PAPER.printMode){
+    var mode=PAPER.printMode;
+    h='<div class="rp-bar no-print"><span class="rp-title">نسخة الطباعة</span><span class="spacer"></span>'
+      +'<button type="button" onclick="PAPER.printMode=\'\';renderPaper()">رجوع إلى الورقة</button></div>'
+      +'<div class="rp-print-note no-print">هذه '+(mode==='print'?'نسخة نظيفة من الورقة بلا إجابات، ومعها ورقة مسودة في آخرها':'الورقة المصححة كما هي')
+      +'. للطباعة اختر «طباعة» من متصفحك أو جهازك، وستخرج الورقة وحدها'
+      +(mode==='print'?' مع المسودة':'')+' — مفتاح ولي الأمر لا يُطبع معها أبدًا.</div>'
+      +(mode==='correct'?rpSummaryHtml():'')
+      +rpSheetHtml(mode)+rpScratchHtml();
+  }else if(PAPER.submitted){
+    h=rpSummaryHtml()+rpSheetHtml('correct')+rpScratchHtml()+rpModalHtml();
+  }else{
+    h=rpBarHtml()+rpSheetHtml('solve')+rpScratchHtml()+rpModalHtml();
+  }
+  go(h);
+  document.body.classList.add('in-paper');
+  if(keepScroll)window.scrollTo(0,y);
+  if(paperTimer){clearInterval(paperTimer);paperTimer=null}
+  if(!PAPER.submitted&&!PAPER.printMode)paperTimer=setInterval(tickPaper,500);
+}
+function viewPaperPrint(){
+  PAPER.printMode=PAPER.submitted?'correct':'print';
+  PAPER.confirming=false;PAPER.quitting=false;PAPER.showKey=false;
+  renderPaper();
+}
+function tickPaper(){
+  if(!PAPER||PAPER.submitted){if(paperTimer){clearInterval(paperTimer);paperTimer=null}return}
+  var left=Math.max(0,Math.round((PAPER.endsAt-Date.now())/1000));
+  PAPER.seconds=left;
+  var t=document.getElementById('rpTimer');
+  if(!t){if(paperTimer){clearInterval(paperTimer);paperTimer=null}return}
+  t.textContent=ar(Math.floor(left/60))+':'+ar(('0'+(left%60)).slice(-2));
+  if(left<=60)t.classList.add('low');
+  [[600,'تنبيه المراقب: بقيت عشر دقائق، راجع فقراتك الفارغة'],
+   [300,'تنبيه المراقب: بقيت خمس دقائق'],
+   [60,'تنبيه المراقب: بقيت دقيقة واحدة']].forEach(function(w){
+    if(left<=w[0]&&!PAPER.warned[w[0]]){PAPER.warned[w[0]]=1;toast(w[1])}});
+  if(left<=0){toast('انتهى الوقت — سُلّمت ورقتك إلى المراقب');submitPaper(true)}
+}
+function paperUpdateCount(){
+  var c=document.getElementById('rpCount');
+  if(c)c.textContent='أجبت عن '+ar(paperAnswered())+' من '+ar(paperTotalItems());
+}
+function paperChoose(i,oi){
+  if(!PAPER||PAPER.submitted)return;
+  PAPER.ans.mcq[i]=oi;
+  var groups=document.querySelectorAll('.rp-opts');
+  if(groups[i])Array.prototype.forEach.call(groups[i].children,function(b,j){
+    b.classList.toggle('sel',j===oi);b.setAttribute('aria-pressed',j===oi?'true':'false')});
+  paperUpdateCount();
+}
+function paperFill(i,v){PAPER.ans.fill[i]=v;paperUpdateCount()}
+function paperEssay(i,v){PAPER.ans.essay[i]=v;paperUpdateCount()}
+function paperName(v){PAPER.name=v.trim();S.name=PAPER.name;saveState()}
+function paperExplain(id){
+  PAPER.openExp[id]=!PAPER.openExp[id];
+  var el=document.getElementById(id);
+  if(el)el.classList.toggle('open',!!PAPER.openExp[id]);
+  renderPaper(true);
+}
+function toggleScratchPaper(){
+  var box=document.getElementById('scratchBox');if(!box)return;
+  var show=box.style.display==='none';
+  box.style.display=show?'block':'none';
+  if(show)initScratch();
+}
+function quitPaper(){
+  if(paperTimer){clearInterval(paperTimer);paperTimer=null}
+  PAPER=null;document.body.classList.remove('in-paper');viewExamSetup();
+}
+function submitPaper(auto){
+  if(!PAPER||PAPER.submitted)return;
+  PAPER.submitted=true;PAPER.confirming=false;PAPER.quitting=false;PAPER.showKey=false;
+  if(paperTimer){clearInterval(paperTimer);paperTimer=null}
+  var nb=0;
+  PAPER.items.mcq.forEach(function(it,i){
+    if(PAPER.ans.mcq[i]!==it.correct){addToNotebook(it.card.id);markSeen(it.card.id);nb++}});
+  PAPER.items.fill.forEach(function(it,i){
+    if(!writeAccepted(PAPER.ans.fill[i]||'',it.key)){addToNotebook(it.card.id);markSeen(it.card.id);nb++}});
+  PAPER.items.essay.forEach(function(it,i){
+    markSeen(it.card.id);
+    if(!String(PAPER.ans.essay[i]||'').trim()){PAPER.marks[i]=0;addToNotebook(it.card.id);nb++}});
+  PAPER.notebookCount=nb;
+  var sc=paperScores();
+  S.papers.push({scope:PAPER.scope,score:sc.total,total:40,at:Date.now(),final:!paperEssayPending()});
+  S.papers=S.papers.slice(-100);
+  PAPER.recordIdx=S.papers.length-1;
+  touchStreak();saveState();
+  if(!paperEssayPending())finalizePaper();
+  renderPaper();
+  awardBadges();updateHeader();
+  if(auto)sfx('wrong');
+}
+function paperSelfMark(i,m){
+  if(!PAPER||!PAPER.submitted||PAPER.finalized)return;
+  PAPER.marks[i]=m;
+  if(!paperEssayPending())finalizePaper();
+  renderPaper(true);
+}
+function finalizePaper(){
+  if(PAPER.finalized)return;
+  PAPER.finalized=true;
+  var nb=PAPER.notebookCount;
+  PAPER.items.essay.forEach(function(it,i){
+    if(String(PAPER.ans.essay[i]||'').trim()&&(PAPER.marks[i]||0)<2){addToNotebook(it.card.id);nb++}});
+  PAPER.notebookCount=nb;
+  var sc=paperScores(),pct=Math.round(sc.total/40*100),prevBest=-1;
+  S.papers.forEach(function(p,idx){
+    if(idx!==PAPER.recordIdx&&p.scope===PAPER.scope&&p.final)
+      prevBest=Math.max(prevBest,Math.round(p.score/p.total*100))});
+  PAPER.xp=pct>prevBest?(pct>=90?60:pct>=75?40:pct>=50?25:10):0;
+  S.xp+=PAPER.xp;
+  if(PAPER.recordIdx>=0&&S.papers[PAPER.recordIdx]){
+    S.papers[PAPER.recordIdx].score=sc.total;S.papers[PAPER.recordIdx].final=true}
+  saveState();awardBadges();updateHeader();
 }
 
 /* ===== البداية ===== */
