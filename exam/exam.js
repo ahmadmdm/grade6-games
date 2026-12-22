@@ -105,11 +105,107 @@ function explainHTML(q,chapterTrap){
  return h+"</div>";
 }
 
-function questionHTML(q,i,chapterTrap,blank){
- var id=SUBJ+"-"+q.page+"-"+q.n+"-"+i;
+/* مجموعات بتعليمة مشتركة: إطار واحد يعرض التعليمة مرة، وكل بطاقة موسومة برقمها داخل المجموعة */
+function toNum(s){return +String(s).replace(/[٠-٩]/g,function(d){return ARD.indexOf(d);});}
+function bookNum(q){var m=plain(q.title||"").match(/(?:السؤال|مسألة|تراكمية)\s*([٠-٩0-9]+)/);return m?toNum(m[1]):null;}
+function cardId(q,i){return SUBJ+"-"+q.page+"-"+q.n+"-"+i;}
+function explicitRange(q){
+ var t=plain(q.question),m=t.match(/(?:المسائل|الأسئلة)\s*\(?\s*([٠-٩0-9]+)\s*[–—-]\s*([٠-٩0-9]+)/)
+  ||t.match(/الأسئلة من\s*([٠-٩0-9]+)\s*إلى\s*([٠-٩0-9]+)/)
+  ||t.match(/السؤالين\s*([٠-٩0-9]+)\s*[،,]\s*([٠-٩0-9]+)/);
+ if(!m)return null;
+ var a=toNum(m[1]),b=toNum(m[2]);
+ if(!(a<b)||bookNum(q)!==a)return null;
+ var rest=t.slice(m.index+m[0].length),sep=rest.search(/[.。:：]/);
+ var instr=t.slice(0,sep>=0?m.index+m[0].length+sep+1:t.length).trim();
+ return {from:a,to:b,instruction:instr,stripFirst:(sep>=0&&rest[sep]===".")?instr:null};
+}
+function commonPrefix(a,b){var i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return a.slice(0,i);}
+function prefixGroup(items,start){
+ var first=items[start],pref=plain(first.q.question),j=start+1;
+ while(j<items.length&&items[j].i===items[j-1].i+1&&items[j].ch===first.ch&&
+       items[j].q.page===first.q.page&&items[j].q.lesson===first.q.lesson){
+  var p=commonPrefix(pref,plain(items[j].q.question));
+  if(p.length<28)break;
+  pref=p;j++;
+ }
+ if(j-start<2)return null;
+ var cut=Math.max(pref.lastIndexOf(":"),pref.lastIndexOf("："),pref.lastIndexOf("؟"));
+ if(cut<20)return null;
+ var instr=pref.slice(0,cut+1).trim();
+ var tails=items.slice(start,j).map(function(it){return plain(it.q.question).slice(instr.length).trim();});
+ if(tails.some(function(t){return t.length<1;}))return null;
+ if(new Set(tails).size<2)return null;
+ return {end:j,instruction:instr,strip:instr};
+}
+function groupHTML(items,grp,trap,blank){
+ var first=items[0],headId="grp-"+cardId(first.q,first.i);
+ var word=(SUBJ==="math"?"مسألة":"سؤال");
+ var h='<section class="qgroup"><div class="qgroup-head" id="'+headId+'">'+
+  '<h3>🧩 '+esc(grp.label)+' — تعليمة مشتركة</h3>'+
+  '<span class="meta">صفحة '+ar(first.q.page)+(first.q.lesson?" • "+esc(first.q.lesson):"")+
+  ' • '+ar(items.length)+' '+(SUBJ==="math"?"مسائل":"أسئلة")+' تحت هذه التعليمة</span>'+
+  '<p class="qgroup-instr">'+esc(grp.instruction)+'</p>'+
+  '<div class="qgroup-list no-print">';
+ items.forEach(function(it,k){
+  var tail=plain(it.q.question);
+  if(grp.strip&&tail.indexOf(grp.strip)===0)tail=tail.slice(grp.strip.length).trim();
+  if(k===0&&grp.stripFirst&&tail.indexOf(grp.stripFirst)===0)tail=tail.slice(grp.stripFirst.length).trim();
+  h+='<a class="qgroup-chip" href="#'+cardId(it.q,it.i)+'">'+word+' '+ar(k+1)+' من '+ar(items.length)+
+     (tail?' — '+esc(shortText(tail,34)):'')+'</a>';
+ });
+ h+='</div></div>';
+ items.forEach(function(it,k){
+  h+=questionHTML(it.q,it.i,trap,blank,{
+   k:k+1,total:items.length,word:word,headId:headId,
+   strip:(k===0&&grp.stripFirst)?grp.stripFirst:grp.strip,
+   prevId:k>0?cardId(items[k-1].q,items[k-1].i):null,
+   nextId:k<items.length-1?cardId(items[k+1].q,items[k+1].i):null
+  });
+ });
+ return h+"</section>";
+}
+function renderQuestions(items,trap,blank){
+ var h="",i=0;
+ while(i<items.length){
+  var grp=null,ex=explicitRange(items[i].q);
+  if(ex){
+   var j=i+1;
+   while(j<items.length&&items[j].i===items[j-1].i+1&&items[j].ch===items[i].ch){
+    var bn=bookNum(items[j].q);
+    if(bn==null||bn<ex.from||bn>ex.to)break;
+    j++;
+   }
+   if(j-i>=2)grp={end:j,instruction:ex.instruction,stripFirst:ex.stripFirst,strip:ex.stripFirst,
+    label:(SUBJ==="math"?"المسائل ":"الأسئلة ")+ar(ex.from)+"–"+ar(ex.to)};
+  }
+  if(!grp){
+   var pg=prefixGroup(items,i);
+   if(pg){
+    var a=bookNum(items[i].q),b=bookNum(items[pg.end-1].q);
+    grp={end:pg.end,instruction:pg.instruction,strip:pg.strip,
+     label:(a&&b&&a<b)?((SUBJ==="math"?"المسائل ":"الأسئلة ")+ar(a)+"–"+ar(b)):"مجموعة أسئلة"};
+   }
+  }
+  if(!grp){h+=questionHTML(items[i].q,items[i].i,trap,blank);i++;continue;}
+  h+=groupHTML(items.slice(i,grp.end),grp,trap,blank);
+  i=grp.end;
+ }
+ return h;
+}
+
+function questionHTML(q,i,chapterTrap,blank,g){
+ var id=cardId(q,i);
  var h='<article class="q" id="'+id+'"><div class="q-head"><h3>'+esc(q.title||("السؤال "+ar(i+1)))+'</h3>'+
+ (g?'<span class="group-badge">🧩 '+g.word+' '+ar(g.k)+' من '+ar(g.total)+' في المجموعة</span>':'')+
  '<span class="meta">صفحة '+ar(q.page)+(q.lesson?" • "+esc(q.lesson):"")+"</span></div>";
- h+='<div class="question">'+q.question+"</div>";
+ var qtext=q.question;
+ if(g&&g.strip){
+  if(qtext.indexOf(g.strip)===0)qtext=qtext.slice(g.strip.length).trim();
+  else if(qtext.indexOf("<")<0&&plain(qtext).indexOf(g.strip)===0)qtext=plain(qtext).slice(g.strip.length).trim();
+  if(!qtext)qtext=q.question;
+ }
+ h+='<div class="question">'+qtext+"</div>";
  (q.figs||[]).forEach(function(f){h+=f;});
  if(!blank){h+=explainHTML(q,chapterTrap);}
  else{
@@ -119,6 +215,12 @@ function questionHTML(q,i,chapterTrap,blank){
    '<button class="no'+(marks[id]==="no"?" on":"")+'" data-mark="no" data-id="'+id+'">❌ أخطأت</button>'+
    '<button data-reveal="'+id+'">👁 اكشف الإجابة والشرح</button></div>';
   h+='<div class="hidden-ans" id="ans-'+id+'">'+explainHTML(q,chapterTrap)+"</div>";
+ }
+ if(g){
+  h+='<nav class="group-nav no-print"><a href="#'+g.headId+'">⬆ تعليمة المجموعة</a>'+
+   (g.prevId?'<a href="#'+g.prevId+'">➡ '+g.word+' '+ar(g.k-1)+'</a>':'<span></span>')+
+   (g.nextId?'<a href="#'+g.nextId+'">'+g.word+' '+ar(g.k+1)+' ⬅</a>':'<span>🏁 آخر '+g.word+' في المجموعة</span>')+
+   '</nav>';
  }
  return h+"</article>";
 }
@@ -208,7 +310,7 @@ function renderChapter(n){
    '<div class="chapter-links no-print"><a class="btn" href="'+CFG.href+'">📚 ذاكر هذا الفصل في اللعبة</a>'+
    '<a class="btn" href="'+CFG.href+'">🎮 حلّ أسئلته في اللعبة</a>'+
    '<button class="btn" onclick="window.print()">🖨 اطبع هذا الفصل</button></div></div>';
-  d.questions.forEach(function(q,i){h+=questionHTML(q,i,trap,blank);});
+  h+=renderQuestions(d.questions.map(function(q,i){return {q:q,i:i,ch:n};}),trap,blank);
   if(blank)h+=scoreHTML();
   body.innerHTML=h;bindCommon();
  });
@@ -306,7 +408,7 @@ function doSearch(){
   var h=toolbarHTML()+chapterChips(curChapter);
   h+='<div class="chapter-head"><h2>🔎 نتائج البحث عن «'+esc(term)+'»</h2><p>'+ar(hits.length)+' سؤالًا</p></div>';
   if(!hits.length)h+='<p class="note">لا نتائج. جرّب رقم صفحة من الكتاب أو كلمة أقصر.</p>';
-  hits.slice(0,200).forEach(function(hit){h+=questionHTML(hit.q,hit.i,"",blank);});
+  h+=renderQuestions(hits.slice(0,200).map(function(hit){return {q:hit.q,i:hit.i,ch:hit.ch.n};}),"",blank);
   if(hits.length>200)h+='<p class="note">عُرضت أول ٢٠٠ نتيجة؛ ضيّق البحث بكلمة أدق.</p>';
   if(blank)h+=scoreHTML();
   body.innerHTML=h;bindCommon();document.getElementById("q").value=term;
@@ -344,7 +446,7 @@ function setMode(m){
 }
 
 app.innerHTML=headHTML();
-window.__exam={renderChapter:renderChapter,setMode:setMode,explainHTML:explainHTML,centralHTML:centralHTML,mindmapHTML:mindmapHTML,stepFlowSVG:stepFlowSVG,getManifest:function(){return manifest;}};
+window.__exam={renderChapter:renderChapter,setMode:setMode,explainHTML:explainHTML,centralHTML:centralHTML,mindmapHTML:mindmapHTML,stepFlowSVG:stepFlowSVG,renderQuestions:renderQuestions,questionHTML:questionHTML,getManifest:function(){return manifest;}};
 fetchJSON("data/manifest.json").then(function(m){
  manifest=m;
  var g='<table class="grades"><tr><th>القسم</th><th>عدد الأسئلة</th><th>الدرجة</th></tr>';
