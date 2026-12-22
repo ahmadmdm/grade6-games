@@ -355,6 +355,7 @@
         h += '<div class="study-card mistake"><b>⚠️ غلطة شائعة</b><p>' + esc(lesson.mistake) + "</p></div>";
       }
       if (lesson.pocket) h += '<div class="study-card pocket"><b>🃏 بطاقة جيبك</b><p>' + esc([].concat(lesson.pocket).join(" ")) + "</p></div>";
+      if (lesson.night) h += '<div class="study-card pocket"><b>🌙 بطاقة ليلة الاختبار</b><p>' + esc(lesson.night) + '</p><p><a href="../exam/lughati.html">🧾 افتح بطاقات ليلة الاختبار في ورقة الامتحان</a></p><p class="study-sub">مستفاد من ملخص الأستاذ ذاكر الشمري — مدارس الجامعة، مدقق على الكتاب.</p></div>';
       h += navRow(3, "التالي: استرجاع نشط 🧠");
     } else if (step === 4) {
       h += '<p class="study-sub">انقر كل بطاقة لتقلبها وتتحقق من جوابك، ثم اشرح بلسانك:</p><div class="study-flips">' +

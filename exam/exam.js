@@ -164,13 +164,35 @@ function renderChapter(n){
  });
 }
 
+function nightHTML(nd){
+ var h='<div class="chapter-head"><h2>🌙 بطاقات ليلة الاختبار — مراجعة مركزة</h2><p>'+esc(nd.intro)+'</p>'+
+ '<p class="note">✍️ '+esc(nd.attribution)+'</p></div>';
+ nd.cards.forEach(function(c){
+  h+='<article class="q night-card"><div class="q-head"><h3>'+esc(c.title)+'</h3><span class="meta">صفحة الكتاب '+esc(c.page)+'</span></div>';
+  h+='<p><b>📌 القاعدة في سطر:</b> '+esc(c.rule)+'</p>';
+  if(c.table&&c.table.length){h+='<div style="overflow-x:auto"><table class="night-table">';
+   c.table.forEach(function(r,ri){h+="<tr>";r.forEach(function(cell){h+=(ri===0?"<th>":"<td>")+esc(cell)+(ri===0?"</th>":"</td>");});h+="</tr>";});
+   h+="</table></div>";}
+  if(c.examples&&c.examples.length){h+="<h4>✍️ أمثلة</h4><ul>";
+   c.examples.forEach(function(e){h+="<li>"+esc(e)+"</li>";});h+="</ul>";}
+  if(c.alert)h+='<div class="trap"><b>⚠️ تنبيه اختبار:</b> '+esc(c.alert)+"</div>";
+  h+='<div class="chapter-links no-print"><button class="btn" data-night-ch="'+c.ch+'">📝 أسئلة هذا الدرس في الورقة</button>'+
+     '<a class="btn" href="'+CFG.href+'">📚 ذاكره في اللعبة</a>'+
+     '<a class="btn" href="'+CFG.href+'">🎮 حلّ في مملكة لغتي</a></div></article>';
+ });
+ return h;
+}
+
 function renderSummary(){
  var body=document.getElementById("body");
  body.innerHTML='<div class="loading">جارٍ تجهيز ملخص الكتاب…</div>';
- fetchJSON(manifest[SUBJ].summary).then(function(d){
+ var nightP=(SUBJ==="lughati")?fetchJSON("data/night-lughati.json").catch(function(){return null;}):Promise.resolve(null);
+ Promise.all([fetchJSON(manifest[SUBJ].summary),nightP]).then(function(res){
+  var d=res[0],nd=res[1];
   cache["summary"]=d;
   var h='<div class="summary">'+toolbarHTML();
   h+='<div class="chapter-head"><h2>📖 ملخص شامل لكتاب '+CFG.name+'</h2><p>المفاهيم والقواعد والمفردات والفخاخ وأنماط أسئلة الاختبار وبطاقات الجيب، فصلًا فصلًا.</p></div>';
+  if(nd)h+=nightHTML(nd);
   d.lessons.forEach(function(L){
    h+="<h2>"+esc(L.chapter||L.title)+"</h2>";
    if(L.image)h+='<img class="hero" loading="lazy" src="../'+esc(L.image)+'" alt="">';
@@ -239,6 +261,8 @@ function doSearch(){
 function bindCommon(){
  document.querySelectorAll("[data-ch]").forEach(function(b){
   b.onclick=function(){var v=b.dataset.ch;renderChapter(v==="central"?"central":+v);};});
+ document.querySelectorAll("[data-night-ch]").forEach(function(b){
+  b.onclick=function(){mode="solved";document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.mode==="solved");});renderChapter(+b.dataset.nightCh);window.scrollTo(0,0);};});
  var sb=document.getElementById("searchBtn");
  if(sb)sb.onclick=doSearch;
  var inp=document.getElementById("q");

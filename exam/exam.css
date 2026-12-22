@@ -87,3 +87,8 @@ table.grades tr.total td{font-weight:900;background:var(--accSoft)}
 .q::after{content:"✦";position:absolute;top:10px;inset-inline-end:14px;color:#d9b45b;font-size:18px}
 @media(max-width:560px){.paper{padding-inline-start:22px;background-image:none}}
 @media print{.hero-img{max-height:55mm;object-fit:cover}.paper{background-image:none;padding-inline-start:0}}
+.night-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.night-table th,.night-table td{border:1.5px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.night-table th{background:var(--accSoft)}
+.night-card{break-inside:avoid}
+@media print{.night-card{break-inside:avoid}.night-table th{background:#eee}}
