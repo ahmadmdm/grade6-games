@@ -92,3 +92,29 @@ table.grades tr.total td{font-weight:900;background:var(--accSoft)}
 .night-table th{background:var(--accSoft)}
 .night-card{break-inside:avoid}
 @media print{.night-card{break-inside:avoid}.night-table th{background:#eee}}
+
+/* الإجابة مباشرة بعد السؤال، ثم الشرح الممل مع رسم الطريق والمخطط الذهني */
+.ans-direct{font-size:19px;border-width:2.5px;margin:14px 0 4px;background:var(--goodSoft)}
+.ans-label{display:inline-block;background:var(--good);color:#fff;border-radius:999px;padding:2px 14px;margin-inline-end:10px;font-size:15px;vertical-align:middle}
+.explain .fold{margin:8px 0}
+.stepflow{margin:12px 0;padding:10px 8px 4px;border:1.5px dashed var(--line);border-radius:14px;background:#fbfdff;text-align:center;overflow-x:auto}
+.stepflow figcaption{font-weight:900;color:var(--acc);margin-bottom:2px}
+.stepflow svg{max-width:100%;height:auto;min-width:min(100%,420px)}
+.mindmap{margin:12px 0;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--accSoft)}
+.mm-title{font-weight:900;color:var(--acc);text-align:center;margin-bottom:8px}
+.mm-center{max-width:520px;margin:0 auto;background:var(--acc);color:#fff;font-weight:900;text-align:center;border-radius:999px;padding:8px 18px;position:relative}
+.mm-center::after{content:"";display:block;width:3px;height:16px;background:var(--acc);margin:6px auto -8px;border-radius:2px}
+.mm-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.mm-branch{overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:8px 11px;font-size:14.5px;line-height:1.8}
+.mm-branch b{display:block;color:var(--acc)}
+.mm-branch.good{border-top-color:var(--good)}.mm-branch.good b{color:var(--good)}
+.mm-branch.warn{border-top-color:#e8a100}.mm-branch.warn b{color:var(--warn)}
+.mindmap.big .mm-branches{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mindmap.big .mm-center{font-size:19px}
+@media(max-width:560px){.mm-branches{grid-template-columns:1fr 1fr}.ans-direct{font-size:17px}}
+@media screen{.q{content-visibility:auto;contain-intrinsic-size:auto 640px}}
+@media print{
+ .q{content-visibility:visible}
+ .mindmap,.stepflow,.ans-direct{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .mindmap{background:#f2f6fd}.stepflow{background:#fff}
+}

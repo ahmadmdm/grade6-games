@@ -13,6 +13,42 @@ var ARD="٠١٢٣٤٥٦٧٨٩";
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d];});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function strip(h){var d=document.createElement("div");d.innerHTML=h||"";return d.textContent||"";}
+
+function plain(html){return strip(html).replace(/\s+/g," ").trim();}
+function shortText(html,max){var t=plain(html);return t.length>max?t.slice(0,max-1).trim()+"…":t;}
+function cleanLead(html){return String(html||"").replace(/^<b>[^<]*<\/b>\s*/,"");}
+
+/* رسم الطريق: خطوات الحل مرسومة عقدًا متصلة بالترتيب، تُولّد عند العرض */
+function stepFlowSVG(steps){
+ if(!steps||!steps.length)return "";
+ var n=steps.length,w=Math.max(320,n*104),h=104,out=[];
+ out.push('<figure class="stepflow"><figcaption>🎨 رسم الطريق — خطوات الحل بالترتيب من اليمين</figcaption>');
+ out.push('<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="رسم خطوات الحل بالترتيب" font-family="inherit">');
+ for(var i=0;i<n;i++){
+  var x=w-52-i*104;
+  if(i<n-1)out.push('<line x1="'+(x-22)+'" y1="30" x2="'+(x-82)+'" y2="30" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><path d="M '+(x-82)+' 30 l 10 -6 v 12 z" fill="var(--acc)"/>');
+  out.push('<circle cx="'+x+'" cy="30" r="21" fill="var(--accSoft)" stroke="var(--acc)" stroke-width="2.5"/>');
+  out.push('<text x="'+x+'" y="38" text-anchor="middle" font-size="19" font-weight="900" fill="var(--acc)">'+ar(i+1)+"</text>");
+  var label=shortText(steps[i],30),words=label.split(" "),l1="",l2="";
+  words.forEach(function(wd){if((l1+" "+wd).trim().length<=15)l1=(l1+" "+wd).trim();else if((l2+" "+wd).trim().length<=15)l2=(l2+" "+wd).trim();});
+  out.push('<text x="'+x+'" y="70" text-anchor="middle" font-size="12.5" fill="var(--ink)">'+esc(l1)+"</text>");
+  if(l2)out.push('<text x="'+x+'" y="88" text-anchor="middle" font-size="12.5" fill="var(--ink)">'+esc(l2)+"</text>");
+ }
+ out.push("</svg></figure>");
+ return out.join("");
+}
+
+/* مخطط ذهني مصغر يُولّد عند العرض: المفهوم وطريقه ونتيجته وفخه */
+function mindmapHTML(center,branches,big,title){
+ var bs=branches.filter(function(b){return b&&b.text;});
+ if(!bs.length)return "";
+ var h='<div class="mindmap'+(big?" big":"")+'" role="img" aria-label="مخطط ذهني: '+esc(plain(center))+'">';
+ h+='<div class="mm-title">🧠 '+(title||"المخطط الذهني للسؤال")+"</div>";
+ h+='<div class="mm-center">'+esc(shortText(center,70))+'</div><div class="mm-branches">';
+ bs.forEach(function(b){h+='<div class="mm-branch '+(b.cls||"")+'"><b>'+b.icon+" "+esc(b.label)+"</b><span>"+esc(b.text)+"</span></div>";});
+ return h+"</div></div>";
+}
+
 var app=document.getElementById("app");
 var manifest=null, cache={}, mode="solved", curChapter=null, marks={};
 try{marks=JSON.parse(localStorage.getItem("exam-marks-"+SUBJ)||"{}");}catch(e){marks={};}
@@ -50,14 +86,21 @@ function toolbarHTML(){
 }
 
 function explainHTML(q,chapterTrap){
- var h='<div class="explain">';
- if(q.idea)h+="<h4>💡 الفكرة</h4><p>"+q.idea.replace(/^<b>الفكرة:<\/b>\s*/,"")+"</p>";
- h+="<h4>🎒 وش أعطانا السؤال؟</h4><p>المعطيات كلها في نص السؤال وشكله أعلاه؛ اقرأها ببطء وحدّد الأعداد والكلمات المفتاحية قبل أن تحسب أو تختار.</p>";
- if(q.want)h+="<h4>🎯 وش يطلب بالضبط؟</h4><p>"+q.want.replace(/^<b>وش المطلوب؟<\/b>\s*/,"")+"</p>";
- if(q.steps&&q.steps.length){h+="<h4>🪜 خطوات الحل بالتفصيل الممل</h4><ol>";
-  q.steps.forEach(function(s){h+="<li>"+s+"</li>";});h+="</ol>";}
- if(q.answer)h+='<div class="ans">✅ '+q.answer+"</div>";
- if(q.check)h+="<h4>🔁 التحقق</h4><p>"+q.check.replace(/^<b>نتحقق:<\/b>\s*/,"")+"</p>";
+ var h="";
+ if(q.answer)h+='<div class="ans ans-direct"><span class="ans-label">✅ الإجابة مباشرة</span>'+cleanLead(q.answer)+"</div>";
+ h+='<div class="explain"><h4>🪜 الشرح التفصيلي الممل خطوة خطوة</h4>';
+ h+=mindmapHTML(q.lesson||q.title||"هذا السؤال",[
+  {icon:"🎯",label:"المفهوم",text:shortText(q.lesson||q.title||"",80)},
+  {icon:"🪜",label:"الطريق",text:(q.steps&&q.steps.length?ar(q.steps.length)+" خطوات تبدأ بـ: "+shortText(q.steps[0],70):"")},
+  {icon:"✅",label:"النتيجة",text:shortText(cleanLead(q.answer||""),90),cls:"good"},
+  {icon:"⚠️",label:"انتبه",text:shortText(chapterTrap||cleanLead(q.check||""),90),cls:"warn"}
+ ]);
+ h+=stepFlowSVG(q.steps);
+ if(q.idea)h+='<p class="fold">'+cleanLead(q.idea)+"</p>";
+ if(q.want)h+='<p class="fold">'+cleanLead(q.want)+"</p>";
+ if(q.steps&&q.steps.length){h+="<ol>";
+  q.steps.forEach(function(st){h+="<li>"+st+"</li>";});h+="</ol>";}
+ if(q.check)h+="<h4>🔁 التحقق</h4><p>"+cleanLead(q.check)+"</p>";
  if(chapterTrap)h+='<div class="trap"><b>⚠️ فخ شائع في هذا الفصل:</b> '+esc(chapterTrap)+"</div>";
  return h+"</div>";
 }
@@ -90,14 +133,21 @@ function centralHTML(item,i,blank){
   Object.keys(item.options).forEach(function(k){
    h+='<div class="opt'+(!blank&&k===item.answer_letter?" right":"")+'">'+k+" ) "+esc(item.options[k])+"</div>";});
   h+="</div>";}
- var ex='<div class="explain">';
- if(item.idea)ex+="<h4>💡 الفكرة</h4><p>"+esc(item.idea)+"</p>";
- if(item.given)ex+="<h4>🎒 وش أعطانا السؤال؟</h4><p>"+esc(item.given)+"</p>";
- if(item.wanted)ex+="<h4>🎯 وش يطلب بالضبط؟</h4><p>"+esc(item.wanted)+"</p>";
+ var ex='<div class="ans ans-direct"><span class="ans-label">✅ الإجابة مباشرة</span>'+(item.answer_letter?"("+esc(item.answer_letter)+") ":"")+esc(item.answer_text)+"</div>";
+ ex+='<div class="explain"><h4>🪜 الشرح التفصيلي الممل خطوة خطوة</h4>';
+ ex+=mindmapHTML(item.skill||item.chapter||"هذا السؤال",[
+  {icon:"🎯",label:"المفهوم",text:shortText((item.chapter?item.chapter+" — ":"")+(item.skill||""),80)},
+  {icon:"🪜",label:"الطريق",text:(item.detailed_steps&&item.detailed_steps.length?ar(item.detailed_steps.length)+" خطوات تبدأ بـ: "+shortText(item.detailed_steps[0],70):"")},
+  {icon:"✅",label:"النتيجة",text:shortText(item.answer_text||"",90),cls:"good"},
+  {icon:"⚠️",label:"انتبه",text:shortText(item.common_mistake||"",90),cls:"warn"}
+ ]);
+ ex+=stepFlowSVG(item.detailed_steps);
+ if(item.idea)ex+='<p class="fold">'+esc(item.idea)+"</p>";
+ if(item.given)ex+='<p class="fold">'+esc(String(item.given).replace(/^أعطانا السؤال[:：]?\s*/,""))+"</p>";
+ if(item.wanted)ex+='<p class="fold">'+esc(String(item.wanted).replace(/^يطلب السؤال[:：]?\s*/,""))+"</p>";
  if(item.rule)ex+="<h4>📌 القاعدة</h4><p>"+esc(item.rule)+"</p>";
- if(item.detailed_steps&&item.detailed_steps.length){ex+="<h4>🪜 خطوات الحل بالتفصيل الممل</h4><ol>";
-  item.detailed_steps.forEach(function(s){ex+="<li>"+esc(s)+"</li>";});ex+="</ol>";}
- ex+='<div class="ans">✅ الإجابة: '+(item.answer_letter?"("+esc(item.answer_letter)+") ":"")+esc(item.answer_text)+"</div>";
+ if(item.detailed_steps&&item.detailed_steps.length){ex+="<ol>";
+  item.detailed_steps.forEach(function(st){ex+="<li>"+esc(st)+"</li>";});ex+="</ol>";}
  if(item.check)ex+="<h4>🔁 التحقق</h4><p>"+esc(item.check)+"</p>";
  if(item.why_others_wrong)ex+="<h4>🚫 ليش الخيارات الثانية غلط؟</h4><p>"+esc(item.why_others_wrong)+"</p>";
  if(item.common_mistake_detailed||item.common_mistake)ex+='<div class="trap"><b>⚠️ الغلطة الشائعة:</b> '+esc(item.common_mistake_detailed||item.common_mistake)+"</div>";
@@ -196,11 +246,16 @@ function renderSummary(){
   d.lessons.forEach(function(L){
    h+="<h2>"+esc(L.chapter||L.title)+"</h2>";
    if(L.image)h+='<img class="hero" loading="lazy" src="../'+esc(L.image)+'" alt="">';
+   h+=mindmapHTML(L.chapter||L.title,
+    (L.concepts||[]).map(function(cn,i){return {icon:ar(i+1),label:"مفهوم",text:shortText(cn.title,70)};})
+    .concat([{icon:"📌",label:"القاعدة في سطر",text:shortText(L.rule||"",90),cls:"good"},
+             {icon:"⚠️",label:"فخ الفصل",text:shortText(L.mistake||"",90),cls:"warn"}]),
+    true,"المخطط الذهني للفصل");
    if(L.hook)h+="<p><b>🎣 بداية الدرس:</b> "+esc(L.hook)+"</p>";
    if(L.goals&&L.goals.length){h+="<h4>🎯 أهداف أقدر أحققها</h4><ul>";
     L.goals.forEach(function(g){h+="<li>"+esc(g)+"</li>";});h+="</ul>";}
    if(L.rule)h+="<h4>📌 القاعدة في سطر</h4><p>"+esc(L.rule)+"</p>";
-   if(L.analogy)h+="<h4>🖼 الفكرة في صورة</h4><p>"+esc(L.analogy)+"</p>";
+   if(L.analogy)h+="<h4>🖼 تشبيه يقرّب المعنى</h4><p>"+esc(L.analogy)+"</p>";
    if(L.vocab&&L.vocab.length){h+="<h4>📚 مفردات الدرس</h4><div class='vocab-grid'>";
     L.vocab.forEach(function(v){h+='<div class="vocab"><b>'+esc(v.term)+"</b>: "+esc(v.meaning)+
      (v.example?"<br><span class='note'>مثال: "+esc(v.example)+"</span>":"")+"</div>";});
@@ -289,6 +344,7 @@ function setMode(m){
 }
 
 app.innerHTML=headHTML();
+window.__exam={renderChapter:renderChapter,setMode:setMode,explainHTML:explainHTML,centralHTML:centralHTML,mindmapHTML:mindmapHTML,stepFlowSVG:stepFlowSVG,getManifest:function(){return manifest;}};
 fetchJSON("data/manifest.json").then(function(m){
  manifest=m;
  var g='<table class="grades"><tr><th>القسم</th><th>عدد الأسئلة</th><th>الدرجة</th></tr>';
