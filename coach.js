@@ -155,6 +155,63 @@
   function planState() { return lsGet(planKey(), {}); }
   function setPlan(k, v) { var p = planState(); p[k] = v; try { localStorage.setItem(planKey(), JSON.stringify(p)); } catch (e) {} }
 
+  /* ---------- خطة ٧ أيام 🗓️ ---------- */
+  function plan7State() { return lsGet("coach-plan7-" + GAME, { examDate: "", checks: {} }); }
+  function savePlan7(p) { try { localStorage.setItem("coach-plan7-" + GAME, JSON.stringify(p)); } catch (e) {} }
+  function plan7HTML(st, an, ms) {
+    var p7 = plan7State();
+    var h = '<p class="coach-sub">اختر موعد الاختبار، وسنبني لك خطة ٧ أيام من أضعف مفاهيمك ودفتر أخطائك وبطاقات ليلة الاختبار. علّم على كل مهمة تنجزها.</p>' +
+      '<div class="coach-card"><label><b>📅 موعد الاختبار:</b> <input type="date" id="plan7Date" value="' + esc(p7.examDate || "") +
+      '" style="font-family:inherit;font-size:16px;padding:8px;border:2px solid #eadfc6;border-radius:10px"></label> ' +
+      '<span class="coach-mins" id="plan7Left"></span></div>';
+    if (!p7.examDate) return h + '<p class="coach-note">بعد اختيار الموعد تظهر خطتك اليومية هنا.</p>';
+    var exam = new Date(p7.examDate + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
+    var left = Math.round((exam - now) / 86400000);
+    var weakCh = an.byCh.slice().sort(function (a, b) { return b.errors - a.errors; });
+    var weakNames = ms ? ms.names.repair.concat(ms.names.fixing, ms.names.pending) : [];
+    var nightLink = GAME === "lughati" ? "../exam/lughati.html" : "../summary.html";
+    var nightName = GAME === "lughati" ? "🌙 بطاقات ليلة الاختبار في ورقة امتحان لغتي" : "📚 دروس الملخص الشامل للمنهج";
+    function dayDate(offset) {
+      var d = new Date(exam); d.setDate(d.getDate() - offset);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    var days = [];
+    for (var i = 6; i >= 2; i--) {
+      var ch = weakCh[(6 - i) % Math.max(1, weakCh.length)] || { name: TITLE, errors: 0 };
+      var tasks = [
+        "📚 ذاكر درس «" + ch.name + "» من الملخص الشامل ثم حل أسئلته الحقيقية بلا تلميح",
+        st.due.length ? "📕 راجع أخطاء دفترك المستحقة (" + ar(st.due.length) + ") وخصوصًا حول " +
+          (an.weakestPages[0] ? "صفحة " + ar(an.weakestPages[0].page) : ch.name) : "📕 راجع دفتر أخطائك، وإن فرغ فحل أسئلة جديدة من " + ch.name,
+        weakNames.length ? "🎯 ثبّت مفهومًا قريبًا من الإتقان: " + weakNames[(6 - i) % weakNames.length] : "🎯 اشرح مفهومًا بصوتك من صفحة أفكار البطل"
+      ];
+      days.push({ offset: i, title: "اليوم " + ar(7 - i) + " — بناء وتثبيت: " + ch.name, tasks: tasks });
+    }
+    days.push({ offset: 1, title: "اليوم ٦ — محاكاة كاملة", tasks: [
+      "📝 محاكاة اختبار كاملة بوقت ودرجة، بلا تلميحات",
+      "📕 صحّح أخطاء المحاكاة من دفتر الأخطاء وافهم سبب كل خطأ",
+      nightName + " — مرّ عليها مرورًا سريعًا"] });
+    days.push({ offset: 0, title: "اليوم ٧ — ليلة الاختبار / يومه", tasks: [
+      nightName + " — قراءة هادئة فقط، بلا أسئلة جديدة صعبة",
+      "🎒 راجع بطاقات الجيب والمفاهيم التي أخطأت فيها آخر مرة",
+      "😴 نوم بدري وتجهيز الأدوات — وقّف وهو متحمس لا وهو تعبان"] });
+    h += '<p class="coach-sub">' + (left > 0 ? "باقي <b>" + ar(left) + "</b> يوم على الاختبار." :
+      left === 0 ? "<b>اليوم يوم الاختبار — بالتوفيق يا بطل 🏆</b>" : "الموعد المختار مضى، اختر موعدًا جديدًا.") + "</p>";
+    days.forEach(function (d) {
+      var isToday = left === d.offset;
+      h += '<div class="coach-card"' + (isToday ? ' style="border-color:' + ACCENT + ';border-width:3px"' : "") + ">" +
+        "<b>🗓️ " + esc(d.title) + "</b> <span class=\"coach-mins\">" + ar(dayDate(d.offset)) +
+        (isToday ? " — اليوم ⭐" : "") + "</span>" +
+        d.tasks.map(function (t, ti) {
+          var id = "d" + d.offset + "-" + ti;
+          return '<label class="coach-check" style="display:block;line-height:2"><input type="checkbox" data-plan7="' + id + '"' +
+            (p7.checks[id] ? " checked" : "") + "> " + esc(t) + "</label>";
+        }).join("") +
+        '<div class="coach-row"><a class="coach-btn" style="text-decoration:none" href="../summary.html">📚 الملخص الشامل</a>' +
+        '<a class="coach-btn ghost" style="text-decoration:none" href="' + nightLink + '">' + esc(nightName) + "</a></div></div>";
+    });
+    return h;
+  }
+
 
   /* ---------- نسخة البطل الاحتياطية 💾 ---------- */
   var BACKUP_KEYS = {
@@ -164,7 +221,7 @@
   };
   function backupKeys() {
     var keys = (BACKUP_KEYS[GAME] || []).slice(), prefix = "coach-plan-" + GAME + "-";
-    keys.push("study-progress-" + GAME);
+    keys.push("study-progress-" + GAME); keys.push("coach-plan7-" + GAME);
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
@@ -267,7 +324,7 @@
     ]);
     var h = '<div class="coach-head"><b>🌙 مدرب البطـــل — ' + esc(TITLE) + '</b><button type="button" id="coachClose" aria-label="إغلاق">✕</button></div>';
     h += '<div class="coach-tabs">' +
-      [["coach", "🌙 ليلة الاختبار"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"], ["backup", "💾 النسخة الاحتياطية"]].map(function (t) {
+      [["coach", "🌙 ليلة الاختبار"], ["plan7", "🗓️ خطة ٧ أيام"], ["fingerprint", "🧬 بصمة الضعف"], ["report", "📋 تقرير ولي الأمر"], ["backup", "💾 النسخة الاحتياطية"]].map(function (t) {
         return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>";
 
@@ -284,6 +341,8 @@
           '<span class="coach-clock" id="clock-' + b.id + '"></span></div></div>';
       });
       h += '<p class="coach-note">القاعدة الذهبية: وقّف وهو متحمس لا وهو تعبان، ونوم بدري أهم من ساعة إضافية.</p>';
+    } else if (tab === "plan7") {
+      h += plan7HTML(st, an, ms);
     } else if (tab === "fingerprint") {
       h += '<p class="coach-sub">جاهزيتك التقريبية <b>' + ar(an.readiness) + "٪</b> — محسوبة من تغطية المنهج (" + ar(an.coverage) + "٪)" +
         (an.examAvg == null ? "، وبلا محاكاة بعد فالنسبة متحفظة" : " ومتوسط آخر محاكاة (" + ar(an.examAvg) + "٪)") +
@@ -392,6 +451,11 @@
       };
     });
 
+    var p7d = document.getElementById("plan7Date");
+    if (p7d) p7d.onchange = function () { var p = plan7State(); p.examDate = p7d.value; savePlan7(p); openPanel("plan7"); };
+    panel.querySelectorAll("[data-plan7]").forEach(function (c) {
+      c.onchange = function () { var p = plan7State(); p.checks[c.getAttribute("data-plan7")] = c.checked; savePlan7(p); };
+    });
     var bkMsg = document.getElementById("bkMsg");
     var bkDl = document.getElementById("bkDownload");
     if (bkDl) bkDl.onclick = function () {

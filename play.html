@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أفكار البطل الجديدة — ألعاب الصف السادس</title>
+<meta name="description" content="أسئلة لا تنتهي، اشرح بصوتك، تحدي العائلة، وخطة ٧ أيام قبل الاختبار.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#17304f;font-family:'ArDigits','Thmanyah Sans','Readex Pro',system-ui,Tahoma,sans-serif;padding:22px 14px 60px}
+.wrap{max-width:920px;margin:0 auto;background:#fff;border:2px solid #d9e2ef;border-radius:14px;padding:26px 24px 40px}
+h1,h2,h3{font-family:'Thmanyah Display','Thmanyah Sans','Readex Pro',sans-serif;margin:.2em 0 .4em}
+h1{font-size:clamp(28px,6vw,42px);text-align:center}.sub{text-align:center;color:#5b6b82;line-height:1.9}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+nav a,.btn{display:inline-block;border:2px solid #17304f;background:#fff;color:#17304f;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:15px}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:#059669;border-color:#059669;color:#fff}
+.btn.purple{background:#7c3aed;border-color:#7c3aed;color:#fff}.btn:disabled{opacity:.45;cursor:default}
+section{border:2px solid #d9e2ef;border-radius:16px;padding:20px;margin:20px 0;background:#fffdf7}
+section p{line-height:1.95}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,input[type=text],input[type=date],textarea{font-family:'Readex Pro',sans-serif;font-size:16px;padding:10px 12px;border:2px solid #c9d6ea;border-radius:12px;background:#fff;color:#17304f;max-width:100%}
+textarea{width:100%}
+.qbox{background:#fff;border:2px solid #17304f;border-radius:14px;padding:18px;font-size:20px;line-height:2;text-align:center}
+.feedback{border-radius:12px;padding:12px 16px;line-height:1.95;margin:10px 0;display:none}
+.feedback.ok{display:block;background:#e7f6ec;border:2px solid #059669}.feedback.no{display:block;background:#fdecec;border:2px solid #dc2626}
+.feedback.info{display:block;background:#eef4ff;border:2px solid #2563eb}
+.steps{line-height:2.05}.chip{display:inline-block;background:#eef4ff;border:1.5px solid #b9cdf2;border-radius:999px;padding:3px 12px;font-weight:800;font-family:'Readex Pro',sans-serif}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:13px 16px;border:2px solid #c9d6ea;border-radius:14px;background:#fff;font-size:17px;cursor:pointer;font-family:inherit;line-height:1.8}
+.opt.right{border-color:#059669;background:#e7f6ec}.opt.wrong{border-color:#dc2626;background:#fdecec}
+.score{display:flex;gap:10px;flex-wrap:wrap}.score div{flex:1;min-width:130px;border:2px solid #d9e2ef;border-radius:14px;padding:12px;text-align:center;background:#fff}
+.score b{font-size:24px;display:block}
+.cert{border:4px double #b8860b;border-radius:16px;padding:26px;text-align:center;background:#fffdf2;display:none}
+.cert .big{font-size:30px;font-weight:900}
+label.check{display:block;line-height:2.1;font-size:16px}
+.note{color:#5b6b82;font-size:14px;line-height:1.9}
+audio{width:100%;margin:10px 0}
+@media(max-width:560px){.wrap{padding:18px 14px 30px}.qbox{font-size:18px}}
+@media print{body{background:#fff;padding:0}.wrap{border:0}nav,section:not(#family),#family .noprint{display:none!important}.cert{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>✨ أفكــار البطــل الجديــدة</h1>
+<p class="sub">أربع أفكار جديدة اليوم: أسئلة لا تنتهي، اشرح بصوتك، تحدي العائلة، وخطة ٧ أيام قبل الاختبار.</p>
+<nav>
+<a href="#infinite">♾️ أسئلة لا تنتهي</a><a href="#voice">🎙️ اشرح بصوتك</a><a href="#family">👨‍👦 تحدي العائلة</a><a href="#plan">🗓️ خطة ٧ أيام</a>
+<a href="summary.html">📚 الملخص الشامل للمنهج</a><a href="./">🏠 صفحة البداية</a>
+</nav>
+
+<section id="infinite">
+<h2>♾️ أسئلة لا تنتهي — رياضيات بأرقام جديدة كل مرة</h2>
+<p>اختر المهارة والمستوى، وحلّ سؤالًا مشابهًا لأسئلة الكتاب لكن بأرقام جديدة لا تنتهي. بعد إجابتك يظهر الشرح خطوة خطوة مع التحقق.</p>
+<div class="row">
+<select id="infSkill" aria-label="المهارة">
+<option value="mix">🎲 خليط المهارات</option>
+<option value="div">قابلية القسمة</option>
+<option value="dec">العمليات العشرية</option>
+<option value="frac">الكسور الاعتيادية</option>
+<option value="stat">المتوسط والوسيط والمنوال</option>
+<option value="geo">المحيط والمساحة والحجم</option>
+<option value="eq">المعادلات البسيطة</option>
+</select>
+<select id="infLevel" aria-label="المستوى"><option value="1">المستوى ١ — تسخين</option><option value="2">المستوى ٢ — تحدي</option><option value="3">المستوى ٣ — بطل الاختبار</option></select>
+<span class="chip" id="infScore">النقاط ٠ • سلسلة ٠</span>
+</div>
+<div class="qbox" id="infQ">اضغط «سؤال جديد» وابدأ ♾️</div>
+<div class="row">
+<input type="text" id="infAns" inputmode="text" placeholder="اكتب إجابتك هنا (مثال: ١٢ أو ٣/٤ أو ٢،٥)" style="flex:1;min-width:200px">
+<button class="btn primary" id="infCheck">✅ تحقق</button>
+<button class="btn" id="infHint">💡 تلميح</button>
+<button class="btn green" id="infNew">♾️ سؤال جديد</button>
+</div>
+<div class="feedback" id="infFb"></div>
+<p class="note">القوالب من مهارات منهج سادس فصل أول، والأرقام تولّد لحظيًا على جهازك. خمس إجابات صحيحة متتالية تقترح عليك رفع المستوى.</p>
+</section>
+
+<section id="voice">
+<h2>🎙️ اشرح بصوتك — علّم غيرك تتقن أنت</h2>
+<p>اختر مفهومًا واشرحه بصوتك كأنك المعلّم، ثم أعد سماع شرحك وعلّم على قائمة التحقق. <b>خصوصية صريحة: التسجيل لا يُرفع إلى أي مكان، يبقى في ذاكرة هذه الصفحة على جهازك فقط ويختفي بإغلاقها، إلا إذا نزّلته بنفسك.</b></p>
+<div class="row">
+<select id="vcTopic" aria-label="المفهوم" style="flex:1;min-width:220px"></select>
+<button class="btn purple" id="vcNew">🎲 مفهوم آخر</button>
+</div>
+<div class="qbox" id="vcPrompt"></div>
+<div class="row">
+<button class="btn primary" id="vcRec">🔴 ابدأ التسجيل</button>
+<button class="btn" id="vcStop" disabled>⏹️ أوقف</button>
+<span class="chip" id="vcTime">٠٠:٠٠</span>
+</div>
+<audio id="vcAudio" controls style="display:none"></audio>
+<div class="row" id="vcActions" style="display:none">
+<button class="btn green" id="vcDownload">⬇️ نزّل شرحي على جهازي</button>
+<button class="btn" id="vcDelete">🗑️ احذف التسجيل</button>
+</div>
+<div class="feedback info" id="vcMsg">اسمح للمتصفح باستخدام الميكروفون عند الطلب. وإن تعذّر الميكروفون، اكتب شرحك في الصندوق بالأسفل — الفائدة نفسها.</div>
+<h3>✅ قائمة تحقق الشرح البطل</h3>
+<label class="check"><input type="checkbox" class="vc-check"> قلت القاعدة بكلماتي أنا، لا حفظًا حرفيًا</label>
+<label class="check"><input type="checkbox" class="vc-check"> أعطيت مثالًا واحدًا على الأقل وحللته</label>
+<label class="check"><input type="checkbox" class="vc-check"> قلت «ليش» — لماذا تنجح هذه الطريقة؟</label>
+<label class="check"><input type="checkbox" class="vc-check"> نبّهت على غلطة شائعة وكيف أتجنبها</label>
+<label class="check"><input type="checkbox" class="vc-check"> ختمت بجملة واحدة تلخّص الفكرة</label>
+<p class="chip" id="vcStars">نجوم الشرح: ☆☆☆☆☆</p>
+<h3>✍️ أو اكتب شرحك هنا</h3>
+<textarea id="vcText" rows="5" placeholder="اكتب شرحك كأنك تشرح لصديقك…"></textarea>
+<p class="note">شرحك المكتوب وقائمة التحقق يُحفظان على جهازك فقط.</p>
+</section>
+
+<section id="family">
+<h2>👨‍👦 تحدي العائلة — البطل ضد ولي الأمر</h2>
+<p class="noprint">١٢ سؤالًا مختلطًا من الرياضيات ولغتي والعلوم، تتناوبان على الجهاز نفسه، ولكل سؤال ٣٠ ثانية. الصحيحة ١٠٠ نقطة وزيادة سرعة.</p>
+<div class="noprint" id="famSetup">
+<div class="row">
+<input type="text" id="famName1" placeholder="اسم البطل" value="البطل">
+<input type="text" id="famName2" placeholder="اسم ولي الأمر" value="ولي الأمر">
+<button class="btn primary" id="famStart">🏁 ابدأ التحدي</button>
+</div>
+</div>
+<div id="famGame" style="display:none">
+<div class="score">
+<div><span id="famP1"></span><b id="famS1">٠</b></div>
+<div>⏱️ الوقت<b id="famTime">٣٠</b></div>
+<div><span id="famP2"></span><b id="famS2">٠</b></div>
+</div>
+<p class="chip" id="famTurn"></p>
+<div class="qbox" id="famQ"></div>
+<div id="famOpts"></div>
+<div class="feedback" id="famFb"></div>
+<button class="btn green noprint" id="famNext" style="display:none">السؤال التالي ←</button>
+</div>
+<div class="cert" id="famCert"></div>
+<div class="row noprint" id="famCertBtns" style="display:none">
+<button class="btn primary" onclick="window.print()">🖨️ طباعة الشهادة</button>
+<button class="btn" id="famShare">📤 مشاركة النتيجة</button>
+<button class="btn green" id="famAgain">🔁 جولة جديدة</button>
+</div>
+</section>
+
+<section id="plan">
+<h2>🗓️ خطة ٧ أيام قبل الاختبار</h2>
+<p>اختر موعد الاختبار، وافتح مدرب البطل داخل كل لعبة: ستجد تبويب «🗓️ خطة ٧ أيام» يبني خطة يومية من أضعف مفاهيمك ودفتر أخطائك وبطاقات ليلة الاختبار، مع قائمة إنجاز لكل يوم.</p>
+<div class="row">
+<label>📅 موعد الاختبار: <input type="date" id="planDate"></label>
+<span class="chip" id="planLeft"></span>
+</div>
+<div class="row">
+<a class="btn primary" href="math/">🔢 مدرب الرياضيات</a>
+<a class="btn purple" href="lughati/">👑 مدرب لغتي</a>
+<a class="btn green" href="science/">🔬 مدرب العلوم</a>
+<a class="btn" href="summary.html">📚 الملخص الشامل للمنهج</a>
+<a class="btn" href="exam/lughati.html">🌙 بطاقات ليلة الاختبار — لغتي</a>
+</div>
+<p class="note">داخل اللعبة اضغط زر «🌙 مدرب البطل» العائم ثم تبويب «🗓️ خطة ٧ أيام»، وأدخل الموعد نفسه هناك لكل مادة.</p>
+</section>
+<p class="note" style="text-align:center">كل تقدمك هنا يُحفظ على جهازك فقط 💙</p>
+</div>
+
+<script>
+"use strict";
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d];}).replace(/\./g,"٫");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+/* ---------- ♾️ أسئلة لا تنتهي ---------- */
+var inf=null, infState=lsGet("ideas-infinite",{points:0,streak:0,best:0,solved:0});
+function fmt(n){return ar(Math.round(n*1000)/1000);}
+var GEN={
+div:function(L){
+  var ds=[2,3,4,5,6,9,10], n, ok;
+  if(L===1){var d=pick(ds);n=d*rnd(4,30);ok=ds.filter(function(x){return n%x===0;});}
+  else if(L===2){n=rnd(120,980);ok=ds.filter(function(x){return n%x===0;});}
+  else{n=rnd(1000,9999);ok=ds.filter(function(x){return n%x===0;});}
+  var rules={2:"آحاده زوجي",3:"مجموع أرقامه يقبل القسمة على ٣",4:"آخر رقمين يقبلان القسمة على ٤",5:"آحاده صفر أو خمسة",6:"يقبل على ٢ و٣ معًا",9:"مجموع أرقامه يقبل القسمة على ٩",10:"آحاده صفر"};
+  return{q:"أيُّ الأعداد الآتية يقبل العدد "+ar(n)+" القسمةَ عليه؟ (٢، ٣، ٤، ٥، ٦، ٩، ١٠) — اكتبها مفصولة بفواصل، أو اكتب «لا شيء»",
+    answer:ok.length?ok.join(","):"لا شيء",kind:"set",
+    steps:ds.map(function(d){return "القسمة على "+ar(d)+": "+(n%d===0?"يقبل، لأن "+rules[d]:"لا يقبل");}),
+    check:"تحقق بالقسمة المباشرة: "+(ok.length?ok.map(function(d){return ar(n)+" ÷ "+ar(d)+" = "+ar(n/d);}).join("، "):"لا ناتج صحيحًا لأيٍّ منها")+".",
+    hint:"ابدأ بالآحاد (٢،٥،١٠) ثم مجموع الأرقام (٣،٩) ثم آخر رقمين (٤) ثم ٦."};
+},
+dec:function(L){
+  var op=pick(L===1?["+","-"]:["+","-","×","÷"]), a,b,r,steps;
+  if(op==="÷"){b=pick([2,4,5,8,10,20,25]);r=rnd(11,99)/10;a=Math.round(b*r*10)/10;}
+  else if(op==="×"){a=rnd(11,99)/10;b=L===3?rnd(11,49)/10:rnd(2,9);r=a*b;}
+  else{a=rnd(101,999)/10;b=rnd(11,899)/10;if(op==="-"&&b>a){var t=a;a=b;b=t;}r=op==="+"?a+b:a-b;}
+  r=Math.round(r*100)/100;
+  steps=["رتّب الفواصل العشرية فوق بعضها تمامًا قبل أي عملية.",
+    op==="×"?"اضرب كأن العددين صحيحان ثم ضع الفاصلة بعدد المنازل العشرية في العاملين معًا.":
+    op==="÷"?"حوّل القسمة إلى أعداد صحيحة بضرب الطرفين في القوة نفسها من ١٠، أو اقسم خطوة خطوة وارفع الفاصلة في الناتج.":
+    "اجمع أو اطرح منزلة منزلة من اليمين، ولا تنسَ الاستلاف عند الحاجة.",
+    "الناتج = "+fmt(r)+"."];
+  return{q:"احسب: "+fmt(a)+" "+op+" "+fmt(b),answer:r,kind:"num",steps:steps,
+    check:op==="+"?"تحقق بالطرح: "+fmt(r)+" − "+fmt(b)+" = "+fmt(a)+".":
+          op==="-"?"تحقق بالجمع: "+fmt(r)+" + "+fmt(b)+" = "+fmt(a)+".":
+          op==="×"?"تحقق بالقسمة: "+fmt(r)+" ÷ "+fmt(b)+" = "+fmt(a)+".":
+          "تحقق بالضرب: "+fmt(r)+" × "+fmt(b)+" = "+fmt(a)+".",
+    hint:"الفاصلة العشرية هي البطل: مكانها الصحيح نصف الحل."};
+},
+frac:function(L){
+  if(L===1){var d=pick([4,5,6,8,10,12]),a=rnd(1,d-2),b=rnd(1,d-a-1),s=a+b,g=gcd(s,d);
+    return{q:"احسب: "+ar(a)+"/"+ar(d)+" + "+ar(b)+"/"+ar(d)+" (اكتب الناتج كسرًا مبسطًا)",answer:(s/g)+"/"+(d/g),kind:"frac",
+    steps:["المقامان متساويان، فنجمع البسطين فقط: "+ar(a)+" + "+ar(b)+" = "+ar(s)+".","الناتج "+ar(s)+"/"+ar(d)+(g>1?"، ونبسّطه بقسمة البسط والمقام على "+ar(g)+" فيصير "+ar(s/g)+"/"+ar(d/g)+".":"، وهو مبسط أصلًا.")],
+    check:"تحقق بالطرح: الناتج ناقص "+ar(b)+"/"+ar(d)+" يعيد "+ar(a)+"/"+ar(d)+".",hint:"المقام لا يُجمع أبدًا؛ هو حجم القطعة."};}
+  var d1=pick([3,4,6,8]),d2=pick([2,3,4,6,8,12]);if(d2===d1)d2=d1*2;
+  var lcm=d1*d2/gcd(d1,d2),a2=rnd(1,d1-1),b2=rnd(1,d2-1);
+  var op=L===3&&Math.random()<.5?"×":"+";
+  if(op==="×"){var nn=a2*b2,dd=d1*d2,g2=gcd(nn,dd);
+    return{q:"احسب: "+ar(a2)+"/"+ar(d1)+" × "+ar(b2)+"/"+ar(d2)+" (كسر مبسط)",answer:(nn/g2)+"/"+(dd/g2),kind:"frac",
+    steps:["في الضرب: بسط × بسط = "+ar(a2)+" × "+ar(b2)+" = "+ar(nn)+".","ومقام × مقام = "+ar(d1)+" × "+ar(d2)+" = "+ar(dd)+".","نبسّط "+ar(nn)+"/"+ar(dd)+" فيصير "+ar(nn/g2)+"/"+ar(dd/g2)+"."],
+    check:"الناتج أصغر من كلٍّ من الكسرين، وهذا متوقع عند ضرب كسرين أصغر من واحد.",hint:"الضرب لا يحتاج توحيد مقامات."};}
+  var s2=a2*(lcm/d1)+b2*(lcm/d2),g3=gcd(s2,lcm);
+  return{q:"احسب: "+ar(a2)+"/"+ar(d1)+" + "+ar(b2)+"/"+ar(d2)+" (كسر مبسط)",answer:(s2/g3)+"/"+(lcm/g3),kind:"frac",
+  steps:["المضاعف المشترك الأصغر للمقامين هو "+ar(lcm)+".",
+   "نوّحد: "+ar(a2)+"/"+ar(d1)+" = "+ar(a2*(lcm/d1))+"/"+ar(lcm)+"، و"+ar(b2)+"/"+ar(d2)+" = "+ar(b2*(lcm/d2))+"/"+ar(lcm)+".",
+   "نجمع البسطين: "+ar(s2)+"/"+ar(lcm)+(g3>1?" ثم نبسّط إلى "+ar(s2/g3)+"/"+ar(lcm/g3)+".":".")],
+  check:"قدّر قبل الحساب: كل كسر أصغر من واحد، فالناتج أصغر من ٢ — وهو كذلك.",hint:"وحّد المقامات بالمضاعف المشترك الأصغر أولًا."};
+},
+stat:function(L){
+  var kind=pick(["mean","median","mode"]),data,i;
+  if(kind==="mode"){var m=rnd(3,15);data=[m,m,m,rnd(1,20),rnd(1,20),rnd(1,20)].filter(function(v,ix,arr){return ix<3||v!==m;});
+    while(data.length<6)data.push(rnd(1,20)===m?m+1:rnd(1,20));}
+  else if(kind==="mean"){var mean=rnd(6,L===3?40:20),k=L===3?5:4;data=[];var sum=0;
+    for(i=0;i<k-1;i++){var v=Math.max(1,mean+rnd(-5,5));data.push(v);sum+=v;}data.push(mean*k-sum);if(data[k-1]<=0)return GEN.stat(L);}
+  else{var k2=L===3?6:5,base=rnd(4,30);data=[];for(i=0;i<k2;i++)data.push(base+rnd(0,18));}
+  data=data.slice().sort(function(){return Math.random()-.5;});
+  var sorted=data.slice().sort(function(x,y){return x-y;});
+  var list=data.map(ar).join("، ");
+  if(kind==="mean"){var s=data.reduce(function(x,y){return x+y;},0);
+    return{q:"أوجد المتوسط الحسابي للأعداد: "+list,answer:s/data.length,kind:"num",
+    steps:["نجمع الأعداد: "+data.map(ar).join(" + ")+" = "+ar(s)+".","نقسم المجموع على عددها ("+ar(data.length)+"): "+ar(s)+" ÷ "+ar(data.length)+" = "+fmt(s/data.length)+"."],
+    check:"المتوسط يقع بين أصغر عدد وأكبر عدد في البيانات.",hint:"المتوسط = المجموع ÷ العدد."};}
+  if(kind==="median"){var mid=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+    return{q:"أوجد الوسيط للأعداد: "+list,answer:mid,kind:"num",
+    steps:["نرتّب تصاعديًا: "+sorted.map(ar).join("، ")+".",
+     sorted.length%2?"العدد الأوسط هو "+ar(mid)+".":"العددان الأوسطان "+ar(sorted[sorted.length/2-1])+" و"+ar(sorted[sorted.length/2])+"، ومتوسطهما "+fmt(mid)+"."],
+    check:"نصف البيانات أصغر من الوسيط ونصفها أكبر منه.",hint:"رتّب أولًا، فالوسيط لا يُقرأ من القائمة كما هي."};}
+  var freq={},best=data[0];data.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>freq[best])best=v;});
+  return{q:"أوجد المنوال للأعداد: "+list,answer:best,kind:"num",
+  steps:["نعدّ تكرار كل عدد.","الأكثر تكرارًا هو "+ar(best)+" إذ تكرر "+ar(freq[best])+" مرات، فهو المنوال."],
+  check:"لو تساوى عددان في أعلى تكرار لكان للبيانات منوالان.",hint:"المنوال هو الأكثر ظهورًا، لا الأكبر قيمة."};
+},
+geo:function(L){
+  var kind=pick(L===1?["perim","area"]:["perim","area","vol","tri"]);
+  if(kind==="perim"){var w=rnd(3,25),h=rnd(2,20);
+    return{q:"مستطيل طوله "+ar(w)+" سم وعرضه "+ar(h)+" سم. أوجد محيطه بالسنتيمتر.",answer:2*(w+h),kind:"num",
+    steps:["المحيط = ٢ × (الطول + العرض).","= ٢ × ("+ar(w)+" + "+ar(h)+") = ٢ × "+ar(w+h)+" = "+ar(2*(w+h))+" سم."],
+    check:"اجمع الأضلاع الأربعة: "+ar(w)+" + "+ar(h)+" + "+ar(w)+" + "+ar(h)+" = "+ar(2*(w+h))+".",hint:"المحيط طول السياج حول الشكل."};}
+  if(kind==="area"){var w2=rnd(3,30),h2=rnd(2,20);
+    return{q:"مستطيل طوله "+ar(w2)+" م وعرضه "+ar(h2)+" م. أوجد مساحته بالمتر المربع.",answer:w2*h2,kind:"num",
+    steps:["المساحة = الطول × العرض.","= "+ar(w2)+" × "+ar(h2)+" = "+ar(w2*h2)+" م²."],
+    check:"المساحة تُقاس بوحدات مربعة، والمحيط بوحدات طولية — لا تخلط بينهما.",hint:"المساحة عدد المربعات التي تغطي السطح."};}
+  if(kind==="tri"){var b=rnd(4,24),h3=rnd(3,18);if((b*h3)%2)b++;
+    return{q:"مثلث قاعدته "+ar(b)+" سم وارتفاعه "+ar(h3)+" سم. أوجد مساحته بالسنتيمتر المربع.",answer:b*h3/2,kind:"num",
+    steps:["مساحة المثلث = ½ × القاعدة × الارتفاع.","= ½ × "+ar(b)+" × "+ar(h3)+" = "+ar(b*h3/2)+" سم²."],
+    check:"المثلث نصف متوازي أضلاع له القاعدة والارتفاع نفسهما.",hint:"لا تنسَ النصف!"};}
+  var x=rnd(2,12),y=rnd(2,10),z=rnd(2,9);
+  return{q:"متوازي مستطيلات أبعاده "+ar(x)+" × "+ar(y)+" × "+ar(z)+" سم. أوجد حجمه بالسنتيمتر المكعب.",answer:x*y*z,kind:"num",
+  steps:["الحجم = الطول × العرض × الارتفاع.","= "+ar(x)+" × "+ar(y)+" × "+ar(z)+" = "+ar(x*y*z)+" سم³."],
+  check:"الحجم يُقاس بوحدات مكعبة لأنه يملأ فراغًا ثلاثي الأبعاد.",hint:"ثلاثة أبعاد = حجم."};
+},
+eq:function(L){
+  var x=rnd(2,L===3?30:20);
+  if(L===1){var a=rnd(3,40);return{q:"حل المعادلة: س + "+ar(a)+" = "+ar(x+a),answer:x,kind:"num",
+    steps:["نعزل س بطرح "+ar(a)+" من الطرفين (عكس الجمع).","س = "+ar(x+a)+" − "+ar(a)+" = "+ar(x)+"."],
+    check:"عوّض: "+ar(x)+" + "+ar(a)+" = "+ar(x+a)+" ✓",hint:"افعل بالطرفين الشيء نفسه."};}
+  if(L===2){var m=rnd(2,12);return{q:"حل المعادلة: "+ar(m)+"س = "+ar(m*x),answer:x,kind:"num",
+    steps:["العدد الملتصق بس يعني الضرب، فعكسه القسمة.","س = "+ar(m*x)+" ÷ "+ar(m)+" = "+ar(x)+"."],
+    check:"عوّض: "+ar(m)+" × "+ar(x)+" = "+ar(m*x)+" ✓",hint:"عكس الضرب هو القسمة."};}
+  var m2=rnd(2,9),c=rnd(2,30);
+  return{q:"حل المعادلة: "+ar(m2)+"س + "+ar(c)+" = "+ar(m2*x+c),answer:x,kind:"num",
+  steps:["أولًا اطرح "+ar(c)+" من الطرفين: "+ar(m2)+"س = "+ar(m2*x)+".","ثم اقسم على "+ar(m2)+": س = "+ar(x)+"."],
+  check:"عوّض: "+ar(m2)+" × "+ar(x)+" + "+ar(c)+" = "+ar(m2*x+c)+" ✓",hint:"فكّ العمليات بترتيب عكسي: الجمع أولًا ثم الضرب."};
+}
+};
+function infRenderScore(){$("infScore").textContent="النقاط "+ar(infState.points)+" • سلسلة "+ar(infState.streak)+" • حللت "+ar(infState.solved)+" سؤالًا";}
+function $(id){return document.getElementById(id);}
+function infNewQ(){
+  var skill=$("infSkill").value,L=+$("infLevel").value;
+  if(skill==="mix")skill=pick(Object.keys(GEN));
+  inf=GEN[skill](L);inf.skill=skill;inf.level=L;inf.done=false;
+  $("infQ").textContent=inf.q;$("infAns").value="";
+  var fb=$("infFb");fb.className="feedback";fb.innerHTML="";
+  $("infAns").focus();
+}
+function parseNum(s){
+  s=String(s).trim().replace(/[٠-٩]/g,function(d){return ARD.indexOf(d);}).replace(/٫/g,".").replace(/،/g,",");
+  if(s.indexOf("/")>0){var p=s.split("/");return parseFloat(p[0])/parseFloat(p[1]);}
+  return parseFloat(s);
+}
+$("infNew").onclick=infNewQ;
+$("infHint").onclick=function(){if(!inf)return infNewQ();var fb=$("infFb");fb.className="feedback info";fb.innerHTML="💡 "+esc(inf.hint);};
+$("infCheck").onclick=function(){
+  if(!inf)return infNewQ();
+  var raw=$("infAns").value.trim(),ok=false;
+  if(inf.kind==="set"){
+    var norm=function(s){return s.replace(/[٠-٩]/g,function(d){return ARD.indexOf(d);}).replace(/،/g,",");}
+    if(inf.answer==="لا شيء")ok=/لا|لاشيء|لا شيء|none|0/.test(raw);
+    else{var got=norm(raw).split(/[,\s]+/).filter(Boolean).sort().join(",");
+      ok=got===inf.answer.split(",").sort().join(",");}
+  }else{var v=parseNum(raw);ok=!isNaN(v)&&Math.abs(v-parseNum(inf.answer))<0.001;}
+  var fb=$("infFb");
+  var expl="<ol class='steps'>"+inf.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol><p>🔎 "+esc(inf.check)+"</p>";
+  if(ok){
+    if(!inf.done){infState.points+=10*inf.level;infState.streak++;infState.solved++;
+      infState.best=Math.max(infState.best,infState.streak);lsSet("ideas-infinite",infState);inf.done=true;}
+    fb.className="feedback ok";
+    fb.innerHTML="<b>✅ إجابة صحيحة يا بطل!</b> الإجابة مباشرة: <b>"+esc(ar(inf.answer))+"</b>"+expl+
+      (infState.streak>0&&infState.streak%5===0?"<p>🔥 سلسلة "+ar(infState.streak)+"! جرّب رفع المستوى من القائمة بالأعلى.</p>":"")+
+      "<p>اضغط «سؤال جديد» لتكمل ♾️</p>";
+  }else{
+    infState.streak=0;lsSet("ideas-infinite",infState);
+    fb.className="feedback no";
+    fb.innerHTML="<b>❌ ليست بعد.</b> تلميح: "+esc(inf.hint)+"<br>حاول مرة أخرى، أو اضغط «سؤال جديد» وسترى شرح هذا السؤال بعد محاولة صحيحة.";
+  }
+  infRenderScore();
+};
+$("infAns").addEventListener("keydown",function(e){if(e.key==="Enter")$("infCheck").click();});
+infRenderScore();infNewQ();
+
+/* ---------- 🎙️ اشرح بصوتك ---------- */
+var TOPICS=[
+"🔢 قابلية القسمة على ٣ و٩ — ما الفرق بينهما؟",
+"🔢 كيف تحل معادلة مثل س + ٧ = ١٥؟ ولماذا نفعل الشيء نفسه بالطرفين؟",
+"🔢 المتوسط والوسيط والمنوال — متى نستخدم كل واحد؟",
+"🔢 جمع كسرين مختلفي المقام — لماذا نوحّد المقامات؟",
+"🔢 المحيط والمساحة والحجم — ما الفرق ووحدات كلٍّ منها؟",
+"👑 همزة الوصل والقطع — كيف أفرّق بينهما؟",
+"👑 كان وأخواتها وإن وأخواتها — من يرفع ومن ينصب؟",
+"👑 اسم الفاعل واسم المفعول واسم الآلة — كيف أصوغ كلًّا منها؟",
+"👑 الهمزة المتوسطة — ما سلّم الحركات؟",
+"🔬 نظرية الخلية — ما بنودها الثلاثة؟",
+"🔬 الصفة السائدة والمتنحية — لماذا السيادة حجب لا كثرة؟",
+"🔬 السلسلة الغذائية وهرم الطاقة — لماذا يقلّ العدد كلما صعدنا؟",
+"🔬 المتغيرات في التجربة العلمية — ما الذي نغيّره وما الذي نثبّته؟"
+];
+var vcSel=$("vcTopic");
+TOPICS.forEach(function(t,i){var o=document.createElement("option");o.value=i;o.textContent=t;vcSel.appendChild(o);});
+function vcShow(){$("vcPrompt").textContent="اشرح بصوتك: "+TOPICS[+vcSel.value];}
+vcSel.onchange=vcShow;$("vcNew").onclick=function(){vcSel.value=rnd(0,TOPICS.length-1);vcShow();};
+vcShow();
+var recorder=null,chunks=[],recTimer=null,recSec=0,recUrl=null;
+function vcClock(){$("vcTime").textContent=ar(String(Math.floor(recSec/60)).padStart(2,"0"))+":"+ar(String(recSec%60).padStart(2,"0"));}
+$("vcRec").onclick=function(){
+  var msg=$("vcMsg");
+  if(!navigator.mediaDevices||!window.MediaRecorder){
+    msg.className="feedback no";msg.textContent="الميكروفون غير متاح في هذا المتصفح. اكتب شرحك في الصندوق بالأسفل — الفائدة نفسها ✍️";return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    chunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop();});
+      var blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+      if(recUrl)URL.revokeObjectURL(recUrl);
+      recUrl=URL.createObjectURL(blob);
+      var au=$("vcAudio");au.src=recUrl;au.style.display="block";
+      $("vcActions").style.display="flex";
+      $("vcDownload").onclick=function(){var a=document.createElement("a");a.href=recUrl;
+        a.download="شرح-البطل-"+new Date().toISOString().slice(0,10)+".webm";a.click();};
+      msg.className="feedback ok";msg.textContent="🎧 أعد سماع شرحك الآن وعلّم على قائمة التحقق بصدق. التسجيل على جهازك فقط ولم يُرفع لأي مكان.";
+    };
+    recorder.start();recSec=0;vcClock();
+    recTimer=setInterval(function(){recSec++;vcClock();if(recSec>=180)$("vcStop").click();},1000);
+    $("vcRec").disabled=true;$("vcStop").disabled=false;
+    msg.className="feedback info";msg.textContent="🔴 جارٍ التسجيل… اشرح كأنك المعلّم. الحد الأقصى ٣ دقائق.";
+  }).catch(function(){
+    msg.className="feedback no";msg.textContent="تعذّر فتح الميكروفون (ربما رفضت الإذن). لا بأس: اكتب شرحك في الصندوق بالأسفل ✍️";
+  });
+};
+$("vcStop").onclick=function(){
+  if(recorder&&recorder.state!=="inactive")recorder.stop();
+  clearInterval(recTimer);$("vcRec").disabled=false;$("vcStop").disabled=true;
+};
+$("vcDelete").onclick=function(){
+  if(recUrl)URL.revokeObjectURL(recUrl);recUrl=null;
+  var au=$("vcAudio");au.removeAttribute("src");au.style.display="none";
+  $("vcActions").style.display="none";recSec=0;vcClock();
+  $("vcMsg").className="feedback info";$("vcMsg").textContent="حُذف التسجيل من ذاكرة الصفحة 🗑️";
+};
+var vcSaved=lsGet("ideas-voice",{checks:[],text:""});
+document.querySelectorAll(".vc-check").forEach(function(c,i){
+  c.checked=!!vcSaved.checks[i];
+  c.onchange=function(){
+    vcSaved.checks=Array.prototype.map.call(document.querySelectorAll(".vc-check"),function(x){return x.checked;});
+    lsSet("ideas-voice",vcSaved);vcStars();
+  };
+});
+function vcStars(){var n=document.querySelectorAll(".vc-check:checked").length;
+  $("vcStars").textContent="نجوم الشرح: "+"★".repeat(n)+"☆".repeat(5-n)+(n===5?" — شرح بطل كامل 🏆":"");}
+$("vcText").value=vcSaved.text||"";
+$("vcText").addEventListener("input",function(){vcSaved.text=this.value;lsSet("ideas-voice",vcSaved);});
+vcStars();
+
+/* ---------- 👨‍👦 تحدي العائلة ---------- */
+var BANK=[
+{s:"👑 لغتي",q:"كلمة «الامتحان» همزتها:",o:["همزة وصل","همزة قطع","همزة متوسطة","همزة متطرفة"],a:0,why:"مصدر فعل خماسي، وهمزته وصل."},
+{s:"👑 لغتي",q:"«كان الجوُّ صافيًا» — خبر كان:",o:["مرفوع","منصوب","مجرور","مجزوم"],a:1,why:"كان ترفع الاسم وتنصب الخبر."},
+{s:"👑 لغتي",q:"اسم الفاعل من «كتب»:",o:["مكتوب","كاتب","كتابة","مكتبة"],a:1,why:"اسم الفاعل من الثلاثي على وزن فاعِل."},
+{s:"👑 لغتي",q:"«إنَّ العلمَ نافعٌ» — اسم إنَّ:",o:["مرفوع","منصوب","مجرور","مبني"],a:1,why:"إن تنصب الاسم وترفع الخبر."},
+{s:"👑 لغتي",q:"أي كلمة اسم آلة على وزن فعّال؟",o:["مفتاح","ثلاجة","منشار","مقص"],a:1,why:"ثلّاجة على وزن فعّالة، وأوزان الآلة سبعة."},
+{s:"👑 لغتي",q:"فاعل «نعمَ» في «نعمَ الصديقُ الوفيُّ»:",o:["الوفي","الصديق","ضمير مستتر","نعم"],a:1,why:"الصديق فاعل نعم مرفوع."},
+{s:"🔬 علوم",q:"العضية المسؤولة عن إنتاج الطاقة في الخلية:",o:["النواة","الميتوكوندريا","الريبوسوم","الغشاء"],a:1,why:"الميتوكوندريا محطة طاقة الخلية."},
+{s:"🔬 علوم",q:"الصفة السائدة تعني أنها:",o:["الأكثر عددًا دائمًا","تحجب المتنحية عند اجتماعهما","تظهر في الأبناء فقط","لا تورث"],a:1,why:"السيادة حجب، لا كثرة عدد."},
+{s:"🔬 علوم",q:"في التجربة العلمية، المتغير الذي نغيّره عمدًا يسمى:",o:["التابع","المستقل","الثابت","الضابط"],a:1,why:"المستقل نغيّره ونقيس أثره في التابع."},
+{s:"🔬 علوم",q:"منتجات السلسلة الغذائية هي:",o:["الحيوانات آكلة اللحوم","النباتات","المحللات","آكلة الأعشاب"],a:1,why:"النباتات تصنع غذاءها بالبناء الضوئي."},
+{s:"🔬 علوم",q:"وحدة بناء أجسام الكائنات الحية:",o:["النسيج","العضو","الخلية","الجهاز"],a:2,why:"الخلية أصغر وحدة بناء ووظيفة."},
+{s:"🔬 علوم",q:"هرم الطاقة يضيق كلما صعدنا لأن:",o:["الطاقة تزيد","جزءًا من الطاقة يُفقد في كل مستوى","الحيوانات تكبر","الشمس تقل"],a:1,why:"يُفقد جزء كبير من الطاقة حرارة وحركة."}
+];
+function mathMCQ(){
+  var skill=pick(Object.keys(GEN)),g=GEN[skill](rnd(1,2));
+  if(g.kind==="set")return mathMCQ();
+  var ans=parseNum(g.answer),opts=[ans];
+  [ans+1,ans-1,ans*2,ans+10,ans/2].forEach(function(v){if(opts.length<4&&v!==ans&&opts.indexOf(v)<0)opts.push(Math.round(v*100)/100);});
+  opts=opts.filter(function(v,i){return opts.map(fmt).indexOf(fmt(v))===i;});
+  while(opts.length<4)opts.push(ans+opts.length+3);
+  opts.sort(function(){return Math.random()-.5;});
+  return{s:"🔢 رياضيات",q:g.q,o:opts.map(function(v){return fmt(v);}),a:opts.indexOf(ans),why:g.steps[g.steps.length-1]};
+}
+var fam=null;
+$("famStart").onclick=function(){
+  var qs=BANK.slice().sort(function(){return Math.random()-.5;}).slice(0,8);
+  for(var i=0;i<4;i++)qs.push(mathMCQ());
+  qs.sort(function(){return Math.random()-.5;});
+  fam={names:[$("famName1").value.trim()||"البطل",$("famName2").value.trim()||"ولي الأمر"],
+       scores:[0,0],qs:qs,i:0,timer:null,left:30,locked:false};
+  $("famSetup").style.display="none";$("famGame").style.display="block";
+  $("famCert").style.display="none";$("famCertBtns").style.display="none";
+  $("famP1").textContent="🧒 "+fam.names[0];$("famP2").textContent="👨 "+fam.names[1];
+  famShow();
+};
+function famScores(){$("famS1").textContent=ar(fam.scores[0]);$("famS2").textContent=ar(fam.scores[1]);}
+function famShow(){
+  var q=fam.qs[fam.i],turn=fam.i%2;fam.locked=false;fam.left=30;
+  famScores();
+  $("famTurn").textContent="السؤال "+ar(fam.i+1)+" من "+ar(fam.qs.length)+" • "+q.s+" • الدور على: "+fam.names[turn];
+  $("famQ").textContent=q.q;
+  var fb=$("famFb");fb.className="feedback";fb.innerHTML="";
+  $("famNext").style.display="none";
+  var box=$("famOpts");box.innerHTML="";
+  q.o.forEach(function(o,ix){
+    var b=document.createElement("button");b.className="opt";b.textContent=ar(ix+1)+". "+o;
+    b.onclick=function(){famAnswer(ix,b);};box.appendChild(b);
+  });
+  clearInterval(fam.timer);$("famTime").textContent=ar(fam.left);
+  fam.timer=setInterval(function(){
+    fam.left--;$("famTime").textContent=ar(Math.max(0,fam.left));
+    if(fam.left<=0){clearInterval(fam.timer);famAnswer(-1,null);}
+  },1000);
+}
+function famAnswer(ix,btn){
+  if(fam.locked)return;fam.locked=true;clearInterval(fam.timer);
+  var q=fam.qs[fam.i],turn=fam.i%2,fb=$("famFb");
+  var opts=$("famOpts").children;
+  opts[q.a].classList.add("right");
+  if(ix===q.a){
+    var pts=100+fam.left*2;fam.scores[turn]+=pts;
+    fb.className="feedback ok";fb.innerHTML="<b>✅ صح يا "+esc(fam.names[turn])+"!</b> +"+ar(pts)+" نقطة. "+esc(q.why);
+  }else{
+    if(btn)btn.classList.add("wrong");
+    fb.className="feedback no";
+    fb.innerHTML="<b>"+(ix<0?"⏰ انتهى الوقت!":"❌ ليست هذه.")+"</b> الصحيحة: <b>"+esc(q.o[q.a])+"</b>. "+esc(q.why);
+  }
+  famScores();
+  $("famNext").textContent=fam.i+1>=fam.qs.length?"🏆 إعلان الفائز":"السؤال التالي ←";
+  $("famNext").style.display="inline-block";
+}
+$("famNext").onclick=function(){
+  fam.i++;
+  if(fam.i<fam.qs.length)return famShow();
+  clearInterval(fam.timer);
+  var w=fam.scores[0]===fam.scores[1]?null:(fam.scores[0]>fam.scores[1]?0:1);
+  var cert=$("famCert");
+  cert.innerHTML="<div style='font-size:52px'>🏆</div><div class='big'>شهادة تحدي العائلة</div>"+
+    "<p style='line-height:2'>"+(w==null?"تعادل الأبطال! لا غالب ولا مغلوب 🤝":"الفائز اليوم: <b>"+esc(fam.names[w])+"</b> 🎉")+"</p>"+
+    "<p>"+esc(fam.names[0])+": <b>"+ar(fam.scores[0])+"</b> نقطة • "+esc(fam.names[1])+": <b>"+ar(fam.scores[1])+"</b> نقطة</p>"+
+    "<p class='note'>"+ar(new Date().toISOString().slice(0,10))+" — ألعاب البطل، الصف السادس</p>";
+  cert.style.display="block";$("famCertBtns").style.display="flex";
+  $("famGame").style.display="none";
+  fam.resultText="🏆 تحدي العائلة: "+fam.names[0]+" "+fam.scores[0]+" — "+fam.names[1]+" "+fam.scores[1]+
+    (w==null?" (تعادل!)":" — الفائز "+fam.names[w]+" 🎉");
+};
+$("famAgain").onclick=function(){$("famCert").style.display="none";$("famCertBtns").style.display="none";$("famSetup").style.display="block";};
+$("famShare").onclick=function(){
+  if(navigator.share)navigator.share({title:"تحدي العائلة",text:fam.resultText}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(fam.resultText).then(function(){alert("نُسخت النتيجة 📋");});
+};
+
+/* ---------- 🗓️ خطة ٧ أيام (العدّاد هنا، والخطة اليومية داخل مدرب كل لعبة) ---------- */
+var planDate=$("planDate");
+planDate.value=lsGet("ideas-exam-date","");
+function planLeft(){
+  if(!planDate.value){$("planLeft").textContent="اختر الموعد ليبدأ العدّاد";return;}
+  var d=new Date(planDate.value+"T00:00:00"),now=new Date();now.setHours(0,0,0,0);
+  var days=Math.round((d-now)/86400000);
+  $("planLeft").textContent=days>0?"باقي "+ar(days)+" يوم على الاختبار 💪":days===0?"اليوم يوم الاختبار — بالتوفيق يا بطل 🏆":"الموعد مضى، اختر موعدًا جديدًا";
+}
+planDate.onchange=function(){lsSet("ideas-exam-date",planDate.value);planLeft();};
+planLeft();
+</script>
+</body>
+</html>
