@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
 <title>أفكار البطل الجديدة — ألعاب الصف السادس</title>
 <meta name="description" content="أسئلة لا تنتهي، اشرح بصوتك، تحدي العائلة، وخطة ٧ أيام قبل الاختبار.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,20 +15,20 @@
 h1,h2,h3{font-family:'Thmanyah Display','Thmanyah Sans','Readex Pro',sans-serif;margin:.2em 0 .4em}
 h1{font-size:clamp(28px,6vw,42px);text-align:center}.sub{text-align:center;color:#5b6b82;line-height:1.9}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
-nav a,.btn{display:inline-block;border:2px solid #17304f;background:#fff;color:#17304f;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:15px}
-.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:#059669;border-color:#059669;color:#fff}
+nav a,.btn{display:inline-flex;align-items:center;min-height:48px;border:2px solid #17304f;background:#fff;color:#17304f;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:15px}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:#047857;border-color:#047857;color:#fff}
 .btn.purple{background:#7c3aed;border-color:#7c3aed;color:#fff}.btn:disabled{opacity:.45;cursor:default}
 section{border:2px solid #d9e2ef;border-radius:16px;padding:20px;margin:20px 0;background:#fffdf7}
 section p{line-height:1.95}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-select,input[type=text],input[type=date],textarea{font-family:'Readex Pro',sans-serif;font-size:16px;padding:10px 12px;border:2px solid #c9d6ea;border-radius:12px;background:#fff;color:#17304f;max-width:100%}
+select,input[type=text],input[type=date],textarea{min-height:48px;font-family:'Readex Pro',sans-serif;font-size:16px;padding:10px 12px;border:2px solid #c9d6ea;border-radius:12px;background:#fff;color:#17304f;max-width:100%}
 textarea{width:100%}
 .qbox{background:#fff;border:2px solid #17304f;border-radius:14px;padding:18px;font-size:20px;line-height:2;text-align:center}
 .feedback{border-radius:12px;padding:12px 16px;line-height:1.95;margin:10px 0;display:none}
-.feedback.ok{display:block;background:#e7f6ec;border:2px solid #059669}.feedback.no{display:block;background:#fdecec;border:2px solid #dc2626}
+.feedback.ok{display:block;background:#e7f6ec;border:2px solid #047857}.feedback.no{display:block;background:#fdecec;border:2px solid #dc2626}
 .feedback.info{display:block;background:#eef4ff;border:2px solid #2563eb}
 .steps{line-height:2.05}.chip{display:inline-block;background:#eef4ff;border:1.5px solid #b9cdf2;border-radius:999px;padding:3px 12px;font-weight:800;font-family:'Readex Pro',sans-serif}
-.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:13px 16px;border:2px solid #c9d6ea;border-radius:14px;background:#fff;font-size:17px;cursor:pointer;font-family:inherit;line-height:1.8}
-.opt.right{border-color:#059669;background:#e7f6ec}.opt.wrong{border-color:#dc2626;background:#fdecec}
+.opt{display:block;width:100%;min-height:48px;text-align:right;margin:8px 0;padding:13px 16px;border:2px solid #c9d6ea;border-radius:14px;background:#fff;font-size:17px;cursor:pointer;font-family:inherit;line-height:1.8}
+.opt.right{border-color:#047857;background:#e7f6ec}.opt.wrong{border-color:#dc2626;background:#fdecec}
 .score{display:flex;gap:10px;flex-wrap:wrap}.score div{flex:1;min-width:130px;border:2px solid #d9e2ef;border-radius:14px;padding:12px;text-align:center;background:#fff}
 .score b{font-size:24px;display:block}
 .cert{border:4px double #b8860b;border-radius:16px;padding:26px;text-align:center;background:#fffdf2;display:none}
@@ -37,6 +38,9 @@ label.check{display:block;line-height:2.1;font-size:16px}
 audio{width:100%;margin:10px 0}
 @media(max-width:560px){.wrap{padding:18px 14px 30px}.qbox{font-size:18px}}
 @media print{body{background:#fff;padding:0}.wrap{border:0}nav,section:not(#family),#family .noprint{display:none!important}.cert{display:block!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+label.check{min-height:48px;display:flex;align-items:center;gap:8px}
+label.check input{width:24px;height:24px;flex:none}
 </style>
 </head>
 <body>
@@ -45,7 +49,7 @@ audio{width:100%;margin:10px 0}
 <p class="sub">أربع أفكار جديدة اليوم: أسئلة لا تنتهي، اشرح بصوتك، تحدي العائلة، وخطة ٧ أيام قبل الاختبار.</p>
 <nav>
 <a href="#infinite">♾️ أسئلة لا تنتهي</a><a href="#voice">🎙️ اشرح بصوتك</a><a href="#family">👨‍👦 تحدي العائلة</a><a href="#plan">🗓️ خطة ٧ أيام</a>
-<a href="summary.html">📚 الملخص الشامل للمنهج</a><a href="./">🏠 صفحة البداية</a>
+<a href="summary.html">📚 ملخص مفاهيم المنهج</a><a href="./">🏠 صفحة البداية</a>
 </nav>
 
 <section id="infinite">
@@ -58,7 +62,8 @@ audio{width:100%;margin:10px 0}
 <option value="dec">العمليات العشرية</option>
 <option value="frac">الكسور الاعتيادية</option>
 <option value="stat">المتوسط والوسيط والمنوال</option>
-<option value="geo">المحيط والمساحة والحجم</option>
+<option value="meas">القياس: الطول والكتلة والسعة</option>
+<option value="geo">المحيط والمساحة والحجم (إثراء خارج منهج الفصل الأول)</option>
 <option value="eq">المعادلات البسيطة</option>
 </select>
 <select id="infLevel" aria-label="المستوى"><option value="1">المستوى ١ — تسخين</option><option value="2">المستوى ٢ — تحدي</option><option value="3">المستوى ٣ — بطل الاختبار</option></select>
@@ -66,7 +71,7 @@ audio{width:100%;margin:10px 0}
 </div>
 <div class="qbox" id="infQ">اضغط «سؤال جديد» وابدأ ♾️</div>
 <div class="row">
-<input type="text" id="infAns" inputmode="text" placeholder="اكتب إجابتك هنا (مثال: ١٢ أو ٣/٤ أو ٢،٥)" style="flex:1;min-width:200px">
+<input type="text" id="infAns" aria-label="إجابتك" inputmode="text" placeholder="اكتب إجابتك هنا (مثال: ١٢ أو ٣/٤ أو ٢،٥)" style="flex:1;min-width:200px">
 <button class="btn primary" id="infCheck">✅ تحقق</button>
 <button class="btn" id="infHint">💡 تلميح</button>
 <button class="btn green" id="infNew">♾️ سؤال جديد</button>
@@ -102,7 +107,7 @@ audio{width:100%;margin:10px 0}
 <label class="check"><input type="checkbox" class="vc-check"> ختمت بجملة واحدة تلخّص الفكرة</label>
 <p class="chip" id="vcStars">نجوم الشرح: ☆☆☆☆☆</p>
 <h3>✍️ أو اكتب شرحك هنا</h3>
-<textarea id="vcText" rows="5" placeholder="اكتب شرحك كأنك تشرح لصديقك…"></textarea>
+<textarea id="vcText" aria-label="شرحك المكتوب" rows="5" placeholder="اكتب شرحك كأنك تشرح لصديقك…"></textarea>
 <p class="note">شرحك المكتوب وقائمة التحقق يُحفظان على جهازك فقط.</p>
 </section>
 
@@ -111,8 +116,8 @@ audio{width:100%;margin:10px 0}
 <p class="noprint">١٢ سؤالًا مختلطًا من الرياضيات ولغتي والعلوم، تتناوبان على الجهاز نفسه، ولكل سؤال ٣٠ ثانية. الصحيحة ١٠٠ نقطة وزيادة سرعة.</p>
 <div class="noprint" id="famSetup">
 <div class="row">
-<input type="text" id="famName1" placeholder="اسم البطل" value="البطل">
-<input type="text" id="famName2" placeholder="اسم ولي الأمر" value="ولي الأمر">
+<input type="text" id="famName1" aria-label="اسم البطل" placeholder="اسم البطل" value="البطل">
+<input type="text" id="famName2" aria-label="اسم ولي الأمر" placeholder="اسم ولي الأمر" value="ولي الأمر">
 <button class="btn primary" id="famStart">🏁 ابدأ التحدي</button>
 </div>
 </div>
@@ -147,7 +152,7 @@ audio{width:100%;margin:10px 0}
 <a class="btn primary" href="math/">🔢 مدرب الرياضيات</a>
 <a class="btn purple" href="lughati/">👑 مدرب لغتي</a>
 <a class="btn green" href="science/">🔬 مدرب العلوم</a>
-<a class="btn" href="summary.html">📚 الملخص الشامل للمنهج</a>
+<a class="btn" href="summary.html">📚 ملخص مفاهيم المنهج</a>
 <a class="btn" href="exam/lughati.html">🌙 بطاقات ليلة الاختبار — لغتي</a>
 </div>
 <p class="note">داخل اللعبة اضغط زر «🌙 مدرب البطل» العائم ثم تبويب «🗓️ خطة ٧ أيام»، وأدخل الموعد نفسه هناك لكل مادة.</p>
@@ -175,56 +180,110 @@ div:function(L){
   if(L===1){var d=pick(ds);n=d*rnd(4,30);ok=ds.filter(function(x){return n%x===0;});}
   else if(L===2){n=rnd(120,980);ok=ds.filter(function(x){return n%x===0;});}
   else{n=rnd(1000,9999);ok=ds.filter(function(x){return n%x===0;});}
-  var rules={2:"آحاده زوجي",3:"مجموع أرقامه يقبل القسمة على ٣",4:"آخر رقمين يقبلان القسمة على ٤",5:"آحاده صفر أو خمسة",6:"يقبل على ٢ و٣ معًا",9:"مجموع أرقامه يقبل القسمة على ٩",10:"آحاده صفر"};
+  var digs=String(n).split("").map(Number), dsum=digs.reduce(function(x,y){return x+y;},0);
+  var last2=n%100, ones=n%10;
+  var why={
+    2:"آحاده "+ar(ones)+(ones%2===0?" وهو زوجي":" وهو فردي"),
+    3:"مجموع أرقامه "+digs.map(ar).join(" + ")+" = "+ar(dsum)+(dsum%3===0?" وهو يقبل القسمة على ٣":" وهو لا يقبل القسمة على ٣"),
+    4:"آخر رقمين "+ar(last2)+(last2%4===0?" ويقبلان القسمة على ٤":" ولا يقبلان القسمة على ٤"),
+    5:"آحاده "+ar(ones)+(ones===0||ones===5?" وهو صفر أو خمسة":" وليس صفرًا ولا خمسة"),
+    6:(n%2===0&&n%3===0)?"يقبل على ٢ و٣ معًا":"لا يجمع القبول على ٢ و٣ معًا",
+    9:"مجموع أرقامه "+ar(dsum)+(dsum%9===0?" وهو يقبل القسمة على ٩":" وهو لا يقبل القسمة على ٩"),
+    10:"آحاده "+ar(ones)+(ones===0?" وهو صفر":" وليس صفرًا")};
   return{q:"أيُّ الأعداد الآتية يقبل العدد "+ar(n)+" القسمةَ عليه؟ (٢، ٣، ٤، ٥، ٦، ٩، ١٠) — اكتبها مفصولة بفواصل، أو اكتب «لا شيء»",
     answer:ok.length?ok.join(","):"لا شيء",kind:"set",
-    steps:ds.map(function(d){return "القسمة على "+ar(d)+": "+(n%d===0?"يقبل، لأن "+rules[d]:"لا يقبل");}),
+    steps:ds.map(function(d){return "القسمة على "+ar(d)+": "+(n%d===0?"يقبل، لأن "+why[d]:"لا يقبل، لأن "+why[d])+".";}),
     check:"تحقق بالقسمة المباشرة: "+(ok.length?ok.map(function(d){return ar(n)+" ÷ "+ar(d)+" = "+ar(n/d);}).join("، "):"لا ناتج صحيحًا لأيٍّ منها")+".",
     hint:"ابدأ بالآحاد (٢،٥،١٠) ثم مجموع الأرقام (٣،٩) ثم آخر رقمين (٤) ثم ٦."};
 },
 dec:function(L){
-  var op=pick(L===1?["+","-"]:["+","-","×","÷"]), a,b,r,steps;
+  var op=pick(L===1?["+","-"]:["+","-","×","÷"]), a,b,r,steps=[];
   if(op==="÷"){b=pick([2,4,5,8,10,20,25]);r=rnd(11,99)/10;a=Math.round(b*r*10)/10;}
   else if(op==="×"){a=rnd(11,99)/10;b=L===3?rnd(11,49)/10:rnd(2,9);r=a*b;}
   else{a=rnd(101,999)/10;b=rnd(11,899)/10;if(op==="-"&&b>a){var t=a;a=b;b=t;}r=op==="+"?a+b:a-b;}
   r=Math.round(r*100)/100;
-  steps=["رتّب الفواصل العشرية فوق بعضها تمامًا قبل أي عملية.",
-    op==="×"?"اضرب كأن العددين صحيحان ثم ضع الفاصلة بعدد المنازل العشرية في العاملين معًا.":
-    op==="÷"?"حوّل القسمة إلى أعداد صحيحة بضرب الطرفين في القوة نفسها من ١٠، أو اقسم خطوة خطوة وارفع الفاصلة في الناتج.":
-    "اجمع أو اطرح منزلة منزلة من اليمين، ولا تنسَ الاستلاف عند الحاجة.",
-    "الناتج = "+fmt(r)+"."];
-  return{q:"احسب: "+fmt(a)+" "+op+" "+fmt(b),answer:r,kind:"num",steps:steps,
-    check:op==="+"?"تحقق بالطرح: "+fmt(r)+" − "+fmt(b)+" = "+fmt(a)+".":
-          op==="-"?"تحقق بالجمع: "+fmt(r)+" + "+fmt(b)+" = "+fmt(a)+".":
-          op==="×"?"تحقق بالقسمة: "+fmt(r)+" ÷ "+fmt(b)+" = "+fmt(a)+".":
-          "تحقق بالضرب: "+fmt(r)+" × "+fmt(b)+" = "+fmt(a)+".",
+  function places(x){var s=String(x);return s.indexOf(".")<0?0:s.split(".")[1].length;}
+  if(op==="+"||op==="-"){
+    var p=Math.max(places(a),places(b));
+    var A=Math.round(a*Math.pow(10,p)),B=Math.round(b*Math.pow(10,p)),R=op==="+"?A+B:A-B;
+    steps.push("نحاذي الفاصلتين العشريتين: نكتب "+fmt(a)+" فوق "+fmt(b)+" بحيث تقع الأعشار تحت الأعشار والآحاد تحت الآحاد.");
+    if(op==="+"){
+      var carry=(A%10)+(B%10)>=10;
+      steps.push("نبدأ من الأعشار: "+ar(A%10)+" + "+ar(B%10)+" = "+ar((A%10)+(B%10))+(carry?"، فنكتب "+ar(((A%10)+(B%10))%10)+" ونحمل ١ إلى الآحاد.":"."));
+      steps.push("ثم نجمع بقية المنازل"+(carry?" مع الحمل ١":"")+" فيكون المجموع الكلي بلا فاصلة "+ar(R)+".");
+    }else{
+      var borrow=(A%10)<(B%10);
+      steps.push("نبدأ من الأعشار: "+ar(A%10)+" − "+ar(B%10)+(borrow?" لا يكفي، فنستلف ١ من الآحاد فيصير "+ar((A%10)+10)+" − "+ar(B%10)+" = "+ar((A%10)+10-(B%10))+".":" = "+ar((A%10)-(B%10))+"."));
+      steps.push("ثم نطرح بقية المنازل"+(borrow?" بعد أن نقصت الآحاد واحدًا بسبب الاستلاف":"")+" فيكون الفرق بلا فاصلة "+ar(R)+".");
+    }
+    steps.push("نضع الفاصلة في الناتج تحت الفاصلتين تمامًا: "+fmt(a)+" "+(op==="-"?"−":op)+" "+fmt(b)+" = "+fmt(r)+".");
+  }else if(op==="×"){
+    var pa=places(a),pb=places(b),A2=Math.round(a*Math.pow(10,pa)),B2=Math.round(b*Math.pow(10,pb));
+    steps.push("نضرب كأن العددين كليان: "+ar(A2)+" × "+ar(B2)+" = "+ar(A2*B2)+".");
+    steps.push("عدد المنازل العشرية في العاملين: "+ar(pa)+" + "+ar(pb)+" = "+ar(pa+pb)+" منزلة.");
+    steps.push("نضع الفاصلة في "+ar(A2*B2)+" بحيث تكون بعدها "+ar(pa+pb)+" منازل، فيكون الناتج "+fmt(r)+".");
+  }else{
+    steps.push("المقسوم عليه "+fmt(b)+" عدد كلي، فنقسم "+fmt(a)+" عليه مباشرة منزلة منزلة.");
+    steps.push("نرفع الفاصلة العشرية في الناتج فوق فاصلة المقسوم "+fmt(a)+" تمامًا.");
+    steps.push(fmt(a)+" ÷ "+fmt(b)+" = "+fmt(r)+"، لأن "+fmt(r)+" × "+fmt(b)+" = "+fmt(a)+".");
+  }
+  return{q:"احسب: "+fmt(a)+" "+(op==="-"?"−":op)+" "+fmt(b),answer:r,kind:"num",steps:steps,
+    check:op==="+"?"تحقق بالطرح العكسي: "+fmt(r)+" − "+fmt(b)+" = "+fmt(a)+"، وهو العدد الأول نفسه.":
+          op==="-"?"تحقق بالجمع العكسي: "+fmt(r)+" + "+fmt(b)+" = "+fmt(a)+"، وهو العدد الأول نفسه.":
+          op==="×"?"تحقق بالقسمة العكسية: "+fmt(r)+" ÷ "+fmt(b)+" = "+fmt(a)+"، وهو العامل الأول نفسه.":
+          "تحقق بالضرب العكسي: "+fmt(r)+" × "+fmt(b)+" = "+fmt(a)+"، وهو المقسوم نفسه.",
     hint:"الفاصلة العشرية هي البطل: مكانها الصحيح نصف الحل."};
 },
 frac:function(L){
-  if(L===1){var d=pick([4,5,6,8,10,12]),a=rnd(1,d-2),b=rnd(1,d-a-1),s=a+b,g=gcd(s,d);
-    return{q:"احسب: "+ar(a)+"/"+ar(d)+" + "+ar(b)+"/"+ar(d)+" (اكتب الناتج كسرًا مبسطًا)",answer:(s/g)+"/"+(d/g),kind:"frac",
-    steps:["المقامان متساويان، فنجمع البسطين فقط: "+ar(a)+" + "+ar(b)+" = "+ar(s)+".","الناتج "+ar(s)+"/"+ar(d)+(g>1?"، ونبسّطه بقسمة البسط والمقام على "+ar(g)+" فيصير "+ar(s/g)+"/"+ar(d/g)+".":"، وهو مبسط أصلًا.")],
-    check:"تحقق بالطرح: الناتج ناقص "+ar(b)+"/"+ar(d)+" يعيد "+ar(a)+"/"+ar(d)+".",hint:"المقام لا يُجمع أبدًا؛ هو حجم القطعة."};}
-  var d1=pick([3,4,6,8]),d2=pick([2,3,4,6,8,12]);if(d2===d1)d2=d1*2;
-  var lcm=d1*d2/gcd(d1,d2),a2=rnd(1,d1-1),b2=rnd(1,d2-1);
-  var op=L===3&&Math.random()<.5?"×":"+";
-  if(op==="×"){var nn=a2*b2,dd=d1*d2,g2=gcd(nn,dd);
-    return{q:"احسب: "+ar(a2)+"/"+ar(d1)+" × "+ar(b2)+"/"+ar(d2)+" (كسر مبسط)",answer:(nn/g2)+"/"+(dd/g2),kind:"frac",
-    steps:["في الضرب: بسط × بسط = "+ar(a2)+" × "+ar(b2)+" = "+ar(nn)+".","ومقام × مقام = "+ar(d1)+" × "+ar(d2)+" = "+ar(dd)+".","نبسّط "+ar(nn)+"/"+ar(dd)+" فيصير "+ar(nn/g2)+"/"+ar(dd/g2)+"."],
-    check:"الناتج أصغر من كلٍّ من الكسرين، وهذا متوقع عند ضرب كسرين أصغر من واحد.",hint:"الضرب لا يحتاج توحيد مقامات."};}
-  var s2=a2*(lcm/d1)+b2*(lcm/d2),g3=gcd(s2,lcm);
-  return{q:"احسب: "+ar(a2)+"/"+ar(d1)+" + "+ar(b2)+"/"+ar(d2)+" (كسر مبسط)",answer:(s2/g3)+"/"+(lcm/g3),kind:"frac",
-  steps:["المضاعف المشترك الأصغر للمقامين هو "+ar(lcm)+".",
-   "نوّحد: "+ar(a2)+"/"+ar(d1)+" = "+ar(a2*(lcm/d1))+"/"+ar(lcm)+"، و"+ar(b2)+"/"+ar(d2)+" = "+ar(b2*(lcm/d2))+"/"+ar(lcm)+".",
-   "نجمع البسطين: "+ar(s2)+"/"+ar(lcm)+(g3>1?" ثم نبسّط إلى "+ar(s2/g3)+"/"+ar(lcm/g3)+".":".")],
-  check:"قدّر قبل الحساب: كل كسر أصغر من واحد، فالناتج أصغر من ٢ — وهو كذلك.",hint:"وحّد المقامات بالمضاعف المشترك الأصغر أولًا."};
+  var kind=pick(L===1?["simplify","equiv"]:["simplify","equiv","compare","todec"]);
+  if(kind==="simplify"){
+    var d0=pick([6,8,9,10,12,15,18,20]),g0=pick([2,3,4,5,6]),num0=rnd(1,9),den0=rnd(2,12);
+    if(gcd(num0,den0)>1)return GEN.frac(L);
+    var N=num0*g0,D=den0*g0;
+    return{q:"بسّط الكسر "+ar(N)+"/"+ar(D)+" إلى أبسط صورة (اكتبه كسرًا)",answer:num0+"/"+den0,kind:"frac",
+    steps:["نبحث عن قاسم مشترك أكبر لبسط الكسر ومقامه: القاسم المشترك الأكبر للعددين "+ar(N)+" و"+ar(D)+" هو "+ar(g0)+".",
+     "نقسم البسط والمقام على "+ar(g0)+": "+ar(N)+" ÷ "+ar(g0)+" = "+ar(num0)+"، و"+ar(D)+" ÷ "+ar(g0)+" = "+ar(den0)+".",
+     "أبسط صورة هي "+ar(num0)+"/"+ar(den0)+" لأن بسطها ومقامها لا قاسم مشترك بينهما إلا ١."],
+    check:"تحقق عكسيًا بالضرب: "+ar(num0)+"/"+ar(den0)+" إذا ضربنا بسطها ومقامها في "+ar(g0)+" رجعنا إلى "+ar(N)+"/"+ar(D)+" نفسه.",
+    hint:"اقسم البسط والمقام على القاسم المشترك الأكبر مرة واحدة."};
+  }
+  if(kind==="equiv"){
+    var d1=pick([3,4,5,6,8]),a1=rnd(1,d1-1),k=pick([2,3,4]);
+    return{q:"أوجد العدد المفقود: "+ar(a1)+"/"+ar(d1)+" = □/"+ar(d1*k),answer:a1*k,kind:"num",
+    steps:["المقام ضُرب في "+ar(k)+" لأن "+ar(d1)+" × "+ar(k)+" = "+ar(d1*k)+".",
+     "حتى يبقى الكسران متكافئين نضرب البسط في العدد نفسه: "+ar(a1)+" × "+ar(k)+" = "+ar(a1*k)+".",
+     "إذن العدد المفقود هو "+ar(a1*k)+"."],
+    check:"تحقق عكسيًا بالقسمة: "+ar(a1*k)+"/"+ar(d1*k)+" إذا قسمنا بسطها ومقامها على "+ar(k)+" رجعنا إلى "+ar(a1)+"/"+ar(d1)+".",
+    hint:"ما تفعله بالمقام افعله بالبسط نفسه."};
+  }
+  if(kind==="compare"){
+    var d2=pick([6,8,10,12]),x=rnd(1,d2-1),y=rnd(1,d2-1);
+    if(x===y)return GEN.frac(L);
+    var big=Math.max(x,y);
+    return{q:"أي الكسرين أكبر: "+ar(x)+"/"+ar(d2)+" أم "+ar(y)+"/"+ar(d2)+"؟ اكتب الكسر الأكبر",answer:big+"/"+d2,kind:"frac",
+    steps:["المقامان متساويان ("+ar(d2)+")، فحجم القطعة الواحدة واحد في الكسرين.",
+     "نقارن البسطين: "+ar(big)+" أكبر من "+ar(Math.min(x,y))+"، فعدد القطع أكبر.",
+     "إذن الكسر الأكبر هو "+ar(big)+"/"+ar(d2)+"."],
+    check:"تحقق عكسيًا: الفرق بين البسطين "+ar(Math.abs(x-y))+" قطعة من حجم ١/"+ar(d2)+"، فالأكبر بسطًا هو الأكبر قيمة.",
+    hint:"عند تساوي المقامات، الأكبر بسطًا هو الأكبر."};
+  }
+  var d3=pick([2,4,5,10,20,25,50]),a3=rnd(1,d3-1),val=a3/d3;
+  return{q:"اكتب الكسر "+ar(a3)+"/"+ar(d3)+" في صورة كسر عشري",answer:Math.round(val*1000)/1000,kind:"num",
+  steps:["نقسم البسط على المقام: "+ar(a3)+" ÷ "+ar(d3)+".",
+   "أو نحوّل المقام إلى ١٠٠ بالضرب في "+ar(100/d3)+": "+ar(a3)+" × "+ar(100/d3)+" = "+ar(a3*(100/d3))+"، فيصير الكسر "+ar(a3*(100/d3))+"/١٠٠.",
+   "إذن الصورة العشرية هي "+fmt(Math.round(val*1000)/1000)+"."],
+  check:"تحقق عكسيًا بالضرب: "+fmt(Math.round(val*1000)/1000)+" × "+ar(d3)+" = "+ar(a3)+"، وهو البسط نفسه.",
+  hint:"الكسر الاعتيادي قسمة: البسط مقسوم على المقام."};
 },
 stat:function(L){
   var kind=pick(["mean","median","mode"]),data,i;
-  if(kind==="mode"){var m=rnd(3,15);data=[m,m,m,rnd(1,20),rnd(1,20),rnd(1,20)].filter(function(v,ix,arr){return ix<3||v!==m;});
-    while(data.length<6)data.push(rnd(1,20)===m?m+1:rnd(1,20));}
+  if(kind==="mode"){
+    var m=rnd(3,15),others=[];
+    while(others.length<3){var v=rnd(1,20);if(v!==m&&others.indexOf(v)<0)others.push(v);}
+    data=[m,m,m].concat(others);
+  }
   else if(kind==="mean"){var mean=rnd(6,L===3?40:20),k=L===3?5:4;data=[];var sum=0;
-    for(i=0;i<k-1;i++){var v=Math.max(1,mean+rnd(-5,5));data.push(v);sum+=v;}data.push(mean*k-sum);if(data[k-1]<=0)return GEN.stat(L);}
+    for(i=0;i<k-1;i++){var v2=Math.max(1,mean+rnd(-5,5));data.push(v2);sum+=v2;}data.push(mean*k-sum);if(data[k-1]<=0)return GEN.stat(L);}
   else{var k2=L===3?6:5,base=rnd(4,30);data=[];for(i=0;i<k2;i++)data.push(base+rnd(0,18));}
   data=data.slice().sort(function(){return Math.random()-.5;});
   var sorted=data.slice().sort(function(x,y){return x-y;});
@@ -232,34 +291,58 @@ stat:function(L){
   if(kind==="mean"){var s=data.reduce(function(x,y){return x+y;},0);
     return{q:"أوجد المتوسط الحسابي للأعداد: "+list,answer:s/data.length,kind:"num",
     steps:["نجمع الأعداد: "+data.map(ar).join(" + ")+" = "+ar(s)+".","نقسم المجموع على عددها ("+ar(data.length)+"): "+ar(s)+" ÷ "+ar(data.length)+" = "+fmt(s/data.length)+"."],
-    check:"المتوسط يقع بين أصغر عدد وأكبر عدد في البيانات.",hint:"المتوسط = المجموع ÷ العدد."};}
+    check:"تحقق عكسيًا: المتوسط "+fmt(s/data.length)+" × عدد القيم "+ar(data.length)+" = "+ar(s)+"، وهو مجموع البيانات نفسه.",
+    hint:"المتوسط = المجموع ÷ العدد."};}
   if(kind==="median"){var mid=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+    var before=sorted.filter(function(v){return v<mid;}).length,after=sorted.filter(function(v){return v>mid;}).length;
     return{q:"أوجد الوسيط للأعداد: "+list,answer:mid,kind:"num",
     steps:["نرتّب تصاعديًا: "+sorted.map(ar).join("، ")+".",
-     sorted.length%2?"العدد الأوسط هو "+ar(mid)+".":"العددان الأوسطان "+ar(sorted[sorted.length/2-1])+" و"+ar(sorted[sorted.length/2])+"، ومتوسطهما "+fmt(mid)+"."],
-    check:"نصف البيانات أصغر من الوسيط ونصفها أكبر منه.",hint:"رتّب أولًا، فالوسيط لا يُقرأ من القائمة كما هي."};}
+     sorted.length%2?"عدد القيم فردي، فالوسيط هو القيمة الوسطى في الترتيب: "+ar(mid)+".":"عدد القيم زوجي، فالوسيط متوسط القيمتين الأوسطين "+ar(sorted[sorted.length/2-1])+" و"+ar(sorted[sorted.length/2])+"، أي "+fmt(mid)+"."],
+    check:"تحقق: عدد القيم قبل الوسيط في الترتيب يساوي عددها بعده؛ قبلَه "+ar(sorted.length%2?(sorted.length-1)/2:sorted.length/2)+" وبعدَه "+ar(sorted.length%2?(sorted.length-1)/2:sorted.length/2)+" من القيم المرتبة.",
+    hint:"رتّب أولًا، فالوسيط لا يُقرأ من القائمة كما هي."};}
   var freq={},best=data[0];data.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>freq[best])best=v;});
   return{q:"أوجد المنوال للأعداد: "+list,answer:best,kind:"num",
-  steps:["نعدّ تكرار كل عدد.","الأكثر تكرارًا هو "+ar(best)+" إذ تكرر "+ar(freq[best])+" مرات، فهو المنوال."],
-  check:"لو تساوى عددان في أعلى تكرار لكان للبيانات منوالان.",hint:"المنوال هو الأكثر ظهورًا، لا الأكبر قيمة."};
+  steps:["نعدّ تكرار كل عدد: "+Object.keys(freq).map(function(v){return ar(v)+" تكرر "+ar(freq[v])+(freq[v]===1?" مرة":" مرات");}).join("، ")+".",
+   "الأكثر تكرارًا وحده هو "+ar(best)+" إذ تكرر "+ar(freq[best])+" مرات، فهو المنوال الوحيد."],
+  check:"تحقق: لا عدد آخر تكرر "+ar(freq[best])+" مرات، فالمنوال واحد لا منوالان.",
+  hint:"المنوال هو الأكثر ظهورًا، لا الأكبر قيمة."};
+},
+meas:function(L){
+  var kind=pick(["length","mass","capacity"]);
+  var units={length:[["كيلومتر","متر",1000],["متر","سنتيمتر",100],["سنتيمتر","مليمتر",10]],
+             mass:[["كيلوجرام","جرام",1000],["طن","كيلوجرام",1000]],
+             capacity:[["لتر","مليلتر",1000]]}[kind];
+  var u=pick(units),down=Math.random()<.6,val=down?rnd(2,L===3?99:20):rnd(2,9)*u[2];
+  var ans=down?val*u[2]:val/u[2];
+  var from=down?u[0]:u[1],to=down?u[1]:u[0];
+  return{q:"حوّل: "+ar(val)+" "+from+" = كم "+to+"؟",answer:ans,kind:"num",
+  steps:["كل ١ "+u[0]+" يساوي "+ar(u[2])+" "+u[1]+".",
+   down?"نحوّل من وحدة أكبر إلى أصغر فنضرب: "+ar(val)+" × "+ar(u[2])+" = "+ar(ans)+"."
+       :"نحوّل من وحدة أصغر إلى أكبر فنقسم: "+ar(val)+" ÷ "+ar(u[2])+" = "+ar(ans)+".",
+   "إذن "+ar(val)+" "+from+" = "+ar(ans)+" "+to+"."],
+  check:"تحقق عكسيًا: "+(down?ar(ans)+" ÷ "+ar(u[2])+" = "+ar(val):ar(ans)+" × "+ar(u[2])+" = "+ar(val))+"، وهو العدد الأصلي نفسه.",
+  hint:"الأكبر إلى الأصغر ضرب، والأصغر إلى الأكبر قسمة."};
 },
 geo:function(L){
   var kind=pick(L===1?["perim","area"]:["perim","area","vol","tri"]);
+  var tag=" (إثراء خارج منهج الفصل الأول)";
   if(kind==="perim"){var w=rnd(3,25),h=rnd(2,20);
-    return{q:"مستطيل طوله "+ar(w)+" سم وعرضه "+ar(h)+" سم. أوجد محيطه بالسنتيمتر.",answer:2*(w+h),kind:"num",
+    return{q:"مستطيل طوله "+ar(w)+" سم وعرضه "+ar(h)+" سم. أوجد محيطه بالسنتيمتر."+tag,answer:2*(w+h),kind:"num",
     steps:["المحيط = ٢ × (الطول + العرض).","= ٢ × ("+ar(w)+" + "+ar(h)+") = ٢ × "+ar(w+h)+" = "+ar(2*(w+h))+" سم."],
     check:"اجمع الأضلاع الأربعة: "+ar(w)+" + "+ar(h)+" + "+ar(w)+" + "+ar(h)+" = "+ar(2*(w+h))+".",hint:"المحيط طول السياج حول الشكل."};}
   if(kind==="area"){var w2=rnd(3,30),h2=rnd(2,20);
-    return{q:"مستطيل طوله "+ar(w2)+" م وعرضه "+ar(h2)+" م. أوجد مساحته بالمتر المربع.",answer:w2*h2,kind:"num",
+    return{q:"مستطيل طوله "+ar(w2)+" م وعرضه "+ar(h2)+" م. أوجد مساحته بالمتر المربع."+tag,answer:w2*h2,kind:"num",
     steps:["المساحة = الطول × العرض.","= "+ar(w2)+" × "+ar(h2)+" = "+ar(w2*h2)+" م²."],
     check:"المساحة تُقاس بوحدات مربعة، والمحيط بوحدات طولية — لا تخلط بينهما.",hint:"المساحة عدد المربعات التي تغطي السطح."};}
   if(kind==="tri"){var b=rnd(4,24),h3=rnd(3,18);if((b*h3)%2)b++;
-    return{q:"مثلث قاعدته "+ar(b)+" سم وارتفاعه "+ar(h3)+" سم. أوجد مساحته بالسنتيمتر المربع.",answer:b*h3/2,kind:"num",
-    steps:["مساحة المثلث = ½ × القاعدة × الارتفاع.","= ½ × "+ar(b)+" × "+ar(h3)+" = "+ar(b*h3/2)+" سم²."],
-    check:"المثلث نصف متوازي أضلاع له القاعدة والارتفاع نفسهما.",hint:"لا تنسَ النصف!"};}
+    return{q:"مثلث قاعدته "+ar(b)+" سم وارتفاعه "+ar(h3)+" سم. أوجد مساحته بالسنتيمتر المربع."+tag,answer:b*h3/2,kind:"num",
+    steps:["مساحة المثلث = ½ × القاعدة × الارتفاع.",
+     "نحسب الضرب أولًا: "+ar(b)+" × "+ar(h3)+" = "+ar(b*h3)+".",
+     "ثم نأخذ النصف: "+ar(b*h3)+" ÷ ٢ = "+ar(b*h3/2)+" سم²."],
+    check:"تحقق عكسيًا: ضعف المساحة "+ar(b*h3)+" يساوي القاعدة × الارتفاع "+ar(b)+" × "+ar(h3)+".",hint:"لا تنسَ النصف!"};}
   var x=rnd(2,12),y=rnd(2,10),z=rnd(2,9);
-  return{q:"متوازي مستطيلات أبعاده "+ar(x)+" × "+ar(y)+" × "+ar(z)+" سم. أوجد حجمه بالسنتيمتر المكعب.",answer:x*y*z,kind:"num",
-  steps:["الحجم = الطول × العرض × الارتفاع.","= "+ar(x)+" × "+ar(y)+" × "+ar(z)+" = "+ar(x*y*z)+" سم³."],
+  return{q:"متوازي مستطيلات أبعاده "+ar(x)+" × "+ar(y)+" × "+ar(z)+" سم. أوجد حجمه بالسنتيمتر المكعب."+tag,answer:x*y*z,kind:"num",
+  steps:["الحجم = الطول × العرض × الارتفاع.","نضرب أولًا "+ar(x)+" × "+ar(y)+" = "+ar(x*y)+"، ثم "+ar(x*y)+" × "+ar(z)+" = "+ar(x*y*z)+" سم³."],
   check:"الحجم يُقاس بوحدات مكعبة لأنه يملأ فراغًا ثلاثي الأبعاد.",hint:"ثلاثة أبعاد = حجم."};
 },
 eq:function(L){
@@ -326,10 +409,10 @@ var TOPICS=[
 "🔢 قابلية القسمة على ٣ و٩ — ما الفرق بينهما؟",
 "🔢 كيف تحل معادلة مثل س + ٧ = ١٥؟ ولماذا نفعل الشيء نفسه بالطرفين؟",
 "🔢 المتوسط والوسيط والمنوال — متى نستخدم كل واحد؟",
-"🔢 جمع كسرين مختلفي المقام — لماذا نوحّد المقامات؟",
-"🔢 المحيط والمساحة والحجم — ما الفرق ووحدات كلٍّ منها؟",
+"🔢 تبسيط الكسور ومقارنتها — كيف تعرف الأكبر؟",
+"🔢 القياس: الطول والكتلة والسعة — متى نضرب ومتى نقسم عند التحويل؟",
 "👑 همزة الوصل والقطع — كيف أفرّق بينهما؟",
-"👑 كان وأخواتها وإن وأخواتها — من يرفع ومن ينصب؟",
+"👑 كان وصار وليس وإن وكأن ولعل وليت — من يرفع ومن ينصب؟",
 "👑 اسم الفاعل واسم المفعول واسم الآلة — كيف أصوغ كلًّا منها؟",
 "👑 الهمزة المتوسطة — ما سلّم الحركات؟",
 "🔬 نظرية الخلية — ما بنودها الثلاثة؟",
@@ -413,9 +496,19 @@ var BANK=[
 function mathMCQ(){
   var skill=pick(Object.keys(GEN)),g=GEN[skill](rnd(1,2));
   if(g.kind==="set")return mathMCQ();
+  if(g.kind==="frac"){
+    var parts=String(g.answer).split("/"),num=+parts[0],den=+parts[1];
+    var fopts=[g.answer],cands=[[num+1,den],[num,den+1],[num+1,den+1],[Math.max(1,num-1),den],[num,Math.max(2,den-1)]];
+    cands.forEach(function(c){var f=c[0]+"/"+c[1];
+      if(fopts.length<4&&fopts.indexOf(f)<0&&Math.abs(c[0]/c[1]-num/den)>0.0001)fopts.push(f);});
+    fopts.sort(function(){return Math.random()-.5;});
+    return{s:"🔢 رياضيات",q:g.q,o:fopts.map(function(f){var p=f.split("/");return ar(p[0])+"/"+ar(p[1]);}),
+      a:fopts.indexOf(g.answer),why:g.steps[g.steps.length-1]};
+  }
   var ans=parseNum(g.answer),opts=[ans];
-  [ans+1,ans-1,ans*2,ans+10,ans/2].forEach(function(v){if(opts.length<4&&v!==ans&&opts.indexOf(v)<0)opts.push(Math.round(v*100)/100);});
-  opts=opts.filter(function(v,i){return opts.map(fmt).indexOf(fmt(v))===i;});
+  [ans+1,ans+2,ans*2,ans+10,ans/2,ans+5].forEach(function(v){
+    v=Math.round(v*100)/100;
+    if(opts.length<4&&v>0&&v!==ans&&opts.indexOf(v)<0)opts.push(v);});
   while(opts.length<4)opts.push(ans+opts.length+3);
   opts.sort(function(){return Math.random()-.5;});
   return{s:"🔢 رياضيات",q:g.q,o:opts.map(function(v){return fmt(v);}),a:opts.indexOf(ans),why:g.steps[g.steps.length-1]};

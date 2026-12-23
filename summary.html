@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الملخص الشامل للمنهج كاملًا — الصف السادس</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+<title>ملخص مفاهيم المنهج — الصف السادس</title>
 <meta name="description" content="مسار مذاكرة واحد مرتب للمواد الثلاث: رياضيات ولغتي وعلوم، درسًا درسًا من البداية للنهاية.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,12 +14,12 @@
 .wrap{max-width:920px;margin:0 auto;background:#fff;border:2px solid #d9e2ef;border-radius:14px;padding:26px 24px 40px}
 h1,h2,h3{font-family:'Thmanyah Display','Thmanyah Sans','Readex Pro',sans-serif;margin:.25em 0 .45em}
 h1{font-size:clamp(27px,6vw,40px);text-align:center}.sub{text-align:center;color:#5b6b82;line-height:1.9}
-.btn{display:inline-block;border:2px solid #17304f;background:#fff;color:#17304f;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:15px}
-.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:#059669;border-color:#059669;color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:48px;border:2px solid #17304f;background:#fff;color:#17304f;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:15px}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:#047857;border-color:#047857;color:#fff}
 .btn.purple{background:#7c3aed;border-color:#7c3aed;color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;justify-content:center}
 .bar{height:16px;background:#eef2f8;border:2px solid #d9e2ef;border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:#059669;width:0}
+.bar i{display:block;height:100%;background:#047857;width:0}
 .subject{margin:24px 0}.subject>h2{border-bottom:3px solid #17304f;padding-bottom:6px}
 .lesson-link{display:flex;gap:12px;align-items:center;border:2px solid #d9e2ef;border-radius:16px;padding:14px 16px;margin:10px 0;text-decoration:none;color:#17304f;background:#fffdf7}
 .lesson-link .num{font-size:24px;font-weight:900;min-width:44px;text-align:center}
@@ -26,25 +27,28 @@ h1{font-size:clamp(27px,6vw,40px);text-align:center}.sub{text-align:center;color
 .done-mark{font-size:24px}
 .card{border:2px solid #d9e2ef;border-radius:16px;padding:18px;margin:16px 0;background:#fffdf7;line-height:2}
 .card p{margin:.4em 0}.card ul,.card ol{margin:.3em 0;padding-inline-start:24px;line-height:2.05}
-.hero{width:100%;border-radius:14px;border:2px solid #d9e2ef}
+.hero{width:100%;height:auto;aspect-ratio:800/450;object-fit:cover;border-radius:14px;border:2px solid #d9e2ef}
 .hook{font-size:19px;background:#eef4ff;border:2px solid #b9cdf2;border-radius:14px;padding:16px;line-height:2}
 .pocket{background:#fff7e0;border:2.5px dashed #b8860b;border-radius:14px;padding:16px;line-height:2}
 .night{background:#f1eaff;border:2px solid #7c3aed;border-radius:14px;padding:16px;line-height:2}
 .mind{text-align:center}.mind .center{display:inline-block;background:#17304f;color:#fff;border-radius:999px;padding:12px 26px;font-weight:900;font-size:19px}
-.mind .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.mind .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:14px}
 .mind .branch{border:2px solid #b9cdf2;border-radius:14px;padding:12px;background:#fff;line-height:1.85}
 .mind .branch b{display:block}
-.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 16px;border:2px solid #c9d6ea;border-radius:14px;background:#fff;font-size:16px;cursor:pointer;font-family:inherit;line-height:1.85}
-.opt.right{border-color:#059669;background:#e7f6ec}.opt.wrong{border-color:#dc2626;background:#fdecec}
+.opt{display:block;width:100%;min-height:48px;text-align:right;margin:8px 0;padding:12px 16px;border:2px solid #c9d6ea;border-radius:14px;background:#fff;font-size:16px;cursor:pointer;font-family:inherit;line-height:1.85}
+.opt.right{border-color:#047857;background:#e7f6ec}.opt.wrong{border-color:#dc2626;background:#fdecec}
 .feedback{border-radius:12px;padding:10px 14px;line-height:1.9;margin:8px 0;display:none}
-.feedback.ok{display:block;background:#e7f6ec;border:2px solid #059669}.feedback.no{display:block;background:#fdecec;border:2px solid #dc2626}
+.feedback.ok{display:block;background:#e7f6ec;border:2px solid #047857}.feedback.no{display:block;background:#fdecec;border:2px solid #dc2626}
 table{width:100%;border-collapse:collapse;line-height:1.9;display:block;overflow-x:auto}th,td{border:1.5px solid #d9e2ef;padding:8px 10px;text-align:right;vertical-align:top}
 .note{color:#5b6b82;font-size:14px;line-height:1.9}
 #printArea{display:none}
 @media(max-width:560px){.wrap{padding:18px 14px 30px}}
 @media print{body{background:#fff;padding:0}.wrap{border:0;padding:0}.noprint{display:none!important}
  #app{display:none!important}#printArea{display:block}
- .card,.pocket,.night,.hook{break-inside:avoid}h2{break-before:page}h2:first-of-type{break-before:auto}}
+ .card,.pocket,.night,.hook{break-inside:auto}h2{break-before:page}h2:first-of-type{break-before:auto}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.lesson-link{min-height:48px}
+@media print{#batalDock{display:none!important}}
 </style>
 </head>
 <body>
@@ -106,9 +110,9 @@ function mindHTML(l){
   var cs=l.concepts||[];if(!cs.length)return "";
   return "<div class='card mind'><h3>🧠 المخطط الذهني للدرس</h3>"+
     "<div class='center'>"+esc(l.chapter||l.title)+"</div>"+
-    "<div class='branches'>"+cs.map(function(c){
-      return "<div class='branch'><b>"+esc(c.title)+"</b>"+esc((c.types||[]).join(" • "))+"</div>";
-    }).join("")+"</div></div>";
+    "<ul class='branches' style='list-style:none;margin:14px 0 0;padding:0'>"+cs.map(function(c){
+      return "<li class='branch'><b>"+esc(c.title)+"</b>"+esc((c.types||[]).join(" • "))+"</li>";
+    }).join("")+"</ul></div>";
 }
 function conceptsHTML(l){
   return (l.concepts||[]).map(function(c,i){
@@ -123,7 +127,7 @@ function conceptsHTML(l){
 function lessonBody(x,forPrint){
   var s=x.s,l=x.l;
   var h="";
-  if(l.image)h+="<img class='hero' src='"+esc(l.image)+"' alt='وسيلة شرح درس "+esc(l.chapter||l.title)+"'>";
+  if(l.image)h+="<img class='hero' loading='lazy' width='800' height='450' src='"+esc(l.image)+"' alt='وسيلة شرح درس "+esc(l.chapter||l.title)+"'>";
   if(l.hook)h+="<div class='hook'>🎬 "+esc(l.hook)+"</div>";
   if(l.goals&&l.goals.length)h+="<div class='card'><h3>🎯 بعد هذا الدرس أقدر…</h3><ul>"+
     l.goals.map(function(g){return "<li>"+esc(g)+"</li>";}).join("")+"</ul></div>";
@@ -152,14 +156,14 @@ function lessonBody(x,forPrint){
     h+="<div class='row noprint'>"+
       (idx>0?"<a class='btn' href='#"+flat[idx-1].l.id+"'>→ الدرس السابق</a>":"")+
       (idx<flat.length-1?"<a class='btn primary' href='#"+flat[idx+1].l.id+"'>الدرس التالي ←</a>":
-        "<span class='btn green'>🏆 وصلت نهاية المنهج كاملًا!</span>")+"</div>";
+        "<span class='btn green'>🏆 وصلت نهاية مسار المنهج!</span>")+"</div>";
   }
   return h;
 }
 function renderIndex(){
   var done=doneCount(),pct=flat.length?Math.round(done/flat.length*100):0;
   var h="<h1>📚 الملخــص الشامــل للمنهــج كاملًا</h1>"+
-   "<p class='sub'>مسار مذاكرة واحد مرتب للمواد الثلاث من البداية للنهاية: ذاكر الدرس، افهم مفاهيمه، شف أمثلته وفخاخه، ثم نقطة تحقق وأسئلة حقيقية، وعلّمه منجزًا.</p>"+
+   "<p class='sub'>مسار مذاكرة واحد مرتب للمواد الثلاث بترتيب الكتب: ذاكر الدرس، افهم مفاهيمه، شف أمثلته وفخاخه، ثم نقطة تحقق وأسئلة حقيقية، وعلّمه منجزًا. هذا ملخص مفاهيم وقواعد وفخاخ، لا بديل عن قراءة الكتاب نفسه.</p>"+
    "<div class='bar'><i style='width:"+pct+"%'></i></div>"+
    "<p class='sub'>أنجزت <b>"+ar(done)+" من "+ar(flat.length)+"</b> درسًا ("+ar(pct)+"٪) • "+
    ar(flat.reduce(function(a,x){return a+(x.l.concepts||[]).length;},0))+" مفهومًا في المنهج كاملًا</p>"+
@@ -186,7 +190,7 @@ function renderIndex(){
 function renderLesson(x){
   var idx=flat.indexOf(x);
   document.getElementById("app").innerHTML=
-    "<p class='sub'>"+x.s.icon+" "+esc(x.s.name)+" • الدرس "+ar(idx+1)+" من "+ar(flat.length)+" في مسار المنهج كاملًا • صفحات الكتاب "+ar(x.l.from||"؟")+"–"+ar(x.l.to||"؟")+"</p>"+
+    "<p class='sub'>"+x.s.icon+" "+esc(x.s.name)+" • الدرس "+ar(idx+1)+" من "+ar(flat.length)+" في مسار المنهج • صفحات الكتاب "+ar(x.l.from||"؟")+"–"+ar(x.l.to||"؟")+"</p>"+
     "<h1>"+esc(x.l.chapter||x.l.title)+"</h1>"+lessonBody(x,false);
   window.scrollTo(0,0);
   bindCheckpoint(x);
@@ -231,7 +235,7 @@ function bindCheckpoint(x){
   });
 }
 function printBooklet(){
-  var h="<h1>📚 الملخص الشامل للمنهج كاملًا — الصف السادس</h1>"+
+  var h="<h1>📚 ملخص مفاهيم المنهج — الصف السادس</h1>"+
     "<p class='sub'>كتيب مذاكرة: رياضيات ولغتي وعلوم، درسًا درسًا</p>";
   SUBJECTS.forEach(function(s){
     h+="<h2>"+s.icon+" "+esc(s.name)+"</h2>";

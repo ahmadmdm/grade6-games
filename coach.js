@@ -76,7 +76,12 @@
   }
 
   /* ---------- التنقل داخل اللعبة ---------- */
-  function closePanel() { var p = document.getElementById("coachPanel"); if (p) p.remove(); document.body.style.overflow = ""; }
+  var lastFocus = null;
+  function closePanel() { var p = document.getElementById("coachPanel"); if (p) p.remove(); document.body.style.overflow = "";
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("coachPanel")) closePanel();
+  });
   function goNotebook() {
     closePanel();
     try {
@@ -170,7 +175,7 @@
     var weakCh = an.byCh.slice().sort(function (a, b) { return b.errors - a.errors; });
     var weakNames = ms ? ms.names.repair.concat(ms.names.fixing, ms.names.pending) : [];
     var nightLink = GAME === "lughati" ? "../exam/lughati.html" : "../summary.html";
-    var nightName = GAME === "lughati" ? "🌙 بطاقات ليلة الاختبار في ورقة امتحان لغتي" : "📚 دروس الملخص الشامل للمنهج";
+    var nightName = GAME === "lughati" ? "🌙 بطاقات ليلة الاختبار في ورقة امتحان لغتي" : "📚 دروس ملخص مفاهيم المنهج";
     function dayDate(offset) {
       var d = new Date(exam); d.setDate(d.getDate() - offset);
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -179,7 +184,7 @@
     for (var i = 6; i >= 2; i--) {
       var ch = weakCh[(6 - i) % Math.max(1, weakCh.length)] || { name: TITLE, errors: 0 };
       var tasks = [
-        "📚 ذاكر درس «" + ch.name + "» من الملخص الشامل ثم حل أسئلته الحقيقية بلا تلميح",
+        "📚 ذاكر درس «" + ch.name + "» من ملخص المفاهيم ثم حل أسئلته الحقيقية بلا تلميح",
         st.due.length ? "📕 راجع أخطاء دفترك المستحقة (" + ar(st.due.length) + ") وخصوصًا حول " +
           (an.weakestPages[0] ? "صفحة " + ar(an.weakestPages[0].page) : ch.name) : "📕 راجع دفتر أخطائك، وإن فرغ فحل أسئلة جديدة من " + ch.name,
         weakNames.length ? "🎯 ثبّت مفهومًا قريبًا من الإتقان: " + weakNames[(6 - i) % weakNames.length] : "🎯 اشرح مفهومًا بصوتك من صفحة أفكار البطل"
@@ -206,7 +211,7 @@
           return '<label class="coach-check" style="display:block;line-height:2"><input type="checkbox" data-plan7="' + id + '"' +
             (p7.checks[id] ? " checked" : "") + "> " + esc(t) + "</label>";
         }).join("") +
-        '<div class="coach-row"><a class="coach-btn" style="text-decoration:none" href="../summary.html">📚 الملخص الشامل</a>' +
+        '<div class="coach-row"><a class="coach-btn" style="text-decoration:none" href="../summary.html">📚 ملخص المفاهيم</a>' +
         '<a class="coach-btn ghost" style="text-decoration:none" href="' + nightLink + '">' + esc(nightName) + "</a></div></div>";
     });
     return h;
@@ -405,10 +410,11 @@
     return h;
   }
   function openPanel(tab) {
+    if (!document.getElementById("coachPanel")) lastFocus = document.activeElement;
     closePanel();
     var wrap = document.createElement("div");
     wrap.id = "coachPanel";
-    wrap.innerHTML = '<div class="coach-box" role="dialog" aria-label="مدرب البطل">' + panelHTML(tab || "coach") + "</div>";
+    wrap.innerHTML = '<div class="coach-box" role="dialog" aria-modal="true" aria-label="مدرب البطل">' + panelHTML(tab || "coach") + "</div>";
     document.body.appendChild(wrap);
     document.body.style.overflow = "hidden";
     bindPanel(tab || "coach");
@@ -511,13 +517,18 @@
   /* ---------- الأنماط وزر الدخول ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#coachFab{font-family:'Readex Pro','Thmanyah Sans',sans-serif!important;position:fixed;inset-inline-start:12px;bottom:86px;z-index:9998;background:" + ACCENT + ";color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}" +
+    "#batalDock{position:fixed;inset-inline-start:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9998;display:flex;flex-wrap:wrap;gap:6px;max-width:min(430px,calc(100vw - 20px));background:rgba(255,255,255,.96);border:2px solid #d9e2ef;border-radius:18px;padding:6px}" +
+    "#batalDock>*{font-family:'Readex Pro','Thmanyah Sans',sans-serif!important;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;padding:10px 14px;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}" +
+    "#coachFab{background:" + ACCENT + ";color:#fff;border:none}" +
+    "#examFab{background:#fff;color:" + ACCENT + ";border:2.5px solid " + ACCENT + "}" +
+    ":focus-visible{outline:3px solid #b45309!important;outline-offset:2px}" +
+    "@media print{#batalDock,#coachFab,#examFab,#studyFab,#explainFab{display:none!important}}" +
     "#coachPanel{position:fixed;inset:0;z-index:9999;background:rgba(20,30,50,.45);overflow:auto;padding:14px}" +
     ".coach-box{font-family:'Thmanyah Sans','Readex Pro',sans-serif;max-width:640px;margin:10px auto;background:#fffdf7;color:#17304f;border:2px solid #eadfc6;border-radius:20px;padding:18px;font-family:inherit}" +
     ".coach-head{display:flex;justify-content:space-between;align-items:center;font-size:21px;margin-bottom:10px}" +
-    "#coachClose{background:#f3ead2;border:none;border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer}" +
+    "#coachClose{background:#f3ead2;border:none;border-radius:12px;width:48px;height:48px;min-width:48px;font-size:17px;cursor:pointer}" +
     ".coach-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}" +
-    ".coach-tabs button{font-family:'Readex Pro','Thmanyah Sans',sans-serif;flex:1;min-width:140px;padding:11px;border-radius:12px;border:2px solid #eadfc6;background:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
+    ".coach-tabs button{font-family:'Readex Pro','Thmanyah Sans',sans-serif;flex:1;min-width:140px;min-height:48px;padding:11px;border-radius:12px;border:2px solid #eadfc6;background:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
     ".coach-tabs button.on{background:" + ACCENT + ";color:#fff;border-color:" + ACCENT + "}" +
     ".coach-sub{line-height:1.9;font-size:16px}" +
     ".coach-card{border:2px solid #eee2c8;border-radius:16px;padding:14px;margin:10px 0;background:#fff}" +
@@ -526,27 +537,28 @@
     ".coach-check{float:inline-end;font-weight:700}" +
     ".coach-mins{color:#7a6a45;font-size:14px}" +
     ".coach-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}" +
-    ".coach-btn{background:" + ACCENT + ";color:#fff;border:none;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
+    ".coach-btn{background:" + ACCENT + ";color:#fff;border:none;border-radius:12px;min-height:48px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
     ".coach-btn.ghost{background:#f3ead2;color:#17304f}" +
     ".coach-clock{font-weight:800;font-size:18px}" +
     ".coach-note{background:#fff7dd;border-radius:12px;padding:10px 14px;line-height:1.9}" +
     ".coach-heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}" +
     ".coach-cell{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;border:1px solid #eee2c8}" +
     ".coach-report{line-height:2;font-size:16px}.coach-report ul{padding-inline-start:20px}" +
-    "#boltBar{position:fixed;bottom:86px;inset-inline:10px;z-index:9998;background:#17304f;color:#fff;border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-family:inherit}" +
+    "#boltBar{position:fixed;bottom:calc(150px + env(safe-area-inset-bottom,0px));inset-inline:10px;z-index:9998;background:#17304f;color:#fff;border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-family:inherit}" +
     ".coach-head b,.coach-box h3{font-family:'Thmanyah Display','Thmanyah Sans',sans-serif;font-weight:900}" +
-    "#boltBar button{border:none;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}" +
-    "#boltOk{background:#22c55e;color:#fff}#boltNo{background:#f59e0b;color:#fff}#boltStop{background:#e5e7eb}" +
+    "#boltBar button{border:none;border-radius:10px;min-height:48px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}" +
+    "#boltOk{background:#15803d;color:#fff}#boltNo{background:#b45309;color:#fff}#boltStop{background:#e5e7eb}" +
     "@media print{body.coach-printing>*{display:none!important}body.coach-printing #coachPanel{display:block!important;position:static;background:#fff;padding:0}body.coach-printing .coach-tabs,body.coach-printing .coach-row,body.coach-printing #coachClose{display:none!important}}";
   document.head.appendChild(css);
+  var dock = document.getElementById("batalDock");
+  if (!dock) { dock = document.createElement("nav"); dock.id = "batalDock"; dock.setAttribute("aria-label", "أدوات البطل"); document.body.appendChild(dock); }
+  var fab = document.createElement("button");
+  fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطل";
+  fab.onclick = function () { openPanel("coach"); };
+  dock.appendChild(fab);
   var examFab = document.createElement("a");
   examFab.id = "examFab"; examFab.href = "../exam/" + GAME + ".html";
   examFab.textContent = "🧾 ورقة الامتحان";
-  examFab.style.cssText = "position:fixed;inset-inline-start:12px;bottom:146px;z-index:9998;background:#fff;color:" + ACCENT + ";border:2.5px solid " + ACCENT + ";border-radius:999px;padding:10px 18px;font-size:16px;font-weight:900;text-decoration:none;font-family:'Readex Pro','Thmanyah Sans',sans-serif";
-  document.body.appendChild(examFab);
-  var fab = document.createElement("button");
-  fab.id = "coachFab"; fab.type = "button"; fab.textContent = "🌙 مدرب البطـــل";
-  fab.onclick = function () { openPanel("coach"); };
-  document.body.appendChild(fab);
+  dock.appendChild(examFab);
   window.CoachBatal = { open: openPanel, bolt: startBolt, state: readState, backupText: backupText, importBackupText: importBackupText, validateBackup: validateBackup };
 })();

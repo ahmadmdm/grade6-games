@@ -57,7 +57,13 @@
   }
 
   /* ---------- التنقل لأسئلة حقيقية في اللعبة ---------- */
-  function closePanel() { var p = document.getElementById("studyPanel"); if (p) p.remove(); document.body.style.overflow = ""; }
+  var lastFocus = null;
+  function closePanel() { var p = document.getElementById("studyPanel"); if (p) p.remove(); document.body.style.overflow = "";
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("studyPanel")) closePanel();
+  });
+  function markFocus() { if (!document.getElementById("studyPanel")) lastFocus = document.activeElement; }
   function goPage(page) {
     closePanel();
     try {
@@ -397,7 +403,7 @@
     st.step = Math.max(st.step || 0, step); setLessonState(lesson.id, st);
     var wrap = document.createElement("div");
     wrap.id = "studyPanel";
-    wrap.innerHTML = '<div class="study-box" role="dialog" aria-label="وضع المذاكرة">' + lessonHTML(lesson, step, extra) + "</div>";
+    wrap.innerHTML = '<div class="study-box" role="dialog" aria-modal="true" aria-label="وضع المذاكرة">' + lessonHTML(lesson, step, extra) + "</div>";
     document.body.appendChild(wrap);
     document.body.style.overflow = "hidden";
     wrap.scrollTop = 0;
@@ -488,7 +494,7 @@
     var again = wrap.querySelector("#stAgain"); if (again) again.onclick = function () { openLesson(lesson, 0, { retry: true }); };
   }
   function openStudy() {
-    closePanel();
+    markFocus(); closePanel();
     var sum = summary(), p = progress();
     var wrap = document.createElement("div");
     wrap.id = "studyPanel";
@@ -500,7 +506,7 @@
         (st.done ? "🏅 وسام المذاكرة محقق — حلّ الأسئلة المرتبة" : st.step ? "أكمل من حيث وقفت ←" : "ابدأ الرحلة ←") +
         "</small></span></button>";
     }).join("");
-    wrap.innerHTML = '<div class="study-box" role="dialog" aria-label="وضع المذاكرة">' +
+    wrap.innerHTML = '<div class="study-box" role="dialog" aria-modal="true" aria-label="وضع المذاكرة">' +
       '<div class="study-head"><b>📚 ذاكر أولًا — رحلة البطل المعرفية</b><button type="button" id="studyClose" aria-label="إغلاق">✕</button></div>' +
       '<p class="study-sub">ذاكر المفهوم، تدرّب موجهًا بتلميحات، جرّب سؤالًا حقيقيًا من اللعبة، وإن أخطأت تصلحك حلقة الإصلاح. أنجزت <b>' +
       ar(sum.done) + " من " + ar(sum.total) + "</b> رحلات.</p>" +
@@ -535,13 +541,17 @@
   function openExplainMore() {
     var page = currentPageGuess();
     var lesson = null;
-    if (page) lesson = LESSONS.filter(function (l) { return page >= l.from && page <= l.to; })[0];
+    if (page) lesson = LESSONS.filter(function (l) { return page >= l.from && page <= l.to; })[0] ||
+      LESSONS.slice().sort(function (x, y) {
+        return Math.min(Math.abs(page - x.from), Math.abs(page - x.to)) -
+               Math.min(Math.abs(page - y.from), Math.abs(page - y.to));
+      })[0];
     if (!lesson) return openStudy();
-    closePanel();
+    markFocus(); closePanel();
     var wrap = document.createElement("div");
     wrap.id = "studyPanel";
     var concept = (lesson.concepts || []).filter(function (c) { return (c.pages || []).indexOf(page) >= 0; })[0];
-    var h = '<div class="study-box" role="dialog" aria-label="فهمني أكثر">' +
+    var h = '<div class="study-box" role="dialog" aria-modal="true" aria-label="فهمني أكثر">' +
       '<div class="study-head"><b>🧠 فهّمني أكثر — ' + esc(lesson.chapter) + '</b><button type="button" id="studyClose" aria-label="إغلاق">✕</button></div>' +
       '<p class="study-sub">أنت في صفحة ' + ar(page) + ". هذي الفكرة اللي وراء أسئلتها، وبعدها ارجع وحلّ بنفسك.</p>" +
       '<div class="study-card analogy"><b>💡 الفكرة في صورة</b><p>' + esc(lesson.analogy) + "</p></div>" +
@@ -575,51 +585,73 @@
   /* ---------- الأنماط وأزرار الدخول ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#studyFab{font-family:'Readex Pro','Thmanyah Sans',sans-serif;position:fixed;inset-inline-start:12px;bottom:142px;z-index:9998;background:#f59e0b;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;cursor:pointer}" +
-    "#explainFab{font-family:'Readex Pro','Thmanyah Sans',sans-serif;position:fixed;inset-inline-start:12px;bottom:196px;z-index:9998;background:#fff;color:#17304f;border:2px solid #f59e0b;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}" +
+    "#studyFab{background:#b45309;color:#fff;border:none}" +
+    "#explainFab{background:#fff;color:#17304f;border:2px solid #b45309}" +
+    ":focus-visible{outline:3px solid #b45309!important;outline-offset:2px}" +
+    "@media print{#batalDock,#studyFab,#explainFab{display:none!important}}" +
     "#studyPanel{position:fixed;inset:0;z-index:9999;background:rgba(20,30,50,.45);overflow:auto;padding:14px}" +
     ".study-box{font-family:'Thmanyah Sans','Readex Pro',sans-serif;max-width:640px;margin:10px auto;background:#fffdf7;color:#17304f;border:2px solid #eadfc6;border-radius:20px;padding:18px}" +
     ".study-head{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:8px}.study-head b{font-family:'Thmanyah Display','Thmanyah Sans',sans-serif;font-weight:900}" +
-    "#studyClose{background:#f3ead2;border:none;border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer;flex:none}" +
+    "#studyClose{background:#f3ead2;border:none;border-radius:12px;width:48px;height:48px;min-width:48px;font-size:17px;cursor:pointer;flex:none}" +
     ".study-sub{line-height:1.9;font-size:16px}.study-hook{font-size:18px;line-height:2}.study-progress-line{text-align:center;font-weight:700}" +
     ".study-hero{width:100%;border-radius:16px;display:block;aspect-ratio:16/9;object-fit:cover;background:#f3ead2}" +
     ".study-box h3{font-family:'Thmanyah Display','Thmanyah Sans',sans-serif;font-size:24px;margin:12px 0 6px}" +
     ".study-dots{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}.study-dots span{width:34px;height:34px;border-radius:50%;background:#f3ead2;display:flex;align-items:center;justify-content:center;font-weight:800}" +
-    ".study-dots span.on{background:" + ACCENT + ";color:#fff}.study-dots span.done{background:#22c55e;color:#fff}" +
+    ".study-dots span.on{background:" + ACCENT + ";color:#fff}.study-dots span.done{background:#15803d;color:#fff}" +
     ".study-stage{text-align:center;margin:2px 0 10px;color:#7a6a45;font-weight:700}" +
     ".study-card{border:2px solid #eee2c8;border-radius:16px;padding:14px;margin:10px 0;background:#fff;line-height:1.95}" +
-    ".study-card.rule{background:#eef4ff;border-color:#c7dbff}.study-card.mistake{background:#fff1f2;border-color:#fecdd3}.study-card.analogy{background:#fff7dd}.study-card.pocket{background:#eef8f0;border-color:#22c55e}.study-card.concept{border-color:#d9c8ff}" +
+    ".study-card.rule{background:#eef4ff;border-color:#c7dbff}.study-card.mistake{background:#fff1f2;border-color:#fecdd3}.study-card.analogy{background:#fff7dd}.study-card.pocket{background:#eef8f0;border-color:#15803d}.study-card.concept{border-color:#d9c8ff}" +
     ".study-list{padding-inline-start:22px;line-height:2;margin:6px 0}.study-steps{padding-inline-start:22px;line-height:2}.study-why{color:#5b6b82}.study-answer{font-size:17px}" +
-    ".study-concept-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.study-tag{background:#f3ead2;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;flex:none}.study-tag.studied{background:#fef3c7}.study-tag.understood{background:#dbeafe}.study-tag.mastered{background:#22c55e;color:#fff}" +
+    ".study-concept-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.study-tag{background:#f3ead2;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;flex:none}.study-tag.studied{background:#fef3c7}.study-tag.understood{background:#dbeafe}.study-tag.mastered{background:#15803d;color:#fff}" +
     ".study-play{border:2px dashed " + ACCENT + ";border-radius:16px;padding:14px;margin:10px 0;background:#fff}" +
     ".study-bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0}.study-bars i{flex:1;background:#e5e7eb;border-radius:6px 6px 0 0}.study-bars i.on{background:" + ACCENT + "}" +
-    ".study-frac{display:flex;gap:4px;margin:14px 0}.study-frac i{flex:1;height:54px;background:#e5e7eb;border-radius:10px}.study-frac i.on{background:#f59e0b}" +
+    ".study-frac{display:flex;gap:4px;margin:14px 0}.study-frac i{flex:1;height:54px;background:#e5e7eb;border-radius:10px}.study-frac i.on{background:#b45309}" +
     "input[type=range]{width:100%;height:36px;accent-color:" + ACCENT + "}" +
     ".study-val{font-size:17px;line-height:1.9}.study-cap{color:#5b6b82;line-height:1.9}" +
     ".study-ladder{display:flex;flex-direction:column;gap:6px;margin:10px 0}.study-rung{background:#f3ead2;border-radius:12px;padding:10px 14px;font-weight:700}.study-rung.on{background:" + ACCENT + ";color:#fff}" +
-    ".study-stepcard{background:#eef8f0;border:2px solid #bfe3c8;border-radius:14px;padding:12px;margin:8px 0;line-height:1.9}.study-stepcard b{background:#22c55e;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;margin-inline-end:6px}" +
-    ".study-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.study-chip{border:2px solid #eadfc6;background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}.study-chip.sel{border-color:" + ACCENT + ";background:#eef4ff}.study-chip.ok{background:#eef8f0;border-color:#22c55e}" +
+    ".study-stepcard{background:#eef8f0;border:2px solid #bfe3c8;border-radius:14px;padding:12px;margin:8px 0;line-height:1.9}.study-stepcard b{background:#15803d;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;margin-inline-end:6px}" +
+    ".study-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.study-chip{border:2px solid #eadfc6;background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}.study-chip.sel{border-color:" + ACCENT + ";background:#eef4ff}.study-chip.ok{background:#eef8f0;border-color:#15803d}" +
     ".study-flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}" +
-    ".study-flip{border:2px solid #eadfc6;background:#fff;border-radius:16px;padding:16px;min-height:110px;cursor:pointer;font-family:inherit;font-size:16px;line-height:1.9;text-align:start}.study-flip.flipped{background:#eef8f0;border-color:#22c55e}.study-flip .fa{display:block;margin-top:8px}" +
+    ".study-flip{border:2px solid #eadfc6;background:#fff;border-radius:16px;padding:16px;min-height:110px;cursor:pointer;font-family:inherit;font-size:16px;line-height:1.9;text-align:start}.study-flip.flipped{background:#eef8f0;border-color:#15803d}.study-flip .fa{display:block;margin-top:8px}" +
     ".study-opts{display:grid;gap:8px;margin-top:10px}.study-opt{border:2px solid #eadfc6;background:#fff;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font-family:inherit;font-size:16px;text-align:start}" +
-    ".study-opt.okbtn,.study-btn.okbtn{background:#22c55e!important;color:#fff!important}.study-opt.badbtn{background:#fff1f2;border-color:#f43f5e}" +
+    ".study-opt.okbtn,.study-btn.okbtn{background:#15803d!important;color:#fff!important}.study-opt.badbtn{background:#fff1f2;border-color:#f43f5e}" +
     ".study-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.study-row.center{justify-content:center}" +
-    ".study-btn{background:" + ACCENT + ";color:#fff;border:none;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
+    ".study-btn{background:" + ACCENT + ";color:#fff;border:none;border-radius:12px;min-height:48px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}" +
     ".study-btn.big{font-size:18px;padding:14px 22px}.study-btn.ghost{background:#f3ead2;color:#17304f}.study-btn.small{padding:8px 12px;font-size:14px}" +
     ".study-lessons{display:grid;gap:12px}.study-lesson{display:flex;gap:12px;align-items:center;text-align:start;border:2px solid #eee2c8;background:#fff;border-radius:18px;padding:10px;cursor:pointer;font-family:inherit;color:#17304f}" +
     ".study-lesson img{width:110px;height:70px;object-fit:cover;border-radius:12px;background:#f3ead2;flex:none}" +
-    ".study-lesson span{display:flex;flex-direction:column;gap:2px}.study-lesson b{font-size:18px}.study-lesson small{color:#5b6b82;line-height:1.7}.study-lesson.done{border-color:#22c55e;background:#f4fbf5}" +
+    ".study-lesson span{display:flex;flex-direction:column;gap:2px}.study-lesson b{font-size:18px}.study-lesson small{color:#5b6b82;line-height:1.7}.study-lesson.done{border-color:#15803d;background:#f4fbf5}" +
     ".study-celebrate{text-align:center;padding:18px 6px}.study-medal{font-size:74px}.study-celebrate p{line-height:2;font-size:17px}" +
-    "@media(max-width:480px){.study-lesson img{width:84px;height:58px}#studyFab{bottom:140px;font-size:15px;padding:10px 14px}#explainFab{bottom:190px;font-size:14px;padding:9px 13px}}";
+    "@media(max-width:480px){.study-lesson img{width:84px;height:58px}#batalDock>*{font-size:14px;padding:8px 10px}}";
   document.head.appendChild(css);
   var fab = document.createElement("button");
   fab.id = "studyFab"; fab.type = "button"; fab.textContent = "📚 ذاكر أولًا";
   fab.onclick = openStudy;
-  document.body.appendChild(fab);
+  var dock = document.getElementById("batalDock");
+  if (!dock) { dock = document.createElement("nav"); dock.id = "batalDock"; dock.setAttribute("aria-label", "أدوات البطل"); document.body.appendChild(dock); }
+  dock.insertBefore(fab, dock.children[1] || null);
   var efab = document.createElement("button");
   efab.id = "explainFab"; efab.type = "button"; efab.textContent = "🧠 فهّمني أكثر";
   efab.onclick = openExplainMore;
-  document.body.appendChild(efab);
+  dock.insertBefore(efab, dock.children[2] || null);
+  /* رابط عميق من ورقة الامتحان: ?study=1 أو ?study=<lessonId> أو ?study=page:<رقم> */
+  try {
+    var studyParam = new URLSearchParams(location.search).get("study");
+    if (studyParam) {
+      setTimeout(function () {
+        if (studyParam === "1") return openStudy();
+        var byId = LESSONS.filter(function (l) { return l.id === studyParam; })[0];
+        if (byId) return openLesson(byId, 0);
+        var pm = studyParam.match(/^page:(.+)$/);
+        if (pm) {
+          var pg = +pm[1].replace(/[٠-٩]/g, function (d) { return ARD.indexOf(d); });
+          var byPage = LESSONS.filter(function (l) { return pg >= l.from && pg <= l.to; })[0];
+          if (byPage) return openLesson(byPage, 0);
+        }
+        openStudy();
+      }, 350);
+    }
+  } catch (e) {}
   window.StudyBatal = { open: openStudy, explainMore: openExplainMore,
     openLesson: function (id) { var l = LESSONS.filter(function (x) { return x.id === id; })[0]; if (l) openLesson(l, 0); },
     openConcept: function (id, cid) {
@@ -628,7 +660,7 @@
       openLesson(l, 2);
       setTimeout(function () {
         var el = document.getElementById("concept-" + cid);
-        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #f59e0b"; }
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #b45309"; }
       }, 60);
     },
     summary: summary, lessons: LESSONS };

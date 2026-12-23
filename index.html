@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
 <title>ألعاب البطل — الصف السادس الابتدائي</title>
 <meta name="description" content="ثلاث ألعاب منهج الصف السادس: مغامرة الأرقام، مملكة لغتي، مختبر البطل — مع مدرب ليلة الاختبار وبصمة الضعف ومراجعة البرق.">
 <style>
@@ -12,7 +13,7 @@ body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#fff8ec;color
 header{text-align:center;margin-bottom:8px}
 h1{font-size:clamp(30px,6vw,46px);margin:6px 0}
 .sub{font-size:18px;color:#5b6b82;line-height:1.9;margin:0 auto 22px;max-width:640px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
 .card{display:block;background:#fff;border:2px solid #eadfc6;border-radius:22px;padding:22px;text-decoration:none;color:#17304f}
 .card .em{font-size:44px}
 .card h2{margin:8px 0 4px;font-size:25px}
@@ -20,23 +21,26 @@ h1{font-size:clamp(30px,6vw,46px);margin:6px 0}
 .bar{height:12px;background:#f3ead2;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px}
 .prog{font-weight:800;margin-top:8px;font-size:15px}
-.math .bar i{background:#2563eb}.lughati .bar i{background:#7c3aed}.science .bar i{background:#059669}
+.math .bar i{background:#2563eb}.lughati .bar i{background:#7c3aed}.science .bar i{background:#047857}
 .features{margin-top:26px;background:#fff;border:2px solid #eadfc6;border-radius:22px;padding:20px 22px}
 .features h2{margin:0 0 10px;font-size:22px}
 .features ul{line-height:2.1;font-size:16px;margin:0;padding-inline-start:22px}
-footer{text-align:center;color:#8a97a8;margin-top:26px;line-height:1.9}
+footer{text-align:center;color:#5b6b82;margin-top:26px;line-height:1.9}
 
 body{background:#eef2f8}
 .wrap{background:#fff;border:2px solid #d9e2ef;border-radius:10px;padding:30px 30px 44px;background-image:linear-gradient(to left,transparent 0,transparent 34px,#f3c6c6 34px,#f3c6c6 36px,transparent 36px)}
 .exam-banner{border:3px double #17304f;border-radius:8px;padding:18px;text-align:center;margin-bottom:20px;background:#fffdf7}
 .exam-banner .kingdom{font-weight:900;font-size:18px}
-.exam-banner img{width:100%;border-radius:14px;border:2px solid #d9e2ef;margin-top:14px}
-.exam-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.exam-banner img{width:100%;height:auto;aspect-ratio:1100/825;object-fit:cover;border-radius:14px;border:2px solid #d9e2ef;margin-top:14px}
+.exam-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:16px 0}
 .exam-card{display:block;background:#fff;border:2.5px solid #17304f;border-radius:14px;padding:14px;text-decoration:none;color:#17304f}
-.exam-card img{width:100%;border-radius:10px;border:1.5px solid #d9e2ef}
+.exam-card img{width:100%;height:auto;aspect-ratio:1100/825;object-fit:cover;border-radius:10px;border:1.5px solid #d9e2ef}
 .exam-card h3{margin:10px 0 2px;font-size:21px}
 .exam-card p{color:#5b6b82;margin:2px 0;line-height:1.85}
 @media(max-width:560px){.wrap{padding:20px 16px 34px;background-image:none}}
+a:focus-visible,button:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.card,.exam-card{min-height:48px}
+@media print{#batalDock{display:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,16 +59,16 @@ p,li{line-height:1.95}
 <body>
 <div class="wrap">
 <header><div style="font-size:52px">🏆</div><h1>ألعـــاب البطـــل — الصف السادس</h1></header>
-<p class="sub">بطل واحد، ثلاث مغامرات: كل تمارين الكتاب صفحة صفحة، شرح مبسط، دفتر أخطاء بمراجعة متباعدة، محاكاة اختبار، ومدرب ليلة الاختبار.</p>
+<p class="sub">بطل واحد، ثلاث مغامرات: تمارين الكتب صفحة صفحة في المواد الثلاث، شرح مبسط، دفتر أخطاء بمراجعة متباعدة، محاكاة اختبار، ومدرب ليلة الاختبار. استثناءات موثقة أسفل الصفحة لما لا يُطبع أو لا يُنقل من الكتاب.</p>
 <div class="exam-banner"><div class="kingdom">المملكة العربية السعودية — وزارة التعليم</div>
 <div style="font-weight:800;color:#5b6b82">الصف السادس الابتدائي • الفصل الدراسي الأول • ورقة امتحان كاملة لكل مادة</div>
-<img src="exam/img/hero-study.webp" alt="وسيلة شرح: بطل يذاكر ويحل ورقة الامتحان">
+<img src="exam/img/hero-study.webp" width="1100" height="825" decoding="async" alt="وسيلة شرح: بطل يذاكر ويحل ورقة الامتحان">
 </div>
 <section class="features"><h2>🧾 أوراق الامتحان الكاملة — ذاكر، حلّ، راجع بالشرح الممل</h2>
 <div class="exam-cards">
-<a class="exam-card" href="exam/math.html"><img src="exam/img/hero-math.webp" alt=""><h3>🧾 ورقة امتحان الرياضيات</h3><p>٢١٣٤ سؤالًا مع الإجابات والشرح الممل جدًا، ثم بدون إجابات، ثم ملخص شامل للكتاب.</p></a>
-<a class="exam-card" href="exam/lughati.html"><img src="exam/img/hero-lughati.webp" alt=""><h3>🧾 ورقة امتحان لغتي</h3><p>٦٨٧ سؤالًا وبطاقة حفظ بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص شامل للكتاب.</p></a>
-<a class="exam-card" href="exam/science.html"><img src="exam/img/hero-science.webp" alt=""><h3>🧾 ورقة امتحان العلوم</h3><p>٨٤٧ سؤالًا بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص شامل للكتاب.</p></a>
+<a class="exam-card" href="exam/math.html"><img src="exam/img/hero-math.webp" width="1100" height="825" loading="lazy" decoding="async" alt=""><h3>🧾 ورقة امتحان الرياضيات</h3><p>٢١٣٤ سؤالًا مع الإجابات والشرح الممل جدًا، ثم بدون إجابات، ثم ملخص مفاهيم الكتاب.</p></a>
+<a class="exam-card" href="exam/lughati.html"><img src="exam/img/hero-lughati.webp" width="1100" height="825" loading="lazy" decoding="async" alt=""><h3>🧾 ورقة امتحان لغتي</h3><p>٦٨٧ سؤالًا وبطاقة حفظ بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص مفاهيم الكتاب.</p></a>
+<a class="exam-card" href="exam/science.html"><img src="exam/img/hero-science.webp" width="1100" height="825" loading="lazy" decoding="async" alt=""><h3>🧾 ورقة امتحان العلوم</h3><p>٨٤٧ سؤالًا بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص مفاهيم الكتاب.</p></a>
 </div></section>
 <div class="grid">
 <a class="card math" href="math/"><div class="em">🔢</div><h2>مغامرة الأرقـــام</h2>
@@ -77,15 +81,9 @@ p,li{line-height:1.95}
 <p>علوم: ٨٤٧ بطاقة، خلايا ووراثة وعمليات حياة وأنظمة بيئية ورسوم تشريح مؤشرة.</p>
 <div class="bar"><i id="bar-science" style="width:0%"></i></div><div class="prog" id="prog-science">ابدأ المغامرة ←</div></a>
 </div>
-<section class="features"><h2>🧾 ورقـــة الامتحـــان الكاملـــة — كل مادة ورقة امتحان حقيقية</h2>
+<section class="features"><h2>📚 ملخــص مفاهيــم المنهــج — ذاكر درسًا درسًا</h2>
 <ul>
-<li><a href="exam/math.html"><b>🧾 ورقة امتحان الرياضيات</b></a>: ٢١٣٤ سؤالًا (الكتاب + الاختبارات المركزية) مع الإجابات والشرح الممل جدًا، ثم بدون إجابات للطباعة والحل، ثم ملخص شامل للكتاب.</li>
-<li><a href="exam/lughati.html"><b>🧾 ورقة امتحان لغتي</b></a>: ٦٨٧ سؤالًا وبطاقة حفظ، بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص شامل للكتاب.</li>
-<li><a href="exam/science.html"><b>🧾 ورقة امتحان العلوم</b></a>: ٨٤٧ سؤالًا بالشرح الممل، ونسخة نظيفة بلا إجابات، وملخص شامل للكتاب.</li>
-</ul></section>
-<section class="features"><h2>📚 الملخــص الشامــل للمنهــج كاملًا — ذاكر درسًا درسًا</h2>
-<ul>
-<li><a href="summary.html"><b>📚 مسار المذاكرة الكامل</b></a>: ١٨ درسًا و٧٥ مفهومًا للمواد الثلاث مرتبة من البداية للنهاية، شرح شامل وأمثلة وفخاخ وبطاقة جيب ومخطط ذهني ونقطة تحقق وعلامة إنجاز لكل درس، ونسخة طباعة كتيب.</li>
+<li><a href="summary.html"><b>📚 مسار المذاكرة الكامل</b></a>: ٢١ درسًا و٩١ مفهومًا للمواد الثلاث مرتبة بترتيب الكتب (رياضيات ٥ دروس، لغتي ٨، علوم ٨ — درس لكل فصل)، شرح وأمثلة وفخاخ وبطاقة جيب ومخطط ذهني ونقطة تحقق وعلامة إنجاز لكل درس، ونسخة طباعة كتيب.</li>
 </ul></section>
 <section class="features"><h2>✨ أفكــار جديــدة اليــوم</h2>
 <ul>
@@ -94,14 +92,20 @@ p,li{line-height:1.95}
 <li><a href="play.html#family"><b>👨‍👦 تحدي العائلة</b></a>: البطل ضد ولي الأمر، ١٢ سؤالًا مختلطًا بوقت ونقاط وشهادة فائز.</li>
 <li><a href="play.html#plan"><b>🗓️ خطة ٧ أيام</b></a>: عدّاد لموعد الاختبار وخطة يومية داخل مدرب البطل بكل لعبة.</li>
 </ul></section>
-<section class="features"><h2>✨ جديد داخل كل لعبة — زر «🌙 مدرب البطـــل»</h2>
+<section class="features"><h2>✨ جديد داخل كل لعبة — زر «🌙 مدرب البطل»</h2>
 <ul>
-<li>📚 <b>ذاكر أولًا — رحلة البطل المعرفية:</b> درس مبهر بصورة وقصة وتجربة بيدك لكل فصل، ثم بوابة إتقان تفتح الأسئلة.</li>
+<li>📚 <b>ذاكر أولًا — رحلة البطل المعرفية:</b> درس بصورة وقصة وتجربة بيدك لكل فصل من فصول الكتاب، ثم بوابة إتقان تفتح الأسئلة.</li>
 <li>🌙 <b>مدرب ليلة الاختبار:</b> خطة الليلة من دفتر أخطائك، كتل زمنية بمؤقت وقائمة إنجاز.</li>
 <li>🧬 <b>بصمة الضعف:</b> خريطة حرارة بالفصول وأضعف ٥ صفحات مع زر تدريب مباشر.</li>
 <li>⚡ <b>مراجعة البرق:</b> استرجاع سريع من أخطائك المستحقة في ٣ دقائق.</li>
 <li>📋 <b>تقرير ولي الأمر:</b> ملخص جاهزية وخطة ليلة قابل للطباعة والمشاركة.</li>
 <li>🏆 <b>حلقة الإتقان الحقيقي:</b> لا إتقان بالتدريب الموجّه وحده؛ يثبت بسؤالين حقيقيين بلا تلميح أحدهما في جلسة ثانية.</li>
+</ul></section>
+<section class="features"><h2>📌 حدود التغطية بصدق</h2>
+<ul>
+<li>الأسئلة من تمارين الكتب المطبوعة صفحة صفحة، لكن بعض الأنشطة لا تُنقل كما هي: نشاط العيدان في علوم ص٥١ يحتاج أدوات حقيقية بيد الطفل، ورمز QR في علوم ص٧٤ يقود لمحتوى خارجي لا ننسخه.</li>
+<li>نصوص الاستماع والإملاء غير المطبوعة في كتاب لغتي لا تظهر حرفيًا؛ ندرّب مهارتها وأسئلتها دون ادعاء نقل النص الصوتي.</li>
+<li>الملخص يغطي مفاهيم الفصول وقواعدها وفخاخها، وهو ملخص مفاهيم لا بديل عن قراءة الكتاب نفسه.</li>
 </ul></section>
 <footer>التقدم يُحفظ على جهاز الطفل نفسه.<br>صُنعت بحب لبطل الصف السادس 💙</footer>
 </div>
@@ -133,7 +137,7 @@ p,li{line-height:1.95}
   }
   ["math","lughati","science"].forEach(function(g){
     var el=document.getElementById("prog-"+g), m=masteredReal(g);
-    if(el&&m>0)el.textContent+=" \u2022 \uD83C\uDFC6 أتقنت فعلًا "+ar(m)+" من ٢٥ مفهومًا";
+    if(el&&m>0)el.textContent+=" \u2022 \uD83C\uDFC6 أتقنت فعلًا "+ar(m)+" من "+ar({math:29,lughati:28,science:34}[g])+" مفهومًا";
   });
 })();
 </script>

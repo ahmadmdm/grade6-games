@@ -1,11 +1,11 @@
-/* ورقة الامتحان الكاملة: أسئلة مع الإجابات والشرح الممل، أسئلة بدون إجابات، ملخص شامل للكتاب */
+/* ورقة الامتحان الكاملة: أسئلة مع الإجابات والشرح الممل، أسئلة بدون إجابات، ملخص مفاهيم الكتاب */
 (function(){
 "use strict";
 var SUBJ=document.body.dataset.subject;
 var CFG={
  math:{name:"الرياضيات",game:"مغامرة الأرقام",href:"../math/",acc:"#2563eb",title:"ورقـــة امتحـــان الرياضيـــات"},
  lughati:{name:"لغتي الجميلة",game:"مملكة لغتي",href:"../lughati/",acc:"#7c3aed",title:"ورقـــة امتحـــان لغتـــي"},
- science:{name:"العلوم",game:"مختبر البطل",href:"../science/",acc:"#059669",title:"ورقـــة امتحـــان العلـــوم"}
+ science:{name:"العلوم",game:"مختبر البطل",href:"../science/",acc:"#047857",title:"ورقـــة امتحـــان العلـــوم"}
 }[SUBJ];
 document.documentElement.style.setProperty("--acc",CFG.acc);
 document.documentElement.style.setProperty("--accSoft",CFG.acc+"1a");
@@ -42,14 +42,47 @@ function stepFlowSVG(steps){
 function mindmapHTML(center,branches,big,title){
  var bs=branches.filter(function(b){return b&&b.text;});
  if(!bs.length)return "";
- var h='<div class="mindmap'+(big?" big":"")+'" role="img" aria-label="مخطط ذهني: '+esc(plain(center))+'">';
+ var h='<section class="mindmap'+(big?" big":"")+'" aria-label="مخطط ذهني: '+esc(plain(center))+'">';
  h+='<div class="mm-title">🧠 '+(title||"المخطط الذهني للسؤال")+"</div>";
- h+='<div class="mm-center">'+esc(shortText(center,70))+'</div><div class="mm-branches">';
- bs.forEach(function(b){h+='<div class="mm-branch '+(b.cls||"")+'"><b>'+b.icon+" "+esc(b.label)+"</b><span>"+esc(b.text)+"</span></div>";});
- return h+"</div></div>";
+ h+='<div class="mm-center">'+esc(shortText(center,70))+'</div><ul class="mm-branches" style="list-style:none;margin:14px 0 0;padding:0">';
+ bs.forEach(function(b){h+='<li class="mm-branch '+(b.cls||"")+'"><b>'+b.icon+" "+esc(b.label)+"</b><span>"+esc(b.text)+"</span></li>";});
+ return h+"</ul></section>";
 }
 
 var app=document.getElementById("app");
+var BATCH=30, pager=null;
+function errorHTML(retryId){
+ return '<div class="load-error" role="alert"><b>⚠️ تعذّر تحميل هذا القسم.</b><br>تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.<br>'+
+ '<button class="btn" id="'+retryId+'">🔁 إعادة المحاولة</button></div>';
+}
+function renderBatch(container,items,renderItem,blank){
+ pager={items:items,shown:0,renderItem:renderItem,blank:blank,container:container};
+ var more=document.createElement("div");more.className="more-wrap no-print";more.id="moreWrap";
+ container.appendChild(more);
+ showMore();
+}
+function showMore(){
+ if(!pager)return;
+ var slice=pager.items.slice(pager.shown,pager.shown+BATCH);
+ var html=pager.renderItem(slice,pager.shown);
+ var more=document.getElementById("moreWrap");
+ if(more)more.insertAdjacentHTML("beforebegin",html);
+ pager.shown+=slice.length;
+ bindCommon();
+ if(more){
+  if(pager.shown<pager.items.length){
+   more.innerHTML='<button class="more-btn" id="moreBtn">اعرض المزيد — ظهر '+ar(pager.shown)+' من '+ar(pager.items.length)+'</button>';
+   document.getElementById("moreBtn").onclick=showMore;
+  }else more.innerHTML='<p class="note">🏁 ظهرت كل الأسئلة ('+ar(pager.items.length)+')</p>';
+ }
+}
+function showAllForPrint(){while(pager&&pager.shown<pager.items.length)showMore();}
+window.addEventListener("beforeprint",showAllForPrint);
+function syncURL(){
+ try{var u=new URL(location.href);u.searchParams.set("mode",mode);
+  if(curChapter!=null)u.searchParams.set("ch",curChapter);else u.searchParams.delete("ch");
+  history.replaceState(null,"",u);}catch(e){}
+}
 var manifest=null, cache={}, mode="solved", curChapter=null, marks={};
 try{marks=JSON.parse(localStorage.getItem("exam-marks-"+SUBJ)||"{}");}catch(e){marks={};}
 
@@ -59,18 +92,18 @@ function fetchJSON(u){if(cache[u])return Promise.resolve(cache[u]);
 function headHTML(){
  return '<div class="topbar no-print"><a class="btn" href="../">🏠 ألعاب البطل</a>'+
  '<a class="btn" href="'+CFG.href+'">🎮 العب '+CFG.game+'</a>'+
- '<a class="btn" href="'+CFG.href+'">📚 ذاكر أولًا</a></div>'+
+ '<a class="btn" href="'+CFG.href+'?study=1">📚 ذاكر أولًا</a></div>'+
  '<div class="paper"><div class="exam-head"><div class="kingdom">المملكة العربية السعودية — وزارة التعليم</div>'+
  '<h1>🧾 '+CFG.title+'</h1><div class="exam-meta"><span>المادة: '+CFG.name+'</span><span>الصف: السادس الابتدائي</span>'+
  '<span>الفصل الدراسي الأول</span><span>اسم الطالب: <span class="fill"></span></span><span>الدرجة: <span class="fill" style="min-width:70px"></span></span></div>'+
- '<img class="hero-img" src="img/hero-'+SUBJ+'.webp" alt="وسيلة شرح بصرية للمادة">'+
- '<div class="instructions"><b>تعليمات الورقة:</b> ذاكر أولًا من «رحلة البطل المعرفية»، ثم حلّ في قسم «بدون إجابات» كما في الاختبار الحقيقي، وبعدها راجع نفسك في قسم «مع الإجابات والشرح الممل جدًا». الملخص الشامل للكتاب في القسم الثالث.</div>'+
+ '<img class="hero-img" src="img/hero-'+SUBJ+'.webp" width="1100" height="825" decoding="async" alt="وسيلة شرح بصرية للمادة">'+
+ '<div class="instructions"><b>تعليمات الورقة:</b> ذاكر أولًا من «رحلة البطل المعرفية»، ثم حلّ في قسم «بدون إجابات» كما في الاختبار الحقيقي، وبعدها راجع نفسك في قسم «مع الإجابات والشرح الممل جدًا». ملخص مفاهيم الكتاب في القسم الثالث.</div>'+
  '<div id="grades"></div></div>'+
- '<div class="tabs no-print" role="tablist">'+
- '<button class="tab" data-mode="solved">✅ الأسئلة مع الإجابات والشرح الممل جدًا</button>'+
- '<button class="tab" data-mode="blank">📝 الأسئلة بدون إجابات</button>'+
- '<button class="tab" data-mode="summary">📖 ملخص شامل للكتاب</button></div>'+
- '<div id="body"><div class="loading">جارٍ تجهيز الورقة…</div></div></div>';
+ '<div class="tabs no-print" role="tablist" aria-label="أقسام ورقة الامتحان">'+
+ '<button class="tab" role="tab" id="tab-solved" aria-controls="body" aria-selected="true" data-mode="solved">✅ الأسئلة مع الإجابات والشرح الممل جدًا</button>'+
+ '<button class="tab" role="tab" id="tab-blank" aria-controls="body" aria-selected="false" tabindex="-1" data-mode="blank">📝 الأسئلة بدون إجابات</button>'+
+ '<button class="tab" role="tab" id="tab-summary" aria-controls="body" aria-selected="false" tabindex="-1" data-mode="summary">📖 ملخص مفاهيم الكتاب</button></div>'+
+ '<div id="body" role="tabpanel" aria-labelledby="tab-solved"><div class="loading">جارٍ تجهيز الورقة…</div></div></div>';
 }
 
 function chapterChips(active){
@@ -80,7 +113,7 @@ function chapterChips(active){
  return h+"</div>";
 }
 function toolbarHTML(){
- return '<div class="toolbar no-print"><input type="search" id="q" placeholder="ابحث برقم صفحة الكتاب أو بكلمة من السؤال…">'+
+ return '<div class="toolbar no-print"><label class="sr-only" for="q">ابحث برقم صفحة الكتاب أو بكلمة من السؤال</label><input type="search" id="q" placeholder="ابحث برقم صفحة الكتاب أو بكلمة من السؤال…">'+
  '<button class="btn" id="searchBtn">🔎 ابحث</button>'+
  '<button class="btn" onclick="window.print()">🖨 اطبع هذا القسم</button></div>';
 }
@@ -283,7 +316,7 @@ function trapFor(chapterN){
 }
 
 function renderChapter(n){
- curChapter=n;
+ curChapter=n;syncURL();
  var body=document.getElementById("body");
  body.innerHTML=toolbarHTML()+chapterChips(n)+'<div class="loading">جارٍ تحميل أسئلة الفصل…</div>';
  bindCommon();
@@ -291,13 +324,21 @@ function renderChapter(n){
  if(n==="central"){
   fetchJSON(manifest[SUBJ].central.file).then(function(d){
    var h=toolbarHTML()+chapterChips(n);
-   h+='<div class="chapter-head"><h2>🏆 الاختبارات المركزية السابقة</h2><p>ستة اختبارات كاملة، كل فقرة بشرحها المفصل جدًا.</p></div>';
-   d.exams.forEach(function(ex){
-    h+='<div class="chapter-head"><h2>'+esc(ex.title)+'</h2><p>'+ar(ex.count)+' فقرة</p></div>';
-    ex.items.forEach(function(it,i){h+=centralHTML(it,i,blank);});
-   });
+   h+='<div class="chapter-head"><h2>🏆 الاختبارات المركزية السابقة</h2><p>ستة اختبارات كاملة، كل فقرة بشرحها المفصل جدًا.</p></div><div id="qlist"></div>';
    if(blank)h+=scoreHTML();
    body.innerHTML=h;bindCommon();
+   var flat=[];
+   d.exams.forEach(function(ex){ex.items.forEach(function(it,i){flat.push({it:it,i:i,exam:ex});});});
+   var lastExam=null;
+   renderBatch(document.getElementById("qlist"),flat,function(slice){
+    var out="";
+    slice.forEach(function(x){
+     if(x.exam!==lastExam){lastExam=x.exam;out+='<div class="chapter-head"><h2>'+esc(x.exam.title)+'</h2><p>'+ar(x.exam.count)+' فقرة</p></div>';}
+     out+=centralHTML(x.it,x.i,blank);});
+    return out;},blank);
+  }).catch(function(){
+   body.innerHTML=toolbarHTML()+chapterChips(n)+errorHTML("retryChapter");bindCommon();
+   document.getElementById("retryChapter").onclick=function(){delete cache[manifest[SUBJ].central.file];renderChapter("central");};
   });
   return;
  }
@@ -307,12 +348,17 @@ function renderChapter(n){
   var d=res[0],trap=trapFor(n);
   var h=toolbarHTML()+chapterChips(n);
   h+='<div class="chapter-head"><h2>'+(c.emoji||"")+" "+esc(c.title)+'</h2><p>صفحات الكتاب '+ar(c.from)+"–"+ar(c.to)+" • "+ar(d.questions.length)+' سؤالًا'+(c.desc?" • "+esc(c.desc):"")+'</p>'+
-   '<div class="chapter-links no-print"><a class="btn" href="'+CFG.href+'">📚 ذاكر هذا الفصل في اللعبة</a>'+
+   '<div class="chapter-links no-print"><a class="btn" href="'+CFG.href+'?study=page:'+c.from+'">📚 ذاكر هذا الفصل في اللعبة</a>'+
    '<a class="btn" href="'+CFG.href+'">🎮 حلّ أسئلته في اللعبة</a>'+
-   '<button class="btn" onclick="window.print()">🖨 اطبع هذا الفصل</button></div></div>';
-  h+=renderQuestions(d.questions.map(function(q,i){return {q:q,i:i,ch:n};}),trap,blank);
+   '<button class="btn" onclick="window.print()">🖨 اطبع هذا الفصل</button></div></div><div id="qlist"></div>';
   if(blank)h+=scoreHTML();
   body.innerHTML=h;bindCommon();
+  renderBatch(document.getElementById("qlist"),
+   d.questions.map(function(q,i){return {q:q,i:i,ch:n};}),
+   function(slice){return renderQuestions(slice,trap,blank);},blank);
+ }).catch(function(){
+  body.innerHTML=toolbarHTML()+chapterChips(n)+errorHTML("retryChapter");bindCommon();
+  document.getElementById("retryChapter").onclick=function(){delete cache[c.file];renderChapter(n);};
  });
 }
 
@@ -329,7 +375,7 @@ function nightHTML(nd){
    c.examples.forEach(function(e){h+="<li>"+esc(e)+"</li>";});h+="</ul>";}
   if(c.alert)h+='<div class="trap"><b>⚠️ تنبيه اختبار:</b> '+esc(c.alert)+"</div>";
   h+='<div class="chapter-links no-print"><button class="btn" data-night-ch="'+c.ch+'">📝 أسئلة هذا الدرس في الورقة</button>'+
-     '<a class="btn" href="'+CFG.href+'">📚 ذاكره في اللعبة</a>'+
+     '<a class="btn" href="'+CFG.href+'?study=page:'+esc(c.page)+'">📚 ذاكره في اللعبة</a>'+
      '<a class="btn" href="'+CFG.href+'">🎮 حلّ في مملكة لغتي</a></div></article>';
  });
  return h;
@@ -343,11 +389,11 @@ function renderSummary(){
   var d=res[0],nd=res[1];
   cache["summary"]=d;
   var h='<div class="summary">'+toolbarHTML();
-  h+='<div class="chapter-head"><h2>📖 ملخص شامل لكتاب '+CFG.name+'</h2><p>المفاهيم والقواعد والمفردات والفخاخ وأنماط أسئلة الاختبار وبطاقات الجيب، فصلًا فصلًا.</p></div>';
+  h+='<div class="chapter-head"><h2>📖 ملخص مفاهيم كتاب '+CFG.name+'</h2><p>المفاهيم والقواعد والمفردات والفخاخ وأنماط أسئلة الاختبار وبطاقات الجيب، فصلًا فصلًا.</p></div>';
   if(nd)h+=nightHTML(nd);
   d.lessons.forEach(function(L){
    h+="<h2>"+esc(L.chapter||L.title)+"</h2>";
-   if(L.image)h+='<img class="hero" loading="lazy" src="../'+esc(L.image)+'" alt="">';
+   if(L.image)h+='<img class="hero" loading="lazy" width="800" height="450" src="../'+esc(L.image)+'" alt="">';
    h+=mindmapHTML(L.chapter||L.title,
     (L.concepts||[]).map(function(cn,i){return {icon:ar(i+1),label:"مفهوم",text:shortText(cn.title,70)};})
     .concat([{icon:"📌",label:"القاعدة في سطر",text:shortText(L.rule||"",90),cls:"good"},
@@ -383,11 +429,14 @@ function renderSummary(){
    if(L.pocket){var pk=Array.isArray(L.pocket)?L.pocket:[L.pocket];
     h+='<div class="pocket"><b>🃏 بطاقة الجيب</b><ul>';
     pk.forEach(function(p){h+="<li>"+esc(p)+"</li>";});h+="</ul></div>";}
-   h+='<div class="chapter-links no-print"><a class="btn" href="'+CFG.href+'">📚 ذاكر هذا الدرس في اللعبة</a>'+
+   h+='<div class="chapter-links no-print"><a class="btn" href="'+CFG.href+'?study='+esc(L.id||"1")+'">📚 ذاكر هذا الدرس في اللعبة</a>'+
       '<a class="btn" href="'+CFG.href+'">🎮 حلّ أسئلته في اللعبة</a></div>';
   });
   h+="</div>";
   body.innerHTML=h;bindCommon();
+ }).catch(function(){
+  body.innerHTML=errorHTML("retrySummary");
+  document.getElementById("retrySummary").onclick=function(){delete cache[manifest[SUBJ].summary];renderSummary();};
  });
 }
 
@@ -408,10 +457,16 @@ function doSearch(){
   var h=toolbarHTML()+chapterChips(curChapter);
   h+='<div class="chapter-head"><h2>🔎 نتائج البحث عن «'+esc(term)+'»</h2><p>'+ar(hits.length)+' سؤالًا</p></div>';
   if(!hits.length)h+='<p class="note">لا نتائج. جرّب رقم صفحة من الكتاب أو كلمة أقصر.</p>';
-  h+=renderQuestions(hits.slice(0,200).map(function(hit){return {q:hit.q,i:hit.i,ch:hit.ch.n};}),"",blank);
-  if(hits.length>200)h+='<p class="note">عُرضت أول ٢٠٠ نتيجة؛ ضيّق البحث بكلمة أدق.</p>';
+  h+='<div id="qlist"></div>';
   if(blank)h+=scoreHTML();
   body.innerHTML=h;bindCommon();document.getElementById("q").value=term;
+  renderBatch(document.getElementById("qlist"),
+   hits.map(function(hit){return {q:hit.q,i:hit.i,ch:hit.ch.n};}),
+   function(slice){return renderQuestions(slice,"",blank);},blank);
+ }).catch(function(){
+  body.innerHTML=toolbarHTML()+chapterChips(curChapter)+errorHTML("retrySearch");bindCommon();
+  document.getElementById("q").value=term;
+  document.getElementById("retrySearch").onclick=doSearch;
  });
 }
 
@@ -439,8 +494,12 @@ function bindCommon(){
 }
 
 function setMode(m){
- mode=m;
- document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.mode===m);});
+ mode=m;syncURL();
+ document.querySelectorAll(".tab").forEach(function(t){
+  var on=t.dataset.mode===m;t.classList.toggle("on",on);
+  t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;});
+ var body=document.getElementById("body");
+ if(body)body.setAttribute("aria-labelledby","tab-"+m);
  if(m==="summary")renderSummary();
  else renderChapter(curChapter==null?manifest[SUBJ].chapters[0].n:curChapter);
 }
@@ -449,14 +508,30 @@ app.innerHTML=headHTML();
 window.__exam={renderChapter:renderChapter,setMode:setMode,explainHTML:explainHTML,centralHTML:centralHTML,mindmapHTML:mindmapHTML,stepFlowSVG:stepFlowSVG,renderQuestions:renderQuestions,questionHTML:questionHTML,getManifest:function(){return manifest;}};
 fetchJSON("data/manifest.json").then(function(m){
  manifest=m;
- var g='<table class="grades"><tr><th>القسم</th><th>عدد الأسئلة</th><th>الدرجة</th></tr>';
+ var g='<div class="grades-wrap"><table class="grades"><tr><th>القسم</th><th>عدد الأسئلة</th><th>الدرجة</th></tr>';
  m[SUBJ].chapters.forEach(function(c){g+="<tr><td>"+esc(c.title)+"</td><td>"+ar(c.count)+"</td><td></td></tr>";});
  if(m[SUBJ].central)g+="<tr><td>الاختبارات المركزية السابقة</td><td>"+ar(m[SUBJ].central.count)+"</td><td></td></tr>";
- g+='<tr class="total"><td>المجموع</td><td>'+ar(m[SUBJ].total)+'</td><td></td></tr></table>';
+ g+='<tr class="total"><td>المجموع</td><td>'+ar(m[SUBJ].total)+'</td><td></td></tr></table></div>';
  var gel=document.getElementById("grades"); if(gel)gel.innerHTML=g;
- document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){setMode(t.dataset.mode);};});
- setMode("solved");
+ var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
+ tabs.forEach(function(t,i){
+  t.onclick=function(){setMode(t.dataset.mode);};
+  t.onkeydown=function(e){
+   var j=null;
+   if(e.key==="ArrowLeft")j=(i+1)%tabs.length;
+   else if(e.key==="ArrowRight")j=(i-1+tabs.length)%tabs.length;
+   else if(e.key==="Home")j=0;
+   else if(e.key==="End")j=tabs.length-1;
+   if(j!=null){e.preventDefault();tabs[j].focus();setMode(tabs[j].dataset.mode);}
+  };
+ });
+ var params=new URLSearchParams(location.search);
+ var chParam=params.get("ch"),modeParam=params.get("mode");
+ if(chParam==="central")curChapter="central";
+ else if(chParam&&manifest[SUBJ].chapters.some(function(c){return c.n===+chParam;}))curChapter=+chParam;
+ setMode(["solved","blank","summary"].indexOf(modeParam)>=0?modeParam:"solved");
 }).catch(function(e){
- document.getElementById("body").innerHTML='<p class="note">تعذّر تحميل بيانات الورقة. حدّث الصفحة وحاول مرة أخرى.</p>';
+ document.getElementById("body").innerHTML=errorHTML("retryManifest");
+ document.getElementById("retryManifest").onclick=function(){location.reload();};
 });
 })();
